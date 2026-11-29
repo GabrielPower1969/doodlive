@@ -4,11 +4,12 @@
 # Two batch runs on purpose: Setup changes scripting defines, so Build must start in a fresh editor (LESSONS L22).
 #
 # Usage: scripts/build-apk.sh [--skip-setup]     Env: UNITY=/path/to/Unity (default: Hub 6000.3.27f1)
+# Windows: run from Git Bash with UNITY=E:/.../Editor/Unity.exe, ADB=.../platform-tools/adb.exe and a python3 on PATH.
 set -euo pipefail
 cd "$(dirname "$0")/../unity"
 UNITY="${UNITY:-/Applications/Unity/Hub/Editor/6000.3.27f1/Unity.app/Contents/MacOS/Unity}"
 [ -x "$UNITY" ] || { echo "Unity not found at $UNITY (set UNITY=...)"; exit 1; }
-if pgrep -f "projectPath $PWD" >/dev/null; then echo "Another Unity has this project open; close it first"; exit 1; fi
+if command -v pgrep >/dev/null && pgrep -f "projectPath $PWD" >/dev/null; then echo "Another Unity has this project open; close it first"; exit 1; fi
 rm -f Temp/UnityLockfile   # left behind by a crashed editor; safe when no editor is running (checked above)
 mkdir -p Logs Builds
 # platform layer rule (docs/PLATFORM-ARCHITECTURE.md §1.1): system-specific code lives only in Scripts/Platform/ and Editor/

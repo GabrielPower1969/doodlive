@@ -7,7 +7,7 @@ have = set(json.load(open(f"{ROOT}/tools/i18n/strings.json", encoding="utf-8")))
 pat = re.compile(r'L10n\.(?:T|Raw|Other)\("([A-Za-z0-9_]+)"[,)]|L10n\.In\("[a-z]+", "([A-Za-z0-9_]+)"\)|BiKey\([^;]*?, "([A-Za-z0-9_]+)",')
 missing = set()
 for f in glob.glob(f"{ROOT}/unity/Assets/DoodLive/**/*.cs", recursive=True):
-    if f.endswith("/L10n.cs"):
+    if os.path.basename(f) == "L10n.cs":   # basename: Windows paths use backslashes
         continue
     for m in pat.finditer(open(f, encoding="utf-8").read()):
         k = next(g for g in m.groups() if g)
