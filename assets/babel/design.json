@@ -1,0 +1,1488 @@
+{
+ "version": 1,
+ "artHeightUnits": 1.227,
+ "lines": {
+  "outerPx": 4.5,
+  "detailPx": 3.0,
+  "note": "same weights as every story pack; faces come from decals"
+ },
+ "sheet": {
+  "page": [
+   1240,
+   1754
+  ],
+  "dpi": 150,
+  "art": [
+   120,
+   283,
+   1000,
+   1227
+  ],
+  "markers": [
+   [
+    62,
+    225
+   ],
+   [
+    1178,
+    225
+   ],
+   [
+    1178,
+    1568
+   ],
+   [
+    62,
+    1568
+   ]
+  ],
+  "markerSize": 64,
+  "title": {
+   "hanzi": "巴别塔",
+   "pinyin": "bā bié tǎ",
+   "english": "The Tower of Babel",
+   "box": 92,
+   "gap": 20,
+   "cy": 112,
+   "label": "DoodLive · 涂上颜色，再用手机扫一扫",
+   "note": "placeholder until tools/story/sheet_babel.py title-search measures it against every other sheet"
+  },
+  "footer": {
+   "rect": [
+    210,
+    1604,
+    820,
+    110
+   ],
+   "lines": [
+    "四个黑方块要完整拍进画面 · 不要涂到黑方块上",
+    "创世记 11 · Genesis 11"
+   ],
+   "note": "centred on the page (x 620); line 1 at rect y + 40, line 2 at y + 76"
+  },
+  "edgeRule": "all ink except the four markers (fixed by the template) >= 6 mm (35.4 px) from every page edge; title cy keeps the pinyin >= 6 mm from the top"
+ },
+ "characters": {
+  "brick": {
+   "height": 0.33,
+   "sheetX": -0.32,
+   "sheetY": 0.015
+  },
+  "boss": {
+   "height": 0.37,
+   "sheetX": 0.0,
+   "sheetY": 0.015
+  },
+  "strong": {
+   "height": 0.39,
+   "sheetX": 0.32,
+   "sheetY": 0.015
+  }
+ },
+ "set": {
+  "generatedBy": "pipeline/bb_shinar.py",
+  "doc": "docs/babel/SET.md",
+  "contract": "docs/babel/CONTRACT.md §6",
+  "root": "shinar",
+  "units": "art-width units; glTF (x, h, z): page = XZ plane at h 0, +z toward the viewer, z 0 = art rect bottom",
+  "nodes": {
+   "ground": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "road": [
+    0.3,
+    0.0,
+    0.02
+   ],
+   "brickYard": [
+    -0.48,
+    0.0,
+    -0.31
+   ],
+   "towerBase": [
+    0.0,
+    0.11,
+    -0.43
+   ],
+   "tower2": [
+    0.0,
+    0.22,
+    -0.43
+   ],
+   "tower3": [
+    0.0,
+    0.33,
+    -0.43
+   ],
+   "tower4": [
+    0.0,
+    0.44,
+    -0.43
+   ],
+   "scaffold": [
+    0.0,
+    0.555,
+    -0.43
+   ],
+   "kiln": [
+    -0.47,
+    0.03,
+    -0.345
+   ],
+   "bricks": [
+    -0.29,
+    0.066,
+    -0.475
+   ],
+   "platform": [
+    -0.335,
+    0.055,
+    -0.215
+   ],
+   "tarPit": [
+    0.37,
+    0.01,
+    -0.4
+   ],
+   "tents": [
+    0.505,
+    0.0,
+    -0.5
+   ],
+   "bricks2": [
+    0.265,
+    0.072,
+    -0.535
+   ],
+   "palm": [
+    0.58,
+    0.0,
+    0.16
+   ],
+   "hills": [
+    0.0,
+    0.0,
+    -0.5845
+   ]
+  },
+  "footprints": {
+   "floor": [
+    -0.6,
+    -0.5875,
+    0.6,
+    0.21
+   ],
+   "tower": {
+    "centre": [
+     0.0,
+     -0.43
+    ],
+    "tiers": [
+     [
+      "towerBase",
+      0.18,
+      0.145,
+      0.0,
+      0.11
+     ],
+     [
+      "tower2",
+      0.14,
+      0.115,
+      0.11,
+      0.22
+     ],
+     [
+      "tower3",
+      0.104,
+      0.09,
+      0.22,
+      0.33
+     ],
+     [
+      "tower4",
+      0.07,
+      0.064,
+      0.33,
+      0.44
+     ]
+    ],
+    "stair": [
+     -0.04,
+     0.04,
+     -0.28500000000000003,
+     -0.23700000000000004
+    ],
+    "scaffoldTop": 0.555,
+    "front": -0.28500000000000003
+   },
+   "kiln": {
+    "centre": [
+     -0.47,
+     -0.43
+    ],
+    "r": 0.075,
+    "h": 0.125,
+    "chimneyTop": 0.165
+   },
+   "brickYard": [
+    -0.585,
+    -0.375,
+    -0.335,
+    -0.285
+   ],
+   "bricks": [
+    -0.335,
+    -0.245,
+    -0.505,
+    -0.445,
+    0.066
+   ],
+   "bricks2": [
+    0.23,
+    0.3,
+    -0.565,
+    -0.505,
+    0.072
+   ],
+   "platform": [
+    -0.4,
+    -0.27,
+    -0.26,
+    -0.17,
+    0.055
+   ],
+   "tarPit": {
+    "centre": [
+     0.37,
+     -0.4
+    ],
+    "r": 0.072,
+    "rim": 0.009
+   },
+   "tents": [
+    [
+     [
+      0.505,
+      -0.5
+     ],
+     0.072,
+     0.15
+    ],
+    [
+     [
+      0.535,
+      -0.31
+     ],
+     0.06,
+     0.125
+    ]
+   ],
+   "palm": [
+    0.58,
+    0.16
+   ],
+   "road": "from the right edge (0.62, 0.03) to (0.05, -0.03), 0.10-0.12 wide",
+   "hills": {
+    "z": [
+     -0.5875,
+     -0.5845
+    ],
+    "top": "0.12-0.21"
+   }
+  },
+  "hiddenAtStart": [],
+  "propAnchors": {
+   "boss/plan": {
+    "region": [
+     "camp",
+     "tent"
+    ],
+    "uv": [
+     0.9235,
+     0.4943
+    ]
+   },
+   "brick/mudbrick": {
+    "region": [
+     "works",
+     "brick"
+    ],
+    "uv": [
+     0.2655,
+     0.4943
+    ]
+   },
+   "mixer/mudbrick": {
+    "region": [
+     "works",
+     "brick"
+    ],
+    "uv": [
+     0.2655,
+     0.4943
+    ]
+   }
+  },
+  "uvRule": {
+   "linear": "a = A.P, b = B.P: u = a / scale + sheetX + 0.5, v = (b / scale + sheetY) / 1.227",
+   "drawingModel": "P = the vertex",
+   "edgeOn": "faces with |n . D| < 0.22 (n in drawing space) take one clean texel of their region",
+   "namedTexels": "no-raster bits take one texel of a named (drawing, region); constUV in model/set_id_2x.json"
+  },
+  "drawings": {
+   "tower": {
+    "A": [
+     1,
+     0,
+     -0.0
+    ],
+    "B": [
+     0,
+     1,
+     -0.35
+    ],
+    "D": [
+     0.0,
+     0.35,
+     1
+    ],
+    "scale": 1.0,
+    "cx": 0.0,
+    "y0": 0.465,
+    "decorOnly": [
+     "tier1",
+     "tier2",
+     "tier3",
+     "tier4"
+    ],
+    "members": [
+     "towerBase",
+     "tower2",
+     "tower3",
+     "tower4",
+     "scaffold"
+    ],
+    "sheetX": 0.0,
+    "sheetY": 0.36525,
+    "bboxSheet": [
+     -0.18,
+     0.465,
+     0.18,
+     1.0039
+    ]
+   },
+   "works": {
+    "A": [
+     1,
+     0,
+     -0.0
+    ],
+    "B": [
+     0,
+     1,
+     -0.5
+    ],
+    "D": [
+     0.0,
+     0.5,
+     1
+    ],
+    "scale": 1.25,
+    "cx": -0.335,
+    "y0": 0.47,
+    "decorOnly": [
+     "kiln",
+     "brick",
+     "platform",
+     "fire"
+    ],
+    "members": [
+     "kiln",
+     "brickYard",
+     "bricks",
+     "platform"
+    ],
+    "sheetX": -0.002,
+    "sheetY": 0.402,
+    "bboxSheet": [
+     -0.472,
+     0.47,
+     -0.198,
+     0.7192
+    ]
+   },
+   "camp": {
+    "A": [
+     1,
+     0,
+     -0.0
+    ],
+    "B": [
+     0,
+     1,
+     -0.5
+    ],
+    "D": [
+     0.0,
+     0.5,
+     1
+    ],
+    "scale": 1.3,
+    "cx": 0.34,
+    "y0": 0.47,
+    "decorOnly": [
+     "tar",
+     "tent",
+     "brick"
+    ],
+    "members": [
+     "tarPit",
+     "tents",
+     "bricks2"
+    ],
+    "sheetX": 0.02269,
+    "sheetY": 0.37385,
+    "bboxSheet": [
+     0.1996,
+     0.47,
+     0.4804,
+     0.6815
+    ]
+   },
+   "palm": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 1.2,
+    "cx": 0.345,
+    "y0": 0.75,
+    "decorOnly": [
+     "leaf"
+    ],
+    "members": [
+     "palm"
+    ],
+    "sheetX": -0.13451,
+    "sheetY": 0.7545,
+    "bboxSheet": [
+     0.3145,
+     0.75,
+     0.3755,
+     1.0687
+    ]
+   },
+   "ground": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     0,
+     -1
+    ],
+    "D": [
+     0,
+     1,
+     0
+    ],
+    "scale": 4.6,
+    "cx": -0.33,
+    "y0": 0.98,
+    "decorOnly": [
+     "ground",
+     "road"
+    ],
+    "members": [
+     "ground",
+     "road"
+    ],
+    "sheetX": -0.33,
+    "sheetY": 1.02565,
+    "bboxSheet": [
+     -0.4604,
+     0.98,
+     -0.1996,
+     1.1534
+    ]
+   },
+   "skyline": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 4.3,
+    "cx": 0.34,
+    "y0": 1.09,
+    "decorOnly": [
+     "hills"
+    ],
+    "members": [
+     "hills"
+    ],
+    "sheetX": 0.34,
+    "sheetY": 1.09,
+    "bboxSheet": [
+     0.2005,
+     1.09,
+     0.4795,
+     1.1386
+    ]
+   }
+  },
+  "pieces": [
+   {
+    "id": "ground",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 4.6,
+     "sheetX": -0.33,
+     "sheetY": 1.02565
+    },
+    "instanced": false,
+    "namedTexels": {
+     "ground": [
+      "ground",
+      "ground"
+     ]
+    },
+    "regions": [
+     "ground"
+    ],
+    "heightMax": 0.0022,
+    "tris": 4117
+   },
+   {
+    "id": "road",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 4.6,
+     "sheetX": -0.33,
+     "sheetY": 1.02565
+    },
+    "instanced": false,
+    "namedTexels": {
+     "ground": [
+      "ground",
+      "ground"
+     ]
+    },
+    "regions": [
+     "ground"
+    ],
+    "heightMax": 0.0028,
+    "tris": 469
+   },
+   {
+    "id": "brickYard",
+    "drawing": "works",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.0,
+      0.5,
+      1
+     ],
+     "scale": 1.25,
+     "sheetX": -0.002,
+     "sheetY": 0.402
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "brick"
+    ],
+    "heightMax": 0.008,
+    "tris": 180
+   },
+   {
+    "id": "towerBase",
+    "drawing": "tower",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.35
+     ],
+     "D": [
+      0.0,
+      0.35,
+      1
+     ],
+     "scale": 1.0,
+     "sheetX": 0.0,
+     "sheetY": 0.36525
+    },
+    "instanced": false,
+    "namedTexels": {
+     "stair": [
+      "tower",
+      "tier1"
+     ]
+    },
+    "regions": [
+     "stair",
+     "tier1"
+    ],
+    "heightMax": 0.11,
+    "tris": 40
+   },
+   {
+    "id": "tower2",
+    "drawing": "tower",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.35
+     ],
+     "D": [
+      0.0,
+      0.35,
+      1
+     ],
+     "scale": 1.0,
+     "sheetX": 0.0,
+     "sheetY": 0.36525
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "doorway",
+     "tier2"
+    ],
+    "heightMax": 0.22,
+    "tris": 17
+   },
+   {
+    "id": "tower3",
+    "drawing": "tower",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.35
+     ],
+     "D": [
+      0.0,
+      0.35,
+      1
+     ],
+     "scale": 1.0,
+     "sheetX": 0.0,
+     "sheetY": 0.36525
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "doorway",
+     "tier3"
+    ],
+    "heightMax": 0.33,
+    "tris": 12
+   },
+   {
+    "id": "tower4",
+    "drawing": "tower",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.35
+     ],
+     "D": [
+      0.0,
+      0.35,
+      1
+     ],
+     "scale": 1.0,
+     "sheetX": 0.0,
+     "sheetY": 0.36525
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "doorway",
+     "tier4"
+    ],
+    "heightMax": 0.44,
+    "tris": 10
+   },
+   {
+    "id": "scaffold",
+    "drawing": "tower",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.35
+     ],
+     "D": [
+      0.0,
+      0.35,
+      1
+     ],
+     "scale": 1.0,
+     "sheetX": 0.0,
+     "sheetY": 0.36525
+    },
+    "instanced": false,
+    "namedTexels": {
+     "wood": [
+      "works",
+      "platform"
+     ]
+    },
+    "regions": [
+     "tier4",
+     "wood"
+    ],
+    "heightMax": 0.5563,
+    "tris": 324
+   },
+   {
+    "id": "kiln",
+    "drawing": "works",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.0,
+      0.5,
+      1
+     ],
+     "scale": 1.25,
+     "sheetX": -0.002,
+     "sheetY": 0.402
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "fire",
+     "kiln"
+    ],
+    "heightMax": 0.1683,
+    "tris": 269
+   },
+   {
+    "id": "bricks",
+    "drawing": "works",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.0,
+      0.5,
+      1
+     ],
+     "scale": 1.25,
+     "sheetX": -0.002,
+     "sheetY": 0.402
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "brick"
+    ],
+    "heightMax": 0.066,
+    "tris": 8
+   },
+   {
+    "id": "platform",
+    "drawing": "works",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.0,
+      0.5,
+      1
+     ],
+     "scale": 1.25,
+     "sheetX": -0.002,
+     "sheetY": 0.402
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "platform"
+    ],
+    "heightMax": 0.055,
+    "tris": 10
+   },
+   {
+    "id": "tarPit",
+    "drawing": "camp",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.0,
+      0.5,
+      1
+     ],
+     "scale": 1.3,
+     "sheetX": 0.02269,
+     "sheetY": 0.37385
+    },
+    "instanced": false,
+    "namedTexels": {
+     "rim": [
+      "works",
+      "kiln"
+     ]
+    },
+    "regions": [
+     "jar",
+     "rim",
+     "tar"
+    ],
+    "heightMax": 0.064,
+    "tris": 286
+   },
+   {
+    "id": "tents",
+    "drawing": "camp",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.0,
+      0.5,
+      1
+     ],
+     "scale": 1.3,
+     "sheetX": 0.02269,
+     "sheetY": 0.37385
+    },
+    "instanced": false,
+    "namedTexels": {
+     "doorway": [
+      "tower",
+      "doorway"
+     ]
+    },
+    "regions": [
+     "doorway",
+     "stripe",
+     "tent"
+    ],
+    "heightMax": 0.15,
+    "tris": 258
+   },
+   {
+    "id": "bricks2",
+    "drawing": "camp",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.0,
+      0.5,
+      1
+     ],
+     "scale": 1.3,
+     "sheetX": 0.02269,
+     "sheetY": 0.37385
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "brick"
+    ],
+    "heightMax": 0.072,
+    "tris": 8
+   },
+   {
+    "id": "palm",
+    "drawing": "palm",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 1.2,
+     "sheetX": -0.13451,
+     "sheetY": 0.7545
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "leaf",
+     "wood"
+    ],
+    "heightMax": 0.377,
+    "tris": 520
+   },
+   {
+    "id": "hills",
+    "drawing": "skyline",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 4.3,
+     "sheetX": 0.34,
+     "sheetY": 1.09
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "hills"
+    ],
+    "heightMax": 0.209,
+    "tris": 476
+   }
+  ],
+  "constUV": [
+   {
+    "node": "ground/ground",
+    "uv": [
+     0.2305,
+     0.85126
+    ],
+    "region": "ground"
+   },
+   {
+    "node": "road/ground",
+    "uv": [
+     0.2305,
+     0.85126
+    ],
+    "region": "ground"
+   },
+   {
+    "node": "towerBase/stair",
+    "uv": [
+     0.4995,
+     0.4454
+    ],
+    "region": "tier1"
+   },
+   {
+    "node": "scaffold/wood",
+    "uv": [
+     0.2295,
+     0.40057
+    ],
+    "region": "platform"
+   },
+   {
+    "node": "tents/doorway",
+    "uv": [
+     0.4995,
+     0.50652
+    ],
+    "region": "doorway"
+   },
+   {
+    "node": "tarPit/rim",
+    "uv": [
+     0.1215,
+     0.51793
+    ],
+    "region": "kiln"
+   }
+  ],
+  "clearance": {
+   "hard": "OK",
+   "nearest": {
+    "note": "[low zone (y+0.012..0.17), overhead (y+0.17..head top)] nearest plan distance (needs >= 0.05 / 0.035)",
+    "mark S01 boss in": [
+     0.243,
+     0.202
+    ],
+    "mark S01 boss stop": [
+     0.225,
+     0.295
+    ],
+    "mark S01 brick in": [
+     0.126,
+     0.086
+    ],
+    "mark S01 brick stop": [
+     0.347,
+     0.325
+    ],
+    "mark S01 strong in": [
+     0.192,
+     0.156
+    ],
+    "mark S01 strong stop": [
+     0.258,
+     0.262
+    ],
+    "mark KILN_FRONT": [
+     0.07,
+     0.341
+    ],
+    "mark S02 strong": [
+     0.091,
+     0.264
+    ],
+    "mark TAR_FRONT": [
+     0.103,
+     0.246
+    ],
+    "mark PLAT": [
+     0.17,
+     0.263
+    ],
+    "mark C_BRICK": [
+     0.17,
+     0.276
+    ],
+    "mark C_STRONG": [
+     0.137,
+     0.215
+    ],
+    "mark C_LANKY": [
+     0.211,
+     0.285
+    ],
+    "mark C_STOCKY": [
+     0.195,
+     0.23
+    ],
+    "mark C_MIXER": [
+     0.286,
+     0.269
+    ],
+    "mark S04 lanky a": [
+     0.092,
+     0.366
+    ],
+    "mark S04 lanky b": [
+     0.086,
+     0.229
+    ],
+    "mark S04 lanky c": [
+     0.078,
+     0.145
+    ],
+    "mark S04 stocky a": [
+     0.212,
+     0.279
+    ],
+    "mark S04 stocky b": [
+     0.136,
+     0.176
+    ],
+    "mark S04 stocky c": [
+     0.078,
+     0.145
+    ],
+    "mark S05 strut a": [
+     0.103,
+     0.199
+    ],
+    "mark S05 strut b": [
+     0.154,
+     0.195
+    ],
+    "mark S05 strut c": [
+     0.117,
+     0.195
+    ],
+    "mark S06 lanky a": [
+     0.09,
+     0.284
+    ],
+    "mark S06 lanky b": [
+     0.09,
+     0.145
+    ],
+    "mark S06 stocky": [
+     0.133,
+     0.165
+    ],
+    "mark M_BOSS": [
+     0.137,
+     0.214
+    ],
+    "mark M_LANKY": [
+     0.156,
+     0.256
+    ],
+    "mark M_STOCKY": [
+     0.222,
+     0.266
+    ],
+    "mark M_MIXER": [
+     0.309,
+     0.27
+    ],
+    "mark M_STRONG": [
+     0.17,
+     0.353
+    ],
+    "mark M_BRICK": [
+     0.171,
+     0.131
+    ],
+    "mark TOWER_FOOT": [
+     0.067,
+     0.144
+    ],
+    "mark S09 lanky": [
+     0.076,
+     0.237
+    ],
+    "mark S09 stocky": [
+     0.189,
+     0.229
+    ],
+    "mark S11 lanky b": [
+     0.07,
+     0.308
+    ],
+    "mark S11 lanky c": [
+     0.212,
+     0.485
+    ],
+    "mark S11 stocky b": [
+     0.265,
+     0.263
+    ],
+    "mark S11 stocky c": [
+     0.082,
+     0.079
+    ],
+    "mark S11 strong b": [
+     0.301,
+     0.552
+    ],
+    "mark S11 brick": [
+     0.338,
+     0.415
+    ],
+    "mark S11 mixer": [
+     0.184,
+     0.281
+    ],
+    "mark S12 boss": [
+     0.138,
+     0.215
+    ],
+    "mark S12 brick": [
+     0.143,
+     0.215
+    ],
+    "mark ROW boss": [
+     0.279,
+     0.419
+    ],
+    "mark ROW brick": [
+     0.33,
+     0.415
+    ],
+    "mark ROW strong": [
+     0.337,
+     0.415
+    ],
+    "mark ROW mixer": [
+     0.358,
+     0.379
+    ],
+    "mark ROW lanky": [
+     0.288,
+     0.26
+    ],
+    "mark ROW stocky": [
+     0.173,
+     0.17
+    ],
+    "walk S01 boss S01 boss in>S01 boss stop": [
+     0.225,
+     0.202
+    ],
+    "walk S01 brick S01 brick in>S01 brick stop": [
+     0.126,
+     0.086
+    ],
+    "walk S01 strong S01 strong in>S01 strong stop": [
+     0.192,
+     0.156
+    ],
+    "walk S04 lanky S04 lanky a>S04 lanky b": [
+     0.075,
+     0.229
+    ],
+    "walk S04 lanky S04 lanky b>S04 lanky c": [
+     0.078,
+     0.145
+    ],
+    "walk S04 stocky S04 stocky a>S04 stocky b": [
+     0.136,
+     0.176
+    ],
+    "walk S04 stocky S04 stocky b>S04 stocky c": [
+     0.078,
+     0.145
+    ],
+    "walk S05 boss S05 strut a>S05 strut b": [
+     0.103,
+     0.194
+    ],
+    "walk S05 boss S05 strut b>S05 strut c": [
+     0.117,
+     0.194
+    ],
+    "walk S06 lanky S06 lanky a>S06 lanky b": [
+     0.07,
+     0.145
+    ],
+    "walk S11 lanky M_LANKY>S11 lanky b": [
+     0.07,
+     0.254
+    ],
+    "walk S11 lanky S11 lanky b>S11 lanky c": [
+     0.07,
+     0.308
+    ],
+    "walk S11 stocky M_STOCKY>S11 stocky b": [
+     0.222,
+     0.263
+    ],
+    "walk S11 stocky S11 stocky b>S11 stocky c": [
+     0.082,
+     0.079
+    ],
+    "walk S11 strong M_STRONG>S11 strong b": [
+     0.17,
+     0.353
+    ]
+   },
+   "info": {
+    "platformTop": 0.055,
+    "towerFront": -0.28500000000000003,
+    "stairFront": -0.23700000000000004
+   }
+  },
+  "sheetLayout": {
+   "characters": {
+    "brick": {
+     "sheetX": -0.32,
+     "sheetY": 0.015,
+     "height": 0.33,
+     "box": [
+      -0.4499,
+      0.0188,
+      -0.1901,
+      0.3455
+     ]
+    },
+    "boss": {
+     "sheetX": 0.0,
+     "sheetY": 0.015,
+     "height": 0.37,
+     "box": [
+      -0.1364,
+      0.0192,
+      0.1364,
+      0.3859
+     ]
+    },
+    "strong": {
+     "sheetX": 0.32,
+     "sheetY": 0.015,
+     "height": 0.39,
+     "box": [
+      0.1788,
+      0.0194,
+      0.4612,
+      0.405
+     ]
+    }
+   },
+   "charactersFrom": "model/regions_characters.json"
+  },
+  "demoColours": {
+   "tier1": "#D9A066",
+   "tier2": "#E3B47A",
+   "tier3": "#C98D5A",
+   "tier4": "#E8C48E",
+   "stair": "#B8784A",
+   "doorway": "#3A2E2A",
+   "wood": "#8A5A32",
+   "kiln": "#C27048",
+   "fire": "#F29A2E",
+   "brick": "#C47A48",
+   "platform": "#B98A5E",
+   "rim": "#A8988A",
+   "tar": "#2E2A2C",
+   "jar": "#C46A3E",
+   "tent": "#EADBB8",
+   "stripe": "#B5523A",
+   "ground": "#DCC79A",
+   "road": "#E9CF96",
+   "hills": "#C2B07A",
+   "leaf": "#6E9A48",
+   "sky": "#BFD8EA"
+  },
+  "tris": 7004,
+  "budget": 60000
+ }
+}

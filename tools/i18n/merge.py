@@ -15,7 +15,7 @@ Table format (one entry per line, tab separated, \\n escaped): `<key>\\t<lang>\\
 import glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-EXTRA = ["fr", "de", "ja", "es", "ar", "pt"]
+EXTRA = ["fr", "de", "ja", "es", "ar", "pt", "yue"]   # yue = Cantonese, Traditional characters (docs/I18N.md §6)
 STAGING = f"{ROOT}/tools/i18n/staging"
 TABLE = f"{ROOT}/unity/Assets/DoodLive/Resources/i18n_stories.txt"
 

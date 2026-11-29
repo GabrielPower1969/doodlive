@@ -1,0 +1,85 @@
+{
+ "_doc": "Face decal per clip (docs/babel/CONTRACT.md §4, from pipeline/bb_characters.py CLIP_EXPRESSION, cut to this pack's clips). Lead decision (overnight): the chief builder's idle / walk / wave face is 'kind' (a confident smile), 'angry' only while he struts (march), 'laugh' while he shows off his plan; read by tools/story/pack.py.",
+ "boss": {
+  "default": "kind",
+  "clips": {
+   "idle": "kind",
+   "walk": "kind",
+   "march": "angry",
+   "angry_talk": "shout",
+   "show_plan": "laugh",
+   "fall_down": "shock",
+   "sit_look_up": "look_up",
+   "preach": "talk",
+   "talk": "talk",
+   "kneel": "pray",
+   "wave": "kind",
+   "cheer": "laugh"
+  }
+ },
+ "brick": {
+  "default": "gentle",
+  "clips": {
+   "idle": "gentle",
+   "walk": "gentle",
+   "talk": "talk",
+   "kneel_pray": "gentle",
+   "startle": "fright",
+   "nervous": "gulp",
+   "listen": "joy",
+   "cheer": "joy",
+   "wave": "joy"
+  }
+ },
+ "strong": {
+  "default": "happy",
+  "clips": {
+   "idle": "happy",
+   "walk": "happy",
+   "talk": "talk",
+   "laugh": "laugh",
+   "wave": "happy"
+  }
+ },
+ "mixer": {
+  "default": "happy",
+  "clips": {
+   "idle": "happy",
+   "listen": "happy",
+   "laugh": "laugh",
+   "wave": "happy",
+   "offer": "happy"
+  }
+ },
+ "lanky": {
+  "default": "happy",
+  "clips": {
+   "idle": "happy",
+   "walk": "happy",
+   "walk_puff": "puff",
+   "puff": "puff",
+   "shrug": "puzzled",
+   "duck": "shock",
+   "amazed": "amazed",
+   "listen": "happy",
+   "scratch_head": "puzzled",
+   "wave": "happy"
+  }
+ },
+ "stocky": {
+  "default": "happy",
+  "clips": {
+   "idle": "happy",
+   "walk": "happy",
+   "talk": "talk",
+   "listen": "happy",
+   "amazed": "amazed",
+   "walk_puff": "puff",
+   "puff": "puff",
+   "duck": "shock",
+   "boast": "happy",
+   "doze": "asleep",
+   "wave": "happy"
+  }
+ }
+}

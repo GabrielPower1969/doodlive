@@ -18,7 +18,7 @@ namespace DoodLive
         GUIStyle boxPaper, boxShade, boxSun, boxInk, boxOk, boxLeaf, boxDeep;
         Texture2D white, dot, disc, ring;
         readonly Dictionary<string, Texture2D> icons = new Dictionary<string, Texture2D>();
-        Font fUi, fZh, fDisplay, fJa, fAr;
+        Font fUi, fZh, fDisplay, fJa, fAr, fHk;
         float u, lip, gateHeld; bool gateJustOpened;   // the finger that opened the gate must not also close it on release
 
         float Fade(string key, bool visible, float speed = 4f)
@@ -101,7 +101,7 @@ namespace DoodLive
         {
             u = Mathf.Min(Screen.width, Screen.height) / 12.5f; lip = Mathf.Max(3, u * 0.12f);
             fUi = Resources.Load<Font>("Fonts/Fredoka-SemiBold"); fZh = Resources.Load<Font>("Fonts/ZCOOLKuaiLe-Regular"); fDisplay = Resources.Load<Font>("Fonts/Grandstander-Black");
-            fJa = Resources.Load<Font>("Fonts/NotoSansJP-Bold"); fAr = Resources.Load<Font>("Fonts/NotoSansArabic-Bold");
+            fJa = Resources.Load<Font>("Fonts/NotoSansJP-Bold"); fAr = Resources.Load<Font>("Fonts/NotoSansArabic-Bold"); fHk = Resources.Load<Font>("Fonts/NotoSansHK-Bold");   // Cantonese: Traditional + HKSCS characters (ZCOOL KuaiLe is Simplified only)
             stylesLang = L10n.Lang; libStyles.Clear();
             float fs = u * 0.52f, stroke = 3.5f;
             white = Texture2D.whiteTexture;
@@ -126,7 +126,7 @@ namespace DoodLive
             fpStyle = Text(null, u * 0.26f, new Color(1, 1, 1, 0.5f), TextAnchor.LowerRight, false);
         }
         // the face of each language: Chinese ZCOOL KuaiLe, Japanese Noto Sans JP, Arabic Noto Sans Arabic, Latin Fredoka
-        Font FontOf(string lang) { switch (L10n.Script(lang)) { case "han": return fZh; case "kana": return fJa ? fJa : fUi; case "arabic": return fAr ? fAr : fUi; default: return fUi; } }
+        Font FontOf(string lang) { switch (L10n.Script(lang)) { case "han": return fZh; case "hant": return fHk ? fHk : fZh; case "kana": return fJa ? fJa : fUi; case "arabic": return fAr ? fAr : fUi; default: return fUi; } }
         // buttons: Chinese and English keep ZCOOL KuaiLe (its Latin is playful); French, German, Spanish and Portuguese need
         // accents ZCOOL does not have, so they use Fredoka
         Font TagFont(string lang) => lang == "zh" || lang == "en" ? fZh : FontOf(lang);

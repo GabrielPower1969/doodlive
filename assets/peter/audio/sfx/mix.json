@@ -1,0 +1,101 @@
+{
+ "rule": "Files peak at -3 dBFS (CONTRACT section 7). Play each one-shot at its timeline t with gainDb (recommended mix level). Entries with loop: true are ambience beds: the whole file is a seamless loop (loopStart 0, loopEnd = secs); start it at its t and loop it until the music cue named in stopAtCue starts (fade out over fadeOutSec). crowd_far stops at hosanna; market_bustle stops at argue (= shot S06, CONTRACT 7).",
+ "peakDbfs": -3.0,
+ "sfx": [
+  {
+   "id": "crowd_murmur",
+   "secs": 6.0,
+   "loop": false,
+   "gainDb": -20,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -20.1
+  },
+  {
+   "id": "fire_crackle",
+   "secs": 8.0,
+   "loop": true,
+   "gainDb": -21,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -29.2,
+   "loopStart": 0.0,
+   "loopEnd": 8.0,
+   "stopAtCue": "morning_again",
+   "fadeInSec": 1.0,
+   "fadeOutSec": 1.5,
+   "seamRatio": 0.01,
+   "halfDb": 0.82
+  },
+  {
+   "id": "gust",
+   "secs": 2.2,
+   "loop": false,
+   "gainDb": -15,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -16.8
+  },
+  {
+   "id": "lake_lap",
+   "secs": 7.0,
+   "loop": false,
+   "gainDb": -20,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -20.8
+  },
+  {
+   "id": "net_creak",
+   "secs": 3.4,
+   "loop": false,
+   "gainDb": -15,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -20.3
+  },
+  {
+   "id": "rooster",
+   "secs": 1.7,
+   "loop": false,
+   "gainDb": -10,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -17.2
+  },
+  {
+   "id": "splash_big",
+   "secs": 1.4,
+   "loop": false,
+   "gainDb": -12,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -24.6
+  },
+  {
+   "id": "wind_loop",
+   "secs": 10.0,
+   "loop": true,
+   "gainDb": -19,
+   "samplePeak": -3.0,
+   "truePeak": -2.9,
+   "lufs": -16.9,
+   "loopStart": 0.0,
+   "loopEnd": 10.0,
+   "stopAtCue": "the_rock",
+   "fadeInSec": 1.0,
+   "fadeOutSec": 1.5,
+   "seamRatio": 0.142,
+   "halfDb": -0.48
+  },
+  {
+   "id": "wind_stop",
+   "secs": 4.0,
+   "loop": false,
+   "gainDb": -16,
+   "samplePeak": -3.0,
+   "truePeak": -2.9,
+   "lufs": -23.6
+  }
+ ]
+}

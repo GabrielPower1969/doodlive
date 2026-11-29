@@ -1,0 +1,2023 @@
+{
+ "version": 1,
+ "artHeightUnits": 1.227,
+ "lines": {
+  "outerPx": 4.5,
+  "detailPx": 3.0,
+  "note": "same weights as David & Goliath, Esther, Ruth and Jonah; faces come from decals"
+ },
+ "sheet": {
+  "page": [
+   1240,
+   1754
+  ],
+  "dpi": 150,
+  "art": [
+   120,
+   283,
+   1000,
+   1227
+  ],
+  "markers": [
+   [
+    62,
+    225
+   ],
+   [
+    1178,
+    225
+   ],
+   [
+    1178,
+    1568
+   ],
+   [
+    62,
+    1568
+   ]
+  ],
+  "markerSize": 64,
+  "title": {
+   "hanzi": "彼得和耶稣",
+   "pinyin": "bǐ dé hé yē sū",
+   "english": "Peter and Jesus",
+   "box": 76,
+   "gap": 60,
+   "cy": 110,
+   "label": "DoodLive · 涂上颜色，再用手机扫一扫",
+   "note": "box / gap / cy from tools/story/sheet_peter.py title-search (worst NCC 0.432, lastsupper-A4)"
+  },
+  "footer": {
+   "rect": [
+    210,
+    1604,
+    820,
+    110
+   ],
+   "lines": [
+    "四个黑方块要完整拍进画面 · 不要涂到黑方块上",
+    "路加福音 5; 22 · 马太福音 14; 16 · 约翰福音 21"
+   ],
+   "note": "centred on the page (x 620); line 1 at rect y + 40, line 2 at y + 76"
+  },
+  "edgeRule": "all ink except the four markers (fixed by the template) >= 6 mm (35.4 px) from every page edge; title cy keeps the pinyin >= 6 mm from the top"
+ },
+ "characters": {
+  "jesus": {
+   "height": 0.36,
+   "sheetX": 0.0,
+   "sheetY": 0.015
+  },
+  "peter": {
+   "height": 0.38,
+   "sheetX": 0.32,
+   "sheetY": 0.015
+  }
+ },
+ "set": {
+  "generatedBy": "pipeline/pe_shore.py (via mi_galilee.py)",
+  "doc": "docs/peter/SET.md",
+  "contract": "docs/peter/CONTRACT.md §6",
+  "root": "shore",
+  "units": "art-width units; glTF (x, h, z): page = XZ plane at h 0, +z toward the viewer, z 0 = art rect bottom",
+  "nodes": {
+   "house": [
+    -0.246,
+    0.0,
+    -0.4225
+   ],
+   "houseIn": [
+    -0.246,
+    0.0,
+    -0.4225
+   ],
+   "roofPatch": [
+    -0.24,
+    0.4,
+    -0.38
+   ],
+   "roofHole": [
+    -0.24,
+    0.4,
+    -0.38
+   ],
+   "rubble": [
+    -0.3,
+    0.0,
+    -0.44
+   ],
+   "stair": [
+    -0.529,
+    0.0,
+    -0.3225
+   ],
+   "bystander1": [
+    0.105,
+    0.0,
+    -0.345
+   ],
+   "bystander2": [
+    -0.06,
+    0.0,
+    -0.34
+   ],
+   "yard": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "figTree": [
+    0.16,
+    0.0,
+    -0.5
+   ],
+   "olivePress": [
+    0.12,
+    0.0,
+    -0.22
+   ],
+   "road": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "ground": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "beach": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "lakeWater": [
+    0.37,
+    0.0,
+    -0.354
+   ],
+   "boat": [
+    0.36,
+    0.06,
+    -0.34
+   ],
+   "cushion": [
+    0.505,
+    0.0591,
+    -0.34
+   ],
+   "hills": [
+    0.3,
+    0.0,
+    -0.575
+   ],
+   "bigRock": [
+    -0.47,
+    0.0,
+    0.11
+   ],
+   "brazier": [
+    0.02,
+    0.0,
+    -0.295
+   ],
+   "rooster": [
+    -0.027,
+    0.43,
+    -0.3
+   ],
+   "roosterCrow": [
+    -0.027,
+    0.43,
+    -0.3
+   ],
+   "fishNet": [
+    0.36,
+    0.0,
+    -0.215
+   ],
+   "fishPile": [
+    0.47,
+    0.0,
+    -0.045
+   ],
+   "fire": [
+    0.26,
+    0.0,
+    -0.075
+   ],
+   "lake": [
+    0.37,
+    0.0,
+    -0.354
+   ]
+  },
+  "footprints": {
+   "floor": [
+    -0.6,
+    -0.5875,
+    0.6,
+    0.21
+   ],
+   "room": {
+    "x": [
+     -0.452,
+     -0.04
+    ],
+    "z": [
+     -0.56,
+     -0.26
+    ]
+   },
+   "wallsOuter": {
+    "x": [
+     -0.478,
+     -0.014
+    ],
+    "zBack": -0.585
+   },
+   "roof": {
+    "x": [
+     -0.478,
+     -0.014
+    ],
+    "z": [
+     -0.56,
+     -0.26
+    ],
+    "top": 0.4,
+    "underside": 0.385,
+    "parapet": "back (back wall to 0.43) and right side; none left (stair) or front"
+   },
+   "door": {
+    "x": -0.04,
+    "z": [
+     -0.45,
+     -0.35
+    ],
+    "height": 0.26
+   },
+   "window": {
+    "x": [
+     -0.3,
+     -0.18
+    ],
+    "y": [
+     0.17,
+     0.29
+    ]
+   },
+   "sill": {
+    "z": [
+     -0.285,
+     -0.26
+    ],
+    "height": 0.01
+   },
+   "hole": {
+    "centre": [
+     -0.24,
+     -0.38
+    ],
+    "patch": 0.14,
+    "hole": 0.12
+   },
+   "stair": {
+    "x": [
+     -0.58,
+     -0.478
+    ],
+    "z": [
+     -0.06,
+     -0.44
+    ],
+    "steps": 10,
+    "landing": {
+     "z": [
+      -0.585,
+      -0.44
+     ],
+     "top": 0.4
+    }
+   },
+   "beams": {
+    "z": [
+     -0.27,
+     -0.505,
+     -0.545
+    ],
+    "bottom": 0.377
+   },
+   "lake": {
+    "x": [
+     0.14,
+     0.6
+    ],
+    "z": [
+     -0.5875,
+     -0.12
+    ],
+    "surface": 0.012,
+    "shore": "x 0.14, bending out to 0.225 behind z -0.47 (the fig tree's corner)"
+   },
+   "beach": {
+    "z": [
+     -0.12,
+     0.0
+    ]
+   },
+   "boat": {
+    "centre": [
+     0.36,
+     -0.34
+    ],
+    "x": [
+     0.158,
+     0.562
+    ],
+    "halfBeam": 0.07,
+    "deck": 0.06,
+    "mast": [
+     0.218,
+     -0.34
+    ],
+    "mastTop": 0.415,
+    "cushion": [
+     0.505,
+     -0.34
+    ]
+   },
+   "crowd": {
+    "bystander1": [
+     0.105,
+     -0.345,
+     "stand"
+    ],
+    "bystander2": [
+     -0.06,
+     -0.34,
+     "stand"
+    ]
+   },
+   "figTree": [
+    0.16,
+    -0.5
+   ],
+   "olivePress": [
+    0.12,
+    -0.22
+   ]
+  },
+  "animations": {
+   "lakeWave": {
+    "node": "lake",
+    "meshes": [
+     "lakeWater"
+    ],
+    "length": 4.0,
+    "fps": 24,
+    "loop": true
+   },
+   "boatRock": {
+    "node": "boat",
+    "length": 6.0,
+    "fps": 24,
+    "loop": true,
+    "rollDeg": 3.0,
+    "pitchDeg": 0.5,
+    "pivot": [
+     0.36,
+     0.06,
+     -0.34
+    ]
+   }
+  },
+  "hiddenAtStart": [
+   "roofHole",
+   "rubble",
+   "roosterCrow",
+   "fishNet",
+   "fishPile",
+   "fire",
+   "brazier",
+   "bystander1",
+   "bystander2"
+  ],
+  "uvRule": {
+   "linear": "a = A.P, b = B.P: u = a / scale + sheetX + 0.5, v = (b / scale + sheetY) / 1.227",
+   "edgeOn": "faces with |n . D| < 0.22 (n in drawing space) take one clean texel of their region",
+   "namedTexels": "no-raster bits (crowd, mast, oars, jars, ceiling, beams, twigs, pebbles, reeds, press) take one texel of a named (drawing, region); constUV in model/set_id_2x.json"
+  },
+  "drawings": {
+   "house": {
+    "A": [
+     1,
+     0,
+     -0.35
+    ],
+    "B": [
+     0,
+     1,
+     -0.5
+    ],
+    "D": [
+     0.35,
+     0.5,
+     1
+    ],
+    "scale": 1.62,
+    "cx": -0.236,
+    "y0": 0.785,
+    "members": [
+     "house",
+     "stair",
+     "roofPatch"
+    ],
+    "sheetX": -0.13764,
+    "sheetY": 0.76648,
+    "bboxSheet": [
+     -0.4827,
+     0.785,
+     0.0107,
+     1.2125
+    ]
+   },
+   "room": {
+    "A": [
+     1,
+     0,
+     -0.0
+    ],
+    "B": [
+     0,
+     1,
+     -0.35
+    ],
+    "D": [
+     0.0,
+     0.35,
+     1
+    ],
+    "scale": 2.36,
+    "cx": -0.382,
+    "y0": 0.565,
+    "decorOnly": [
+     "floor"
+    ],
+    "members": [
+     "houseIn"
+    ],
+    "sheetX": -0.27776,
+    "sheetY": 0.52644,
+    "bboxSheet": [
+     -0.4803,
+     0.565,
+     -0.2837,
+     0.7726
+    ]
+   },
+   "ground": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     0,
+     -1
+    ],
+    "D": [
+     0,
+     1,
+     0
+    ],
+    "scale": 3.0,
+    "cx": 0.146,
+    "y0": 0.43,
+    "decorOnly": [
+     "lake",
+     "lakeFar",
+     "beach",
+     "yard",
+     "road",
+     "ground"
+    ],
+    "members": [
+     "yard",
+     "road",
+     "ground",
+     "beach",
+     "lakeWater"
+    ],
+    "sheetX": 0.146,
+    "sheetY": 0.5,
+    "bboxSheet": [
+     -0.054,
+     0.43,
+     0.346,
+     0.6958
+    ]
+   },
+   "boat": {
+    "A": [
+     1,
+     0,
+     -0.35
+    ],
+    "B": [
+     0,
+     1,
+     -0.5
+    ],
+    "D": [
+     0.35,
+     0.5,
+     1
+    ],
+    "scale": 1.1,
+    "cx": 0.249,
+    "y0": 0.726,
+    "decorOnly": [
+     "hull",
+     "deck"
+    ],
+    "members": [
+     "boat",
+     "cushion"
+    ],
+    "sheetX": -0.17664,
+    "sheetY": 0.57885,
+    "bboxSheet": [
+     0.0546,
+     0.726,
+     0.4434,
+     1.0771
+    ]
+   },
+   "hills": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 1.62,
+    "cx": 0.262,
+    "y0": 1.096,
+    "decorOnly": [
+     "hills"
+    ],
+    "members": [
+     "hills"
+    ],
+    "sheetX": 0.07681,
+    "sheetY": 1.096,
+    "bboxSheet": [
+     0.0768,
+     1.096,
+     0.4472,
+     1.2096
+    ]
+   },
+   "fig": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 1.45,
+    "cx": -0.18,
+    "y0": 0.62,
+    "members": [
+     "figTree"
+    ],
+    "sheetX": -0.29025,
+    "sheetY": 0.46966,
+    "bboxSheet": [
+     -0.2574,
+     0.62,
+     -0.1026,
+     0.7086
+    ]
+   },
+   "rock": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 0.85,
+    "cx": -0.32,
+    "y0": 0.04,
+    "members": [
+     "bigRock"
+    ],
+    "sheetX": 0.19267,
+    "sheetY": 0.04,
+    "bboxSheet": [
+     -0.4612,
+     0.04,
+     -0.1788,
+     0.1828
+    ]
+   },
+   "rooster": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 0.42,
+    "cx": -0.3,
+    "y0": 0.36,
+    "members": [
+     "rooster"
+    ],
+    "sheetX": -0.23259,
+    "sheetY": -0.66226,
+    "bboxSheet": [
+     -0.3994,
+     0.36,
+     -0.2006,
+     0.5492
+    ]
+   }
+  },
+  "pieces": [
+   {
+    "id": "house",
+    "drawing": "house",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.35
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.35,
+      0.5,
+      1
+     ],
+     "scale": 1.62,
+     "sheetX": -0.13764,
+     "sheetY": 0.76648
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "door",
+     "roof",
+     "walls"
+    ],
+    "heightMax": 0.43,
+    "tris": 98
+   },
+   {
+    "id": "houseIn",
+    "drawing": "room",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.35
+     ],
+     "D": [
+      0.0,
+      0.35,
+      1
+     ],
+     "scale": 2.36,
+     "sheetX": -0.27776,
+     "sheetY": 0.52644
+    },
+    "instanced": false,
+    "namedTexels": {
+     "ceiling": [
+      "house",
+      "roof"
+     ],
+     "beam": [
+      "boat",
+      "hull"
+     ],
+     "jar": [
+      "house",
+      "roof"
+     ],
+     "wood": [
+      "boat",
+      "hull"
+     ],
+     "flame": [
+      "fig",
+      "fig"
+     ]
+    },
+    "regions": [
+     "beam",
+     "ceiling",
+     "flame",
+     "floor",
+     "jar",
+     "wallIn",
+     "wood"
+    ],
+    "heightMax": 0.385,
+    "tris": 588
+   },
+   {
+    "id": "roofPatch",
+    "drawing": "house",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.35
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.35,
+      0.5,
+      1
+     ],
+     "scale": 1.62,
+     "sheetX": -0.13764,
+     "sheetY": 0.76648
+    },
+    "instanced": false,
+    "namedTexels": {
+     "ceiling": [
+      "house",
+      "roof"
+     ]
+    },
+    "regions": [
+     "ceiling",
+     "roof"
+    ],
+    "heightMax": 0.4,
+    "tris": 4
+   },
+   {
+    "id": "roofHole",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "mud": [
+      "house",
+      "roof"
+     ],
+     "twig": [
+      "boat",
+      "hull"
+     ]
+    },
+    "regions": [
+     "mud",
+     "twig"
+    ],
+    "heightMax": 0.4069,
+    "tris": 884
+   },
+   {
+    "id": "rubble",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "mud": [
+      "house",
+      "roof"
+     ],
+     "twig": [
+      "boat",
+      "hull"
+     ]
+    },
+    "regions": [
+     "mud",
+     "twig"
+    ],
+    "heightMax": 0.0096,
+    "tris": 544
+   },
+   {
+    "id": "stair",
+    "drawing": "house",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.35
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.35,
+      0.5,
+      1
+     ],
+     "scale": 1.62,
+     "sheetX": -0.13764,
+     "sheetY": 0.76648
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "walls"
+    ],
+    "heightMax": 0.4,
+    "tris": 80
+   },
+   {
+    "id": "bystander1",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "robe": [
+      "house",
+      "door"
+     ],
+     "cloth": [
+      "boat",
+      "sail"
+     ],
+     "face": [
+      "house",
+      "walls"
+     ],
+     "hair": [
+      "boat",
+      "hull"
+     ]
+    },
+    "regions": [
+     "cloth",
+     "face",
+     "hair",
+     "robe"
+    ],
+    "heightMax": 0.2808,
+    "tris": 676
+   },
+   {
+    "id": "bystander2",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "robe": [
+      "boat",
+      "cushion"
+     ],
+     "cloth": [
+      "boat",
+      "deck"
+     ],
+     "face": [
+      "house",
+      "walls"
+     ],
+     "hair": [
+      "boat",
+      "hull"
+     ]
+    },
+    "regions": [
+     "cloth",
+     "face",
+     "hair",
+     "robe"
+    ],
+    "heightMax": 0.2956,
+    "tris": 676
+   },
+   {
+    "id": "yard",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 3.0,
+     "sheetX": 0.146,
+     "sheetY": 0.5
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "yard"
+    ],
+    "heightMax": 0.0024,
+    "tris": 437
+   },
+   {
+    "id": "figTree",
+    "drawing": "fig",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 1.45,
+     "sheetX": -0.29025,
+     "sheetY": 0.46966
+    },
+    "instanced": false,
+    "namedTexels": {
+     "trunk": [
+      "boat",
+      "hull"
+     ]
+    },
+    "regions": [
+     "fig",
+     "trunk"
+    ],
+    "heightMax": 0.3464,
+    "tris": 1792
+   },
+   {
+    "id": "olivePress",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "stone": [
+      "ground",
+      "beach"
+     ],
+     "beam": [
+      "boat",
+      "hull"
+     ]
+    },
+    "regions": [
+     "beam",
+     "stone"
+    ],
+    "heightMax": 0.066,
+    "tris": 256
+   },
+   {
+    "id": "road",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 3.0,
+     "sheetX": 0.146,
+     "sheetY": 0.5
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "road"
+    ],
+    "heightMax": 0.0028,
+    "tris": 838
+   },
+   {
+    "id": "ground",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 3.0,
+     "sheetX": 0.146,
+     "sheetY": 0.5
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "ground"
+    ],
+    "heightMax": 0.0022,
+    "tris": 1956
+   },
+   {
+    "id": "beach",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 3.0,
+     "sheetX": 0.146,
+     "sheetY": 0.5
+    },
+    "instanced": false,
+    "namedTexels": {
+     "pebble": [
+      "hills",
+      "hills"
+     ],
+     "reed": [
+      "fig",
+      "fig"
+     ]
+    },
+    "regions": [
+     "beach",
+     "pebble",
+     "reed"
+    ],
+    "heightMax": 0.0545,
+    "tris": 1434
+   },
+   {
+    "id": "lakeWater",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 3.0,
+     "sheetX": 0.146,
+     "sheetY": 0.5
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "lake",
+     "lakeFar"
+    ],
+    "heightMax": 0.0132,
+    "tris": 3087
+   },
+   {
+    "id": "boat",
+    "drawing": "boat",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.35
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.35,
+      0.5,
+      1
+     ],
+     "scale": 1.1,
+     "sheetX": -0.17664,
+     "sheetY": 0.57885
+    },
+    "instanced": false,
+    "namedTexels": {
+     "wood": [
+      "boat",
+      "hull"
+     ],
+     "net": [
+      "boat",
+      "sail"
+     ]
+    },
+    "regions": [
+     "deck",
+     "hull",
+     "net",
+     "sail",
+     "wood"
+    ],
+    "heightMax": 0.4174,
+    "tris": 2168
+   },
+   {
+    "id": "cushion",
+    "drawing": "boat",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.35
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.35,
+      0.5,
+      1
+     ],
+     "scale": 1.1,
+     "sheetX": -0.17664,
+     "sheetY": 0.57885
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "cushion"
+    ],
+    "heightMax": 0.0993,
+    "tris": 708
+   },
+   {
+    "id": "hills",
+    "drawing": "hills",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 1.62,
+     "sheetX": 0.07681,
+     "sheetY": 1.096
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "hills"
+    ],
+    "heightMax": 0.1841,
+    "tris": 824
+   },
+   {
+    "id": "bigRock",
+    "drawing": "rock",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 0.85,
+     "sheetX": 0.19267,
+     "sheetY": 0.04
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "rock"
+    ],
+    "heightMax": 0.1214,
+    "tris": 556
+   },
+   {
+    "id": "brazier",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "clay": [
+      "house",
+      "roof"
+     ],
+     "coal": [
+      "rock",
+      "rock"
+     ],
+     "stone": [
+      "rock",
+      "rock"
+     ]
+    },
+    "regions": [
+     "clay",
+     "coal",
+     "stone"
+    ],
+    "heightMax": 0.07,
+    "tris": 828
+   },
+   {
+    "id": "rooster",
+    "drawing": "rooster",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 0.42,
+     "sheetX": -0.23259,
+     "sheetY": -0.66226
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "beak",
+     "comb",
+     "rooster",
+     "tailF"
+    ],
+    "heightMax": 0.5088,
+    "tris": 904
+   },
+   {
+    "id": "roosterCrow",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "rooster": [
+      "rooster",
+      "rooster"
+     ],
+     "comb": [
+      "rooster",
+      "comb"
+     ],
+     "beak": [
+      "rooster",
+      "beak"
+     ],
+     "tailF": [
+      "rooster",
+      "tailF"
+     ]
+    },
+    "regions": [
+     "beak",
+     "comb",
+     "rooster",
+     "tailF"
+    ],
+    "heightMax": 0.5168,
+    "tris": 1024
+   },
+   {
+    "id": "fishNet",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "net": [
+      "boat",
+      "sail"
+     ],
+     "fish": [
+      "rock",
+      "rock"
+     ]
+    },
+    "regions": [
+     "fish",
+     "net"
+    ],
+    "heightMax": 0.0345,
+    "tris": 2380
+   },
+   {
+    "id": "fishPile",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "fish": [
+      "rock",
+      "rock"
+     ]
+    },
+    "regions": [
+     "fish"
+    ],
+    "heightMax": 0.0244,
+    "tris": 2664
+   },
+   {
+    "id": "fire",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "stone": [
+      "rock",
+      "rock"
+     ],
+     "wood": [
+      "boat",
+      "hull"
+     ],
+     "fish": [
+      "rock",
+      "rock"
+     ],
+     "bread": [
+      "house",
+      "roof"
+     ]
+    },
+    "regions": [
+     "bread",
+     "fish",
+     "stone",
+     "wood"
+    ],
+    "heightMax": 0.0448,
+    "tris": 1176
+   }
+  ],
+  "constUV": [
+   {
+    "node": "houseIn/ceiling",
+    "uv": [
+     0.2075,
+     0.9295
+    ],
+    "region": "roof"
+   },
+   {
+    "node": "houseIn/beam",
+    "uv": [
+     0.9195,
+     0.62795
+    ],
+    "region": "hull"
+   },
+   {
+    "node": "houseIn/jar",
+    "uv": [
+     0.2075,
+     0.9295
+    ],
+    "region": "roof"
+   },
+   {
+    "node": "houseIn/wood",
+    "uv": [
+     0.9195,
+     0.62795
+    ],
+    "region": "hull"
+   },
+   {
+    "node": "houseIn/flame",
+    "uv": [
+     0.3245,
+     0.5546
+    ],
+    "region": "fig"
+   },
+   {
+    "node": "roofPatch/ceiling",
+    "uv": [
+     0.2075,
+     0.9295
+    ],
+    "region": "roof"
+   },
+   {
+    "node": "figTree/trunk",
+    "uv": [
+     0.9195,
+     0.62795
+    ],
+    "region": "hull"
+   },
+   {
+    "node": "roofHole/mud",
+    "uv": [
+     0.2075,
+     0.9295
+    ],
+    "region": "roof"
+   },
+   {
+    "node": "roofHole/twig",
+    "uv": [
+     0.9195,
+     0.62795
+    ],
+    "region": "hull"
+   },
+   {
+    "node": "rubble/mud",
+    "uv": [
+     0.2075,
+     0.9295
+    ],
+    "region": "roof"
+   },
+   {
+    "node": "rubble/twig",
+    "uv": [
+     0.9195,
+     0.62795
+    ],
+    "region": "hull"
+   },
+   {
+    "node": "beach/pebble",
+    "uv": [
+     0.7425,
+     0.93602
+    ],
+    "region": "hills"
+   },
+   {
+    "node": "beach/reed",
+    "uv": [
+     0.3245,
+     0.5546
+    ],
+    "region": "fig"
+   },
+   {
+    "node": "olivePress/stone",
+    "uv": [
+     0.7505,
+     0.42339
+    ],
+    "region": "beach"
+   },
+   {
+    "node": "olivePress/beam",
+    "uv": [
+     0.9195,
+     0.62795
+    ],
+    "region": "hull"
+   },
+   {
+    "node": "boat/wood",
+    "uv": [
+     0.9195,
+     0.62795
+    ],
+    "region": "hull"
+   },
+   {
+    "node": "boat/net",
+    "uv": [
+     0.5845,
+     0.78932
+    ],
+    "region": "sail"
+   },
+   {
+    "node": "bystander1/robe",
+    "uv": [
+     0.4795,
+     0.80318
+    ],
+    "region": "door"
+   },
+   {
+    "node": "bystander1/cloth",
+    "uv": [
+     0.5845,
+     0.78932
+    ],
+    "region": "sail"
+   },
+   {
+    "node": "bystander1/face",
+    "uv": [
+     0.2915,
+     0.81459
+    ],
+    "region": "walls"
+   },
+   {
+    "node": "bystander1/hair",
+    "uv": [
+     0.9195,
+     0.62795
+    ],
+    "region": "hull"
+   },
+   {
+    "node": "bystander2/robe",
+    "uv": [
+     0.8865,
+     0.65648
+    ],
+    "region": "cushion"
+   },
+   {
+    "node": "bystander2/cloth",
+    "uv": [
+     0.7345,
+     0.64425
+    ],
+    "region": "deck"
+   },
+   {
+    "node": "bystander2/face",
+    "uv": [
+     0.2915,
+     0.81459
+    ],
+    "region": "walls"
+   },
+   {
+    "node": "bystander2/hair",
+    "uv": [
+     0.9195,
+     0.62795
+    ],
+    "region": "hull"
+   },
+   {
+    "node": "roosterCrow/rooster",
+    "uv": [
+     0.1965,
+     0.3533
+    ],
+    "region": "rooster"
+   },
+   {
+    "node": "roosterCrow/comb",
+    "uv": [
+     0.2335,
+     0.4348
+    ],
+    "region": "comb"
+   },
+   {
+    "node": "roosterCrow/beak",
+    "uv": [
+     0.2815,
+     0.40954
+    ],
+    "region": "beak"
+   },
+   {
+    "node": "roosterCrow/tailF",
+    "uv": [
+     0.1345,
+     0.37449
+    ],
+    "region": "tailF"
+   },
+   {
+    "node": "brazier/clay",
+    "uv": [
+     0.2075,
+     0.9295
+    ],
+    "region": "roof"
+   },
+   {
+    "node": "brazier/coal",
+    "uv": [
+     0.1385,
+     0.09087
+    ],
+    "region": "rock"
+   },
+   {
+    "node": "brazier/stone",
+    "uv": [
+     0.1385,
+     0.09087
+    ],
+    "region": "rock"
+   },
+   {
+    "node": "fishNet/net",
+    "uv": [
+     0.5845,
+     0.78932
+    ],
+    "region": "sail"
+   },
+   {
+    "node": "fishNet/fish",
+    "uv": [
+     0.1385,
+     0.09087
+    ],
+    "region": "rock"
+   },
+   {
+    "node": "fishPile/fish",
+    "uv": [
+     0.1385,
+     0.09087
+    ],
+    "region": "rock"
+   },
+   {
+    "node": "fire/stone",
+    "uv": [
+     0.1385,
+     0.09087
+    ],
+    "region": "rock"
+   },
+   {
+    "node": "fire/wood",
+    "uv": [
+     0.9195,
+     0.62795
+    ],
+    "region": "hull"
+   },
+   {
+    "node": "fire/fish",
+    "uv": [
+     0.1385,
+     0.09087
+    ],
+    "region": "rock"
+   },
+   {
+    "node": "fire/bread",
+    "uv": [
+     0.2075,
+     0.9295
+    ],
+    "region": "roof"
+   }
+  ],
+  "clearance": {
+   "hard": {
+    "mark B_JESUS": [
+     [
+      "boat",
+      0.0455,
+      0.0724
+     ],
+     [
+      "cushion",
+      0.0106,
+      0.1015
+     ]
+    ],
+    "roof above 0.412": {
+     "rooster": 0.4872,
+     "roosterCrow": 0.4897
+    }
+   },
+   "nearest": {
+    "note": "[low zone (y+0.012..0.17), overhead (y+0.17..head top)] nearest plan distance; needs >= 0.05 / >= 0.035",
+    "mark NETS_P": [
+     0.208,
+     0.279
+    ],
+    "mark NETS_A": [
+     0.212,
+     0.236
+    ],
+    "mark J_BEACH": [
+     0.157,
+     0.264
+    ],
+    "mark J_ROAD": [
+     0.239,
+     0.302
+    ],
+    "mark B_JESUS": [
+     0.011,
+     0.219
+    ],
+    "mark B_PETER": [
+     0.081,
+     0.131
+    ],
+    "mark B_ANDREW": [
+     0.052,
+     0.052
+    ],
+    "mark P_KNEEL": [
+     0.069,
+     0.14
+    ],
+    "mark J_WATER": [
+     0.078,
+     0.15
+    ],
+    "mark P_STEP": [
+     0.065,
+     0.188
+    ],
+    "mark P_SAVED": [
+     0.072,
+     0.208
+    ],
+    "mark R_JESUS": [
+     0.051,
+     0.32
+    ],
+    "mark R_PETER": [
+     0.102,
+     0.36
+    ],
+    "mark R_ANDREW": [
+     0.207,
+     0.3
+    ],
+    "mark R_JOHN": [
+     0.196,
+     0.41
+    ],
+    "mark C_PETER": [
+     0.067,
+     0.067
+    ],
+    "mark C_JESUS": [
+     0.05,
+     0.038
+    ],
+    "mark F_JESUS": [
+     0.172,
+     0.283
+    ],
+    "mark F_PETER": [
+     0.26,
+     0.345
+    ],
+    "mark F_ANDREW": [
+     0.251,
+     0.281
+    ],
+    "mark F_JOHN": [
+     0.331,
+     0.349
+    ],
+    "mark P_SHORE": [
+     0.22,
+     0.291
+    ],
+    "mark END_J": [
+     0.243,
+     0.363
+    ],
+    "mark END_P": [
+     0.3,
+     0.397
+    ],
+    "walk jesus 0.02,0.04>0.20,-0.04": [
+     0.157,
+     0.264
+    ],
+    "walk peter 0.35,-0.33>0.36,-0.34": [
+     0.069,
+     0.131
+    ],
+    "walk jesus 0.60,-0.20>0.49,-0.20": [
+     0.056,
+     0.127
+    ],
+    "walk peter 0.37,-0.20>0.39,-0.20": [
+     0.065,
+     0.142
+    ],
+    "walk peter 0.39,-0.20>0.40,-0.20": [
+     0.07,
+     0.205
+    ],
+    "walk peter 0.33,-0.17>0.33,-0.05": [
+     0.1,
+     0.187
+    ],
+    "lowered shaft": 0.106
+   },
+   "headroom": {
+    "jesus": {
+     "height": 0.36,
+     "ceiling": 0.385,
+     "beamsBottom": 0.377,
+     "free": 0.025
+    },
+    "peter": {
+     "height": 0.381,
+     "ceiling": 0.385,
+     "beamsBottom": 0.377,
+     "free": 0.004
+    },
+    "man": {
+     "height": 0.34,
+     "ceiling": 0.385,
+     "beamsBottom": 0.377,
+     "free": 0.045
+    }
+   },
+   "stairTreads": {}
+  },
+  "sheetLayout": {
+   "characters": {
+    "jesus": {
+     "sheetX": 0.0,
+     "sheetY": 0.015,
+     "height": 0.36,
+     "box": [
+      -0.1334,
+      0.0191,
+      0.1334,
+      0.3703
+     ]
+    },
+    "peter": {
+     "sheetX": 0.32,
+     "sheetY": 0.015,
+     "height": 0.38,
+     "box": [
+      0.1715,
+      0.0193,
+      0.4685,
+      0.396
+     ]
+    }
+   },
+   "charactersFrom": "model/regions_characters.json"
+  },
+  "demoColours": {
+   "walls": "#E6CFA0",
+   "roof": "#B8875A",
+   "door": "#4E8A86",
+   "wallIn": "#EBD8B0",
+   "floor": "#D9C08A",
+   "wood": "#6B4A30",
+   "yard": "#D8BE8E",
+   "road": "#E8D5A8",
+   "ground": "#C9C08A",
+   "beach": "#CDBFA6",
+   "lake": "#4A9AD8",
+   "lakeFar": "#2C6BAE",
+   "hull": "#8A5A3B",
+   "deck": "#C9A77A",
+   "sail": "#F3E9D2",
+   "cushion": "#9C3A3A",
+   "hills": "#8E86A8",
+   "fig": "#5E9A48",
+   "trunk": "#7A6650",
+   "rock": "#A39C92",
+   "clay": "#B5653A",
+   "coal": "#3A3330",
+   "rooster": "#F2E6CC",
+   "comb": "#D2402F",
+   "beak": "#E3A22A",
+   "tailF": "#3E6E4E",
+   "net": "#E9DDBF",
+   "fish": "#8FA4B8",
+   "stone": "#9C958C",
+   "bread": "#C98A4A"
+  },
+  "tris": 26582,
+  "budget": 70000
+ }
+}

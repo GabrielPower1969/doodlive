@@ -440,6 +440,8 @@ namespace DoodLive.Story
         {
             if (seeking) return;
             var c = cast != null ? cast.Clip(l.id) : Clip($"voice/{L10n.Lang}/{l.id}");
+            var fb = VoiceBank.FallbackLang(L10n.Lang);   // Cantonese line not voiced: the Mandarin clip (docs/I18N.md §6)
+            if (!c && cast == null && fb != null) c = Clip($"voice/{fb}/{l.id}");
             voice.Stop();
             if (c) { voice.clip = c; voice.volume = 1; voice.Play(); }
             Line = l;

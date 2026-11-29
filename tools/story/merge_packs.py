@@ -117,7 +117,8 @@ def merged(ms):
     s = load_json(STRINGS)
     for m in ms:
         for k, v in m.get("strings", {}).items():
-            s[k] = v                                          # dict keeps the position of an existing key
+            s[k] = {**s.get(k, {}), **v}                      # dict keeps the position of an existing key; the
+            # manifest's languages win, the others (fr de ja es ar pt yue from tools/i18n/merge.py) are kept
     out[STRINGS] = strings_file(s)
 
     order = {st["id"]: i for i, st in enumerate(stories)}

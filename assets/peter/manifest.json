@@ -1,0 +1,65 @@
+{
+ "_doc": "This pack's entries in the shared files; tools/story/merge_packs.py merges them (docs/STORY-KIT.md).",
+ "id": "peter",
+ "registry": {
+  "id": "peter",
+  "engine": "story",
+  "order": 14,
+  "title_zh": "彼得和耶稣",
+  "title_en": "Peter and Jesus",
+  "sheets": [
+   "peter-A4",
+   "peter-A4-demo"
+  ],
+  "cast": [
+   "jesus",
+   "peter",
+   "andrew",
+   "john"
+  ],
+  "paint": {
+   "andrew": "extras_paint.png",
+   "john": "extras_paint.png"
+  },
+  "set": "shore",
+  "version": 1,
+  "status": "beta"
+ },
+ "library": {
+  "id": "peter",
+  "pinyin": "bǐ dé hé yē sū",
+  "blurb_zh": "渔夫彼得一夜没打着鱼，耶稣叫他再撒一次网；他在水上走，往下沉时耶稣拉住他；他说了三次“不认识他”，耶稣还是在海边为他预备早饭，问他：“你爱我吗？”",
+  "blurb_en": "Fisherman Peter catches nothing all night until Jesus fills his nets; he walks on the water and Jesus catches him when he sinks; he says three times he doesn't know Jesus, and Jesus still cooks him breakfast on the beach and asks, “Do you love Me?”",
+  "minutes": 4,
+  "after": "risen"
+ },
+ "strings": {
+  "dg_jesus": {
+   "zh": "耶稣",
+   "en": "Jesus"
+  },
+  "dg_peter": {
+   "zh": "彼得",
+   "en": "Peter"
+  },
+  "dg_andrew": {
+   "zh": "安得烈",
+   "en": "Andrew"
+  },
+  "dg_john": {
+   "zh": "约翰",
+   "en": "John"
+  },
+  "dg_peter_girl": {
+   "zh": "使女",
+   "en": "The servant girl"
+  }
+ },
+ "fx": {
+  "note": "Peter and Jesus: no new C#; every effect is an existing FxDef or an alias (docs/peter/FX.md)",
+  "aliases": {
+   "fish_splash": "splash",
+   "beach_fire": "brazier_fire"
+  }
+ }
+}

@@ -10,7 +10,7 @@ Colour-in AR angel prototype. Static web app (three.js 0.170 vendored in `web/ve
 | Device state | `~/Library/Android/sdk/platform-tools/adb devices -l` |
 | Rebuild sheet / line art / template.json | `python3 tools/make_template.py` |
 | UI strings (both apps) | edit `tools/i18n/strings.json` → `python3 tools/gen_i18n.py` → `python3 tools/make_fonts.py` (font subsets follow the strings and `assets/david-goliath/timeline.json`) |
-| Languages (8: zh en fr de ja es ar pt) | translations → `tools/i18n/staging/<lang>.json` → `python3 tools/i18n/merge.py` → `gen_i18n.py` → `make_fonts.py`; voices `python3 tools/story/voice_i18n.py` (hours; resumable). Rules: `docs/I18N.md` |
+| Languages (9: zh en fr de ja es ar pt yue) | translations → `tools/i18n/staging/<lang>.json` → `python3 tools/i18n/merge.py` → `gen_i18n.py` → `make_fonts.py`; voices `python3 tools/story/voice_i18n.py` (hours; resumable), Cantonese `menv python tools/story/voice_yue.py` (Edge zh-HK, online). Rules: `docs/I18N.md` |
 | D&G editor preview (no phone) | `Unity -batchmode -quit -projectPath unity -executeMethod DoodLive.EditorTools.DGPreview.Render` → `unity/Builds/dg-preview/*.png`; then `git checkout unity/ProjectSettings/GraphicsSettings.asset` (L44) |
 | D&G assets (models, desert, sheet, checks) | `pipeline/dg_make_all.sh` (Blender headless; `$DG_WORK` defaults to `/tmp/dg_work`) |
 | Design tokens (both apps) | edit `tools/design/tokens.json` → `python3 tools/gen_tokens.py` (→ `web/tokens.css`, `DesignTokens.cs`) |
@@ -44,7 +44,7 @@ unity/Assets/DoodLive/Scripts/ARColoringController.Howto.cs   home "how to play"
 unity/Assets/DoodLive/Scripts/ARColoringController.SheetActions.cs  book page save PDF / share / print (2 s hold); Java in unity/Assets/Plugins/Android/
 unity/Assets/DoodLive/Scripts/Platform/  the platform layer: the ONLY place for Android / iOS code (Native.cs + Android/Ios/EditorPlatform.cs;
                        iOS native side unity/Assets/Plugins/iOS/DoodLivePlatform.mm). docs/PLATFORM-ARCHITECTURE.md v2
-unity/Assets/DoodLive/Scripts/L10n.cs (generated), StoryText.cs (story text in fr de ja es ar pt), ArabicText.cs (shaping + RTL for IMGUI)
+unity/Assets/DoodLive/Scripts/L10n.cs (generated), StoryText.cs (story text in fr de ja es ar pt yue), ArabicText.cs (shaping + RTL for IMGUI)
 unity/Assets/DoodLive/Editor/SheetPdfSetup.cs  print/<sheet>.pdf -> StreamingAssets/sheets/ + Resources/sheet_pdfs.json (generated, run by Setup)
 web/test.html          synthetic scan-pipeline test (PASS/FAIL)
 docs/UPGRADE.md        path to Unity + AR Foundation + OpenCV

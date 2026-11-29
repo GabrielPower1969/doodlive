@@ -53,7 +53,7 @@ namespace DoodLive.Story.EditorTools
             return results;
         }
 
-        static readonly string[] VoiceLangs = { "zh", "en", "fr", "de", "ja", "es", "pt" };   // Arabic: subtitles only (no Qwen3-TTS voice)
+        static readonly string[] VoiceLangs = { "zh", "en", "fr", "de", "ja", "es", "pt", "yue" };   // Arabic: subtitles only (no Qwen3-TTS voice); yue: edge-tts zh-HK (docs/I18N.md §6)
 
         static Result Setup(Entry e, Func<string, bool, int, Texture2D> importTexture)
         {

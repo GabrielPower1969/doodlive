@@ -6,11 +6,13 @@
 @font-face { font-family: "Nunito"; src: url("fonts/Nunito-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "ZCOOL KuaiLe"; src: url("fonts/ZCOOLKuaiLe-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Ma Shan Zheng"; src: url("fonts/MaShanZheng-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans HK"; src: url("fonts/NotoSansHK-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--c-paper); color: var(--c-ink);
   font-family: var(--f-ui), var(--f-zh-ui), "PingFang SC", "Noto Sans SC", sans-serif; font-weight: 600; touch-action: none; }
 :lang(zh-CN) body, html:lang(zh-CN) { font-family: var(--f-zh-ui), var(--f-ui), "PingFang SC", sans-serif; }
+:lang(zh-HK) body, html:lang(zh-HK) { font-family: var(--f-ui), "Noto Sans HK", "PingFang HK", sans-serif; }   /* Cantonese: Traditional + HKSCS */
 #video, #gl, #guide { position: fixed; inset: 0; width: 100vw; height: 100dvh; }
 #video { object-fit: cover; }
 #gl { z-index: 1; transition: filter .4s; }

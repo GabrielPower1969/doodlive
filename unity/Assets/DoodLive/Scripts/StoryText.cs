@@ -1,10 +1,11 @@
-// Story text in the extra languages (fr de ja es ar pt): titles, bookshelf blurbs, chapter titles and spoken lines.
-// Chinese and English stay in the timelines and library.json as before; the other six come from
+// Story text in the extra languages (fr de ja es ar pt yue): titles, bookshelf blurbs, chapter titles and spoken lines.
+// Chinese and English stay in the timelines and library.json as before; the other seven come from
 // Resources/i18n_stories.txt, written by tools/i18n/merge.py from assets/<story>/i18n.json (docs/I18N.md).
 //
 // The bookshelf and the subtitles keep their original look in Chinese and English: Chinese big, English small
 // underneath (Pick(...).second). In the other languages there is one line, in that language; a missing translation
-// falls back to English. Every getter returns logical order: call L10n.Show (one line) or ArabicText.Wrap (a
+// falls back to English, except Cantonese (yue), which falls back to Chinese (same characters, read in Cantonese).
+// Every getter returns logical order: call L10n.Show (one line) or ArabicText.Wrap (a
 // paragraph) before drawing Arabic.
 using System.Collections.Generic;
 using UnityEngine;
@@ -41,7 +42,7 @@ namespace DoodLive
             lang = lang ?? L10n.Lang;
             if (lang == "zh") return zh;
             if (lang == "en") return en;
-            return Get(key, lang) ?? en;
+            return Get(key, lang) ?? Fallback(lang, zh, en);
         }
 
         /// <summary>(main, second) for a two-line label. Chinese and English keep the original pair (Chinese, English);
@@ -50,8 +51,13 @@ namespace DoodLive
         {
             var l = L10n.Lang;
             if (l == "zh" || l == "en") return (zh, "zh", en);
-            return (Get(key, l) ?? en, Get(key, l) != null ? l : "en", null);
+            var t = Get(key, l);
+            if (t != null) return (t, l, null);
+            return l == "yue" && !string.IsNullOrEmpty(zh) ? (zh, "zh", null) : (en, "en", null);
         }
+
+        /// <summary>What a missing translation shows: Chinese for Cantonese, English for the rest.</summary>
+        static string Fallback(string lang, string zh, string en) => lang == "yue" && !string.IsNullOrEmpty(zh) ? zh : en;
 
         public static string Title(string story, string zh, string en) => In("t:" + story, zh, en);
         public static string Blurb(string story, string zh, string en) => In("b:" + story, zh, en);

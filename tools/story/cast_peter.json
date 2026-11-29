@@ -1,0 +1,293 @@
+{
+ "_doc": "Peter and Jesus voice cast (docs/peter/VOICE.md). narrator / jesus / peter / john / andrew are copied from cast_lastsupper.json (same people, same voices as Real Miracles and The King Who Serves, incl. the timbre pins). Run through tools/story/voice_peter.py (the lastsupper / risen guards).",
+ "names": {
+  "narrator": {
+   "zh": "讲故事的人",
+   "en": "Narrator"
+  },
+  "jesus": {
+   "zh": "耶稣",
+   "en": "Jesus"
+  },
+  "peter": {
+   "zh": "彼得",
+   "en": "Peter"
+  },
+  "john": {
+   "zh": "约翰",
+   "en": "John"
+  },
+  "andrew": {
+   "zh": "安得烈",
+   "en": "Andrew"
+  },
+  "girl": {
+   "zh": "使女",
+   "en": "The servant girl"
+  }
+ },
+ "refZh": {},
+ "sayMap": {},
+ "cast": {
+  "zh": {
+   "narrator": {
+    "engine": "qwen",
+    "voice": "vivian",
+    "takes": 2,
+    "minPace": 3.3,
+    "fx": "plain",
+    "chain": "expressive",
+    "instruct": "一位温暖的女讲故事人，像妈妈在床边给四到十岁的孩子讲圣经故事，声音亲切、生动、自然，语速正常流畅，不拖沓。这一句：",
+    "why": "copied from cast_lastsupper.json (one Jesus / Peter / John / Andrew / narrator across Real Miracles, The King Who Serves and this pack); takes 2 for the overnight run (the GPU lock was busy)"
+   },
+   "jesus": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 2,
+    "minPace": 2.6,
+    "maxPause": 1.2,
+    "f0Hz": [
+     120,
+     160
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "design": "男性，三十岁左右，嗓音温暖、清亮、柔和圆润，干净不沙哑，平静从容，亲切又带一点点俏皮的笑意，吐字清楚，像一位温柔的好老师，从不吼叫。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+    "mfccRef": [
+     447.53,
+     -191.85,
+     217.57,
+     -144.0,
+     137.73,
+     -92.19,
+     36.22,
+     25.25,
+     -24.54,
+     10.65,
+     -37.86,
+     36.54
+    ],
+    "mfccTol": 65,
+    "mfccWeight": 0.1,
+    "why": "copied from cast_lastsupper.json (one Jesus / Peter / John / Andrew / narrator across Real Miracles, The King Who Serves and this pack); takes 2 for the overnight run (the GPU lock was busy)"
+   },
+   "peter": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 2,
+    "minPace": 2.6,
+    "maxPause": 1.2,
+    "f0Hz": [
+     95,
+     135
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "design": "男性，四十多岁，身材高大魁梧的渔夫，低沉浑厚的男低音，胸腔共鸣很重，嗓门大但声音低，豪爽爱笑，热心肠，像一只友好的大熊。就算大喊大叫也是低沉的大嗓门，从不尖细。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，夸张好笑，但是不吓人，有真实的呼吸。大喊时声音也保持低沉。这一句：",
+    "why": "copied from cast_lastsupper.json (one Jesus / Peter / John / Andrew / narrator across Real Miracles, The King Who Serves and this pack); takes 2 for the overnight run (the GPU lock was busy)",
+    "mfccRef": [
+     399.67,
+     -235.13,
+     186.73,
+     -187.79,
+     137.01,
+     -122.44,
+     -2.34,
+     19.14,
+     -8.22,
+     0.22,
+     -64.88,
+     36.46
+    ],
+    "mfccTol": 65,
+    "mfccWeight": 0.1
+   },
+   "john": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     150,
+     210
+    ],
+    "f0Weight": 120,
+    "fx": "plain",
+    "chain": "expressive",
+    "minPace": 2.6,
+    "design": "男性，十八九岁，门徒里最年轻的一个，声音清亮、年轻、有活力，说话快，机灵又有点调皮，后来变得若有所思。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+    "why": "copied from cast_lastsupper.json (one Jesus / Peter / John / Andrew / narrator across Real Miracles, The King Who Serves and this pack); takes 2 for the overnight run (the GPU lock was busy)"
+   },
+   "andrew": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     105,
+     150
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "minPace": 2.6,
+    "design": "男性，三十多岁，彼得的弟弟，声音温和、轻柔、低调，说话慢条斯理，平静、淡定，有一点冷幽默，有点害羞，从不大声。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+    "why": "copied from cast_lastsupper.json (one Jesus / Peter / John / Andrew / narrator across Real Miracles, The King Who Serves and this pack); takes 2 for the overnight run (the GPU lock was busy)"
+   },
+   "girl": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     200,
+     300
+    ],
+    "f0Weight": 120,
+    "fx": "plain",
+    "chain": "expressive",
+    "minPace": 2.6,
+    "design": "女性，十六七岁的女仆，声音清脆、年轻、好奇，有点爱管闲事，说话直接，但不凶。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+    "why": "new role: young servant girl in the courtyard (Luke 22:56); bright and curious so the scene stays light"
+   }
+  },
+  "en": {
+   "narrator": {
+    "engine": "qwen",
+    "voice": "vivian",
+    "takes": 2,
+    "minPace": 2.6,
+    "maxPause": 1.2,
+    "fx": "plain",
+    "chain": "expressive",
+    "instruct": "A warm woman storyteller, like a mother at a child's bedside telling a Bible story to a child of four to ten: friendly, lively, natural, at a natural flowing pace, never dragging. This line: ",
+    "why": "copied from cast_lastsupper.json (one Jesus / Peter / John / Andrew / narrator across Real Miracles, The King Who Serves and this pack); takes 2 for the overnight run (the GPU lock was busy)"
+   },
+   "jesus": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 2,
+    "minPace": 2.2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     120,
+     160
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "design": "A man of about thirty with a warm, clear, soft and round voice, clean and never hoarse, calm and unhurried, kind with a hint of playful smile, crisp diction, like a gentle teacher who never shouts. Clear standard American English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+    "mfccRef": [
+     391.03,
+     -192.24,
+     231.9,
+     -178.53,
+     147.73,
+     -97.43,
+     24.48,
+     -4.5,
+     -25.99,
+     10.75,
+     -44.5,
+     30.48
+    ],
+    "mfccTol": 65,
+    "mfccWeight": 0.1,
+    "why": "copied from cast_lastsupper.json (one Jesus / Peter / John / Andrew / narrator across Real Miracles, The King Who Serves and this pack); takes 2 for the overnight run (the GPU lock was busy)"
+   },
+   "peter": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 2,
+    "minPace": 2.2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     95,
+     135
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "design": "A man in his forties, a big burly fisherman with a deep, booming bass voice, heavy chest resonance, loud but low, hearty and quick to laugh, warm-hearted like a friendly bear. Even when he shouts his voice stays deep and never turns shrill. Standard American English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: comic and big, never scary, with real breaths. Keep the voice deep and low even when shouting. This line: ",
+    "why": "copied from cast_lastsupper.json (one Jesus / Peter / John / Andrew / narrator across Real Miracles, The King Who Serves and this pack); takes 2 for the overnight run (the GPU lock was busy)",
+    "mfccRef": [
+     394.25,
+     -257.86,
+     171.33,
+     -197.83,
+     137.03,
+     -104.7,
+     -31.6,
+     -24.74,
+     -16.34,
+     -3.42,
+     -71.62,
+     32.65
+    ],
+    "mfccTol": 65,
+    "mfccWeight": 0.1
+   },
+   "john": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     150,
+     210
+    ],
+    "f0Weight": 120,
+    "fx": "plain",
+    "chain": "expressive",
+    "minPace": 2.2,
+    "design": "A young man of about nineteen, the youngest of the friends: a bright, clear, youthful voice, quick and a bit cheeky, later thoughtful. Standard American English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+    "why": "copied from cast_lastsupper.json (one Jesus / Peter / John / Andrew / narrator across Real Miracles, The King Who Serves and this pack); takes 2 for the overnight run (the GPU lock was busy)"
+   },
+   "andrew": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     105,
+     150
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "minPace": 2.2,
+    "design": "A man in his thirties, Peter's younger brother: a mild, soft-spoken, low-key voice, calm and unhurried, dry and deadpan, a little shy, never loud. Standard American English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+    "why": "copied from cast_lastsupper.json (one Jesus / Peter / John / Andrew / narrator across Real Miracles, The King Who Serves and this pack); takes 2 for the overnight run (the GPU lock was busy)"
+   },
+   "girl": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     200,
+     300
+    ],
+    "f0Weight": 120,
+    "fx": "plain",
+    "chain": "expressive",
+    "minPace": 2.2,
+    "design": "A girl of about sixteen, a servant: a clear, young, curious voice, a bit nosy and direct, never nasty. Standard American English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+    "why": "new role: young servant girl in the courtyard (Luke 22:56); bright and curious so the scene stays light"
+   }
+  }
+ },
+ "lines": {}
+}

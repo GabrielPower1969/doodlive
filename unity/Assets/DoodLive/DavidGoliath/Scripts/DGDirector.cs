@@ -343,6 +343,7 @@ namespace DoodLive.DavidGoliath
         {
             if (seeking) return;
             var c = Clip($"voice/{L10n.Lang}/{l.id}");   // no clip (Arabic, or a line not voiced yet): subtitles only
+            if (!c && L10n.Lang == "yue") c = Clip($"voice/zh/{l.id}");   // Cantonese line not voiced: the Mandarin clip (docs/I18N.md §6)
             voice.Stop();
             if (c) { voice.clip = c; voice.volume = 1; voice.Play(); }
             Line = l;

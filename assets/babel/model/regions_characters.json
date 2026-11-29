@@ -1,0 +1,1063 @@
+{
+ "version": 1,
+ "generatedBy": "pipeline/bb_characters.py",
+ "note": "Per character: colourable regions (face attribute st_region), the mesh parts that carry them, demo colour, bbox on the sheet (x, y in art units, y up from the art rect bottom), and anchors (regions too small to colour, or with a fixed colour, take a constant UV inside a larger region and print as detail lines). ID render for the line art: id_characters_2x.png/.json. All three printed men are the Real Miracles friend body (pipeline/mi_characters.py build_friend, unchanged) with this pack's costume. The five extras are not printed (offSheet).",
+ "sheet": {
+  "brick": {
+   "sheetX": -0.32,
+   "sheetY": 0.015
+  },
+  "boss": {
+   "sheetX": 0.0,
+   "sheetY": 0.015
+  },
+  "strong": {
+   "sheetX": 0.32,
+   "sheetY": 0.015
+  }
+ },
+ "sheetSource": "design.json",
+ "artHeightUnits": 1.227,
+ "characters": {
+  "brick": {
+   "height": 0.33,
+   "bboxSheet": [
+    -0.4499,
+    0.0188,
+    -0.1901,
+    0.3455
+   ],
+   "regions": {
+    "skin": {
+     "id": 1,
+     "hex": "#E0AE8A",
+     "zh": "皮肤",
+     "en": "skin",
+     "parts": [
+      "armL",
+      "armR",
+      "face",
+      "handL",
+      "handR",
+      "kneeL",
+      "kneeR",
+      "legL",
+      "legR"
+     ],
+     "bboxSheet": [
+      -0.4499,
+      0.0188,
+      -0.1901,
+      0.3297
+     ]
+    },
+    "hair": {
+     "id": 2,
+     "hex": "#A8A8A0",
+     "zh": "头发和胡子",
+     "en": "hair and beard",
+     "parts": [
+      "beard",
+      "hair"
+     ],
+     "bboxSheet": [
+      -0.3482,
+      0.2606,
+      -0.2918,
+      0.3254
+     ]
+    },
+    "tunic": {
+     "id": 3,
+     "hex": "#9A7650",
+     "zh": "长袍",
+     "en": "robe",
+     "parts": [
+      "tunic"
+     ],
+     "bboxSheet": [
+      -0.4071,
+      0.0404,
+      -0.2329,
+      0.2611
+     ]
+    },
+    "sandals": {
+     "id": 4,
+     "hex": "#7A4E2E",
+     "zh": "凉鞋",
+     "en": "sandals",
+     "parts": [
+      "legL",
+      "legR",
+      "sandalL",
+      "sandalR"
+     ],
+     "bboxSheet": [
+      -0.3638,
+      0.0152,
+      -0.2788,
+      0.0359
+     ],
+     "fixedColour": true,
+     "anchoredTo": "tunic",
+     "anchorUV": [
+      0.17925,
+      0.08415
+     ],
+     "printNote": "fixed colour from the face decal (UV1 swatch); print as detail lines"
+    },
+    "cap": {
+     "id": 5,
+     "hex": "#5A4A3A",
+     "zh": "帽子",
+     "en": "cap",
+     "parts": [
+      "cap"
+     ],
+     "bboxSheet": [
+      -0.3416,
+      0.3152,
+      -0.2984,
+      0.3455
+     ]
+    },
+    "shawl": {
+     "id": 6,
+     "hex": "#C45A36",
+     "zh": "披肩",
+     "en": "shawl",
+     "parts": [
+      "shawl"
+     ],
+     "bboxSheet": [
+      -0.3845,
+      0.1847,
+      -0.2555,
+      0.2563
+     ]
+    },
+    "mudbrick": {
+     "id": 7,
+     "hex": "#B8643A",
+     "zh": "砖",
+     "en": "brick",
+     "parts": [
+      "mudbrick"
+     ],
+     "bboxSheet": null,
+     "anchoredTo": "set.brick",
+     "anchorUV": [
+      0.2655,
+      0.4943
+     ],
+     "anchorSource": "design.json set.propAnchors",
+     "printNote": "hidden-by-default prop, not printed with the figure; takes the colour at anchorUV (override: design.json characters.brick.propUV.mudbrick)"
+    }
+   },
+   "faceDecal": {
+    "rectLocal": [
+     -0.02146,
+     0.25695,
+     0.02146,
+     0.29986
+    ],
+    "px": 512,
+    "default": "gentle",
+    "projection": "front",
+    "swatches": {
+     "sandals": [
+      0.955,
+      0.925,
+      0.995,
+      0.995
+     ]
+    },
+    "files": {
+     "gentle": "docs/babel/design/faces/brick_gentle.png",
+     "talk": "docs/babel/design/faces/brick_talk.png",
+     "look_up": "docs/babel/design/faces/brick_look_up.png",
+     "fright": "docs/babel/design/faces/brick_fright.png",
+     "gulp": "docs/babel/design/faces/brick_gulp.png",
+     "brave": "docs/babel/design/faces/brick_brave.png",
+     "joy": "docs/babel/design/faces/brick_joy.png",
+     "whisper": "docs/babel/design/faces/brick_whisper.png"
+    },
+    "clipExpression": {
+     "idle": "gentle",
+     "walk": "gentle",
+     "talk": "talk",
+     "kneel_pray": "gentle",
+     "kneel_look_up": "look_up",
+     "startle": "fright",
+     "nervous": "gulp",
+     "tiptoe": "gulp",
+     "knock": "gulp",
+     "hands_on": "brave",
+     "pour": "joy",
+     "listen": "joy",
+     "cheer": "joy",
+     "wave": "joy"
+    }
+   },
+   "blink": {
+    "bone": "eyelids",
+    "axis": "local Y (along the bone, pointing down)",
+    "open": 1.0,
+    "closed": 12.78,
+    "note": "scale the bone's Y; X/Z stay 1"
+   },
+   "restPose": {
+    "armDegBelowHorizontal": 55.0,
+    "facing": "+Z"
+   },
+   "props": {
+    "mudbrick": {
+     "bone": "mudbrick",
+     "mesh": "brick_mudbrick",
+     "node": "brick/mudbrick",
+     "shownByDefault": false
+    }
+   },
+   "partAnchors": {
+    "handL.skin": {
+     "target": "brick.FACE",
+     "uv": [
+      0.17975,
+      0.26059
+     ],
+     "local": [
+      -0.0003,
+      0.3048
+     ]
+    },
+    "handR.skin": {
+     "target": "brick.FACE",
+     "uv": [
+      0.17975,
+      0.26059
+     ],
+     "local": [
+      -0.0003,
+      0.3048
+     ]
+    },
+    "legL.skin": {
+     "target": "brick.FACE",
+     "uv": [
+      0.17975,
+      0.26059
+     ],
+     "local": [
+      -0.0003,
+      0.3048
+     ]
+    },
+    "legR.skin": {
+     "target": "brick.FACE",
+     "uv": [
+      0.17975,
+      0.26059
+     ],
+     "local": [
+      -0.0003,
+      0.3048
+     ]
+    },
+    "kneeL.skin": {
+     "target": "brick.FACE",
+     "uv": [
+      0.17975,
+      0.26059
+     ],
+     "local": [
+      -0.0003,
+      0.3048
+     ]
+    },
+    "kneeR.skin": {
+     "target": "brick.FACE",
+     "uv": [
+      0.17975,
+      0.26059
+     ],
+     "local": [
+      -0.0003,
+      0.3048
+     ]
+    },
+    "armL.skin": {
+     "target": "brick.FACE",
+     "uv": [
+      0.17975,
+      0.26059
+     ],
+     "local": [
+      -0.0003,
+      0.3048
+     ]
+    },
+    "armR.skin": {
+     "target": "brick.FACE",
+     "uv": [
+      0.17975,
+      0.26059
+     ],
+     "local": [
+      -0.0003,
+      0.3048
+     ]
+    }
+   }
+  },
+  "boss": {
+   "height": 0.37,
+   "bboxSheet": [
+    -0.1364,
+    0.0192,
+    0.1364,
+    0.3859
+   ],
+   "regions": {
+    "skin": {
+     "id": 8,
+     "hex": "#D2A07A",
+     "zh": "皮肤",
+     "en": "skin",
+     "parts": [
+      "armL",
+      "armR",
+      "face",
+      "handL",
+      "handR",
+      "kneeL",
+      "kneeR",
+      "legL",
+      "legR"
+     ],
+     "bboxSheet": [
+      -0.1364,
+      0.0192,
+      0.1364,
+      0.38
+     ]
+    },
+    "hair": {
+     "id": 9,
+     "hex": "#3E2A1E",
+     "zh": "头发和胡子",
+     "en": "hair and beard",
+     "parts": [
+      "beard",
+      "hair"
+     ],
+     "bboxSheet": [
+      -0.0277,
+      0.3142,
+      0.0277,
+      0.3859
+     ]
+    },
+    "tunic": {
+     "id": 10,
+     "hex": "#E0A22E",
+     "zh": "长袍",
+     "en": "robe",
+     "parts": [
+      "tunic"
+     ],
+     "bboxSheet": [
+      -0.0833,
+      0.0797,
+      0.0833,
+      0.3012
+     ]
+    },
+    "sandals": {
+     "id": 11,
+     "hex": "#7A4E2E",
+     "zh": "凉鞋",
+     "en": "sandals",
+     "parts": [
+      "legL",
+      "legR",
+      "sandalL",
+      "sandalR"
+     ],
+     "bboxSheet": [
+      -0.0436,
+      0.0152,
+      0.0407,
+      0.0384
+     ],
+     "fixedColour": true,
+     "anchoredTo": "tunic",
+     "anchorUV": [
+      0.49925,
+      0.10941
+     ],
+     "printNote": "fixed colour from the face decal (UV1 swatch); print as detail lines"
+    },
+    "belt": {
+     "id": 12,
+     "hex": "#7A4E2E",
+     "zh": "腰带",
+     "en": "belt / sash",
+     "parts": [
+      "belt"
+     ],
+     "bboxSheet": [
+      -0.0547,
+      0.1894,
+      0.048,
+      0.2443
+     ]
+    },
+    "cloak": {
+     "id": 13,
+     "hex": "#6E3F8E",
+     "zh": "披风",
+     "en": "travel cloak",
+     "parts": [
+      "cloak"
+     ],
+     "bboxSheet": [
+      -0.0621,
+      0.0977,
+      0.0621,
+      0.2962
+     ]
+    },
+    "plan": {
+     "id": 14,
+     "hex": "#F1E3C4",
+     "zh": "图纸",
+     "en": "plan",
+     "parts": [
+      "plan"
+     ],
+     "bboxSheet": null,
+     "anchoredTo": "set.tent",
+     "anchorUV": [
+      0.9235,
+      0.4943
+     ],
+     "anchorSource": "design.json set.propAnchors",
+     "printNote": "hidden-by-default prop, not printed with the figure; takes the colour at anchorUV (override: design.json characters.boss.propUV.plan)"
+    }
+   },
+   "faceDecal": {
+    "rectLocal": [
+     -0.02146,
+     0.30828,
+     0.02146,
+     0.35119
+    ],
+    "px": 512,
+    "default": "angry",
+    "projection": "front",
+    "swatches": {
+     "sandals": [
+      0.955,
+      0.925,
+      0.995,
+      0.995
+     ]
+    },
+    "files": {
+     "angry": "docs/babel/design/faces/boss_angry.png",
+     "shout": "docs/babel/design/faces/boss_shout.png",
+     "shock": "docs/babel/design/faces/boss_shock.png",
+     "look_up": "docs/babel/design/faces/boss_look_up.png",
+     "blind": "docs/babel/design/faces/boss_blind.png",
+     "pray": "docs/babel/design/faces/boss_pray.png",
+     "see": "docs/babel/design/faces/boss_see.png",
+     "kind": "docs/babel/design/faces/boss_kind.png",
+     "talk": "docs/babel/design/faces/boss_talk.png",
+     "laugh": "docs/babel/design/faces/boss_laugh.png",
+     "chew": "docs/babel/design/faces/boss_chew.png",
+     "whisper": "docs/babel/design/faces/boss_whisper.png"
+    },
+    "clipExpression": {
+     "idle": "angry",
+     "walk": "kind",
+     "march": "angry",
+     "angry_talk": "shout",
+     "show_plan": "angry",
+     "fall_down": "shock",
+     "sit_look_up": "look_up",
+     "get_up_blind": "blind",
+     "walk_blind": "blind",
+     "sit_pray": "pray",
+     "see_again": "see",
+     "kneel": "pray",
+     "eat_mudbrick": "chew",
+     "preach": "talk",
+     "talk": "talk",
+     "basket_wait": "whisper",
+     "basket_down": "whisper",
+     "basket_out": "whisper",
+     "tiptoe": "whisper",
+     "hug": "laugh",
+     "wave": "kind",
+     "cheer": "laugh"
+    }
+   },
+   "blink": {
+    "bone": "eyelids",
+    "axis": "local Y (along the bone, pointing down)",
+    "open": 1.0,
+    "closed": 12.78,
+    "note": "scale the bone's Y; X/Z stay 1"
+   },
+   "restPose": {
+    "armDegBelowHorizontal": 55.0,
+    "facing": "+Z"
+   },
+   "props": {
+    "plan": {
+     "bone": "plan",
+     "mesh": "boss_plan",
+     "node": "boss/plan",
+     "shownByDefault": false
+    }
+   },
+   "partAnchors": {
+    "handL.skin": {
+     "target": "boss.FACE",
+     "uv": [
+      0.49925,
+      0.25081
+     ],
+     "local": [
+      -0.0007,
+      0.2928
+     ]
+    },
+    "handR.skin": {
+     "target": "boss.FACE",
+     "uv": [
+      0.49925,
+      0.25081
+     ],
+     "local": [
+      -0.0007,
+      0.2928
+     ]
+    },
+    "legL.skin": {
+     "target": "boss.FACE",
+     "uv": [
+      0.49925,
+      0.25081
+     ],
+     "local": [
+      -0.0007,
+      0.2928
+     ]
+    },
+    "legR.skin": {
+     "target": "boss.FACE",
+     "uv": [
+      0.49925,
+      0.25081
+     ],
+     "local": [
+      -0.0007,
+      0.2928
+     ]
+    },
+    "kneeL.skin": {
+     "target": "boss.FACE",
+     "uv": [
+      0.49925,
+      0.25081
+     ],
+     "local": [
+      -0.0007,
+      0.2928
+     ]
+    },
+    "kneeR.skin": {
+     "target": "boss.FACE",
+     "uv": [
+      0.49925,
+      0.25081
+     ],
+     "local": [
+      -0.0007,
+      0.2928
+     ]
+    },
+    "armL.skin": {
+     "target": "boss.FACE",
+     "uv": [
+      0.49925,
+      0.25081
+     ],
+     "local": [
+      -0.0007,
+      0.2928
+     ]
+    },
+    "armR.skin": {
+     "target": "boss.FACE",
+     "uv": [
+      0.49925,
+      0.25081
+     ],
+     "local": [
+      -0.0007,
+      0.2928
+     ]
+    }
+   }
+  },
+  "strong": {
+   "height": 0.39,
+   "bboxSheet": [
+    0.1788,
+    0.0194,
+    0.4612,
+    0.405
+   ],
+   "regions": {
+    "skin": {
+     "id": 15,
+     "hex": "#B87C56",
+     "zh": "皮肤",
+     "en": "skin",
+     "parts": [
+      "armL",
+      "armR",
+      "face",
+      "handL",
+      "handR",
+      "kneeL",
+      "kneeR",
+      "legL",
+      "legR"
+     ],
+     "bboxSheet": [
+      0.1788,
+      0.0194,
+      0.4612,
+      0.3968
+     ]
+    },
+    "hair": {
+     "id": 16,
+     "hex": "#2A2420",
+     "zh": "头发和胡子",
+     "en": "hair and beard",
+     "parts": [
+      "beard",
+      "hair"
+     ],
+     "bboxSheet": [
+      0.2911,
+      0.3298,
+      0.3489,
+      0.405
+     ]
+    },
+    "tunic": {
+     "id": 17,
+     "hex": "#2F8A9A",
+     "zh": "长袍",
+     "en": "robe",
+     "parts": [
+      "tunic"
+     ],
+     "bboxSheet": [
+      0.2268,
+      0.0851,
+      0.4132,
+      0.3153
+     ]
+    },
+    "sandals": {
+     "id": 18,
+     "hex": "#7A4E2E",
+     "zh": "凉鞋",
+     "en": "sandals",
+     "parts": [
+      "legL",
+      "legR",
+      "sandalL",
+      "sandalR"
+     ],
+     "bboxSheet": [
+      0.2721,
+      0.0152,
+      0.365,
+      0.0397
+     ],
+     "fixedColour": true,
+     "anchoredTo": "tunic",
+     "anchorUV": [
+      0.81925,
+      0.11919
+     ],
+     "printNote": "fixed colour from the face decal (UV1 swatch); print as detail lines"
+    },
+    "belt": {
+     "id": 19,
+     "hex": "#B4502F",
+     "zh": "腰带",
+     "en": "belt / sash",
+     "parts": [
+      "belt"
+     ],
+     "bboxSheet": [
+      0.2652,
+      0.2179,
+      0.3748,
+      0.2543
+     ]
+    },
+    "mantle": {
+     "id": 20,
+     "hex": "#F1E3C4",
+     "zh": "外披",
+     "en": "mantle",
+     "parts": [
+      "mantle"
+     ],
+     "bboxSheet": [
+      0.267,
+      0.1615,
+      0.3873,
+      0.3095
+     ]
+    }
+   },
+   "faceDecal": {
+    "rectLocal": [
+     -0.02146,
+     0.32633,
+     0.02146,
+     0.36925
+    ],
+    "px": 512,
+    "default": "happy",
+    "projection": "front",
+    "swatches": {
+     "sandals": [
+      0.955,
+      0.925,
+      0.995,
+      0.995
+     ]
+    },
+    "files": {
+     "happy": "docs/babel/design/faces/strong_happy.png",
+     "talk": "docs/babel/design/faces/strong_talk.png",
+     "laugh": "docs/babel/design/faces/strong_laugh.png",
+     "kind": "docs/babel/design/faces/strong_kind.png"
+    },
+    "clipExpression": {
+     "idle": "happy",
+     "walk": "happy",
+     "talk": "talk",
+     "laugh": "laugh",
+     "wave": "happy",
+     "arm_round": "kind"
+    }
+   },
+   "blink": {
+    "bone": "eyelids",
+    "axis": "local Y (along the bone, pointing down)",
+    "open": 1.0,
+    "closed": 12.78,
+    "note": "scale the bone's Y; X/Z stay 1"
+   },
+   "restPose": {
+    "armDegBelowHorizontal": 55.0,
+    "facing": "+Z"
+   },
+   "props": {},
+   "partAnchors": {
+    "handL.skin": {
+     "target": "strong.FACE",
+     "uv": [
+      0.81975,
+      0.26304
+     ],
+     "local": [
+      -0.0003,
+      0.3078
+     ]
+    },
+    "handR.skin": {
+     "target": "strong.FACE",
+     "uv": [
+      0.81975,
+      0.26304
+     ],
+     "local": [
+      -0.0003,
+      0.3078
+     ]
+    },
+    "legL.skin": {
+     "target": "strong.FACE",
+     "uv": [
+      0.81975,
+      0.26304
+     ],
+     "local": [
+      -0.0003,
+      0.3078
+     ]
+    },
+    "legR.skin": {
+     "target": "strong.FACE",
+     "uv": [
+      0.81975,
+      0.26304
+     ],
+     "local": [
+      -0.0003,
+      0.3078
+     ]
+    },
+    "kneeL.skin": {
+     "target": "strong.FACE",
+     "uv": [
+      0.81975,
+      0.26304
+     ],
+     "local": [
+      -0.0003,
+      0.3078
+     ]
+    },
+    "kneeR.skin": {
+     "target": "strong.FACE",
+     "uv": [
+      0.81975,
+      0.26304
+     ],
+     "local": [
+      -0.0003,
+      0.3078
+     ]
+    },
+    "armL.skin": {
+     "target": "strong.FACE",
+     "uv": [
+      0.81975,
+      0.26304
+     ],
+     "local": [
+      -0.0003,
+      0.3078
+     ]
+    },
+    "armR.skin": {
+     "target": "strong.FACE",
+     "uv": [
+      0.81975,
+      0.26304
+     ],
+     "local": [
+      -0.0003,
+      0.3078
+     ]
+    }
+   }
+  }
+ },
+ "offSheet": {
+  "mixer": {
+   "height": 0.35,
+   "paint": "assets/babel/model/extras_paint.png",
+   "uv0": "paint texture",
+   "look": "short brown beard, striped blue-and-white head cloth, sand tunic, brown apron-sash; mudbrick (handR, hidden)",
+   "blendRigLocation": [
+    0.8,
+    0.0
+   ],
+   "faceDecal": {
+    "rectLocal": [
+     -0.02146,
+     0.27111,
+     0.02146,
+     0.31402
+    ],
+    "px": 512,
+    "default": "happy",
+    "swatches": {},
+    "files": {
+     "happy": "docs/babel/design/faces/mixer_happy.png",
+     "talk": "docs/babel/design/faces/mixer_talk.png",
+     "amazed": "docs/babel/design/faces/mixer_amazed.png",
+     "laugh": "docs/babel/design/faces/mixer_laugh.png"
+    },
+    "clipExpression": {
+     "idle": "happy",
+     "listen": "happy",
+     "laugh": "laugh",
+     "wave": "happy",
+     "offer": "happy"
+    }
+   },
+   "blink": {
+    "bone": "eyelids",
+    "axis": "local Y (along the bone, pointing down)",
+    "open": 1.0,
+    "closed": 12.78
+   },
+   "extraBones": {
+    "mudbrick": "handR"
+   },
+   "props": {
+    "mudbrick": {
+     "bone": "mudbrick",
+     "mesh": "mixer_mudbrick",
+     "node": "mixer/mudbrick",
+     "shownByDefault": false
+    }
+   },
+   "colours": {
+    "skin": "#C8946C",
+    "hair": "#5A3A26",
+    "tunic": "#E2C89A",
+    "cloth": "#3E8A5E",
+    "stripes": "#FFFFFF",
+    "belt": "#4A4440",
+    "apron": "#4A4440",
+    "sandals": "#7A4E2E",
+    "mudbrick": "#B8643A"
+   },
+   "tris": 17764
+  },
+  "lanky": {
+   "height": 0.41,
+   "paint": "assets/babel/model/extras_paint.png",
+   "uv0": "paint texture",
+   "look": "long and thin, tall mustard pointed cap, thin moustache, grey-blue tunic, rust sash, travel bags on the back; lantern (handR, hidden)",
+   "blendRigLocation": [
+    1.0,
+    0.0
+   ],
+   "faceDecal": {
+    "rectLocal": [
+     -0.02146,
+     0.31536,
+     0.02146,
+     0.35827
+    ],
+    "px": 512,
+    "default": "happy",
+    "swatches": {},
+    "files": {
+     "happy": "docs/babel/design/faces/lanky_happy.png",
+     "talk": "docs/babel/design/faces/lanky_talk.png",
+     "amazed": "docs/babel/design/faces/lanky_amazed.png",
+     "shock": "docs/babel/design/faces/lanky_shock.png",
+     "puff": "docs/babel/design/faces/lanky_puff.png",
+     "sleepy": "docs/babel/design/faces/lanky_sleepy.png",
+     "asleep": "docs/babel/design/faces/lanky_asleep.png",
+     "puzzled": "docs/babel/design/faces/lanky_puzzled.png"
+    },
+    "clipExpression": {
+     "idle": "happy",
+     "walk": "happy",
+     "walk_puff": "puff",
+     "puff": "puff",
+     "shrug": "puzzled",
+     "duck": "shock",
+     "amazed": "amazed",
+     "lead_hand": "happy",
+     "listen": "happy",
+     "scratch_head": "puzzled",
+     "lantern_peer": "puzzled",
+     "wave": "happy"
+    }
+   },
+   "blink": {
+    "bone": "eyelids",
+    "axis": "local Y (along the bone, pointing down)",
+    "open": 1.0,
+    "closed": 12.78
+   },
+   "extraBones": {},
+   "props": {},
+   "colours": {
+    "skin": "#C99268",
+    "hair": "#2A2018",
+    "tunic": "#C9B07A",
+    "belt": "#2F5A8A",
+    "cap": "#B23A3A",
+    "bags": "#8A6A4A",
+    "sandals": "#7A4E2E"
+   },
+   "tris": 17740
+  },
+  "stocky": {
+   "height": 0.3,
+   "paint": "assets/babel/model/extras_paint.png",
+   "uv0": "paint texture",
+   "look": "short and round, flat brown cap, bushy black beard, grey-blue tunic, rust sash, a bag",
+   "blendRigLocation": [
+    1.2,
+    0.0
+   ],
+   "faceDecal": {
+    "rectLocal": [
+     -0.02146,
+     0.23819,
+     0.02146,
+     0.2811
+    ],
+    "px": 512,
+    "default": "happy",
+    "swatches": {},
+    "files": {
+     "happy": "docs/babel/design/faces/stocky_happy.png",
+     "talk": "docs/babel/design/faces/stocky_talk.png",
+     "amazed": "docs/babel/design/faces/stocky_amazed.png",
+     "shock": "docs/babel/design/faces/stocky_shock.png",
+     "puff": "docs/babel/design/faces/stocky_puff.png",
+     "sleepy": "docs/babel/design/faces/stocky_sleepy.png",
+     "asleep": "docs/babel/design/faces/stocky_asleep.png",
+     "puzzled": "docs/babel/design/faces/stocky_puzzled.png"
+    },
+    "clipExpression": {
+     "idle": "happy",
+     "walk": "happy",
+     "talk": "talk",
+     "listen": "happy",
+     "amazed": "amazed",
+     "walk_puff": "puff",
+     "puff": "puff",
+     "duck": "shock",
+     "boast": "happy",
+     "doze": "asleep",
+     "wave": "happy"
+    }
+   },
+   "blink": {
+    "bone": "eyelids",
+    "axis": "local Y (along the bone, pointing down)",
+    "open": 1.0,
+    "closed": 12.78
+   },
+   "extraBones": {},
+   "props": {},
+   "colours": {
+    "skin": "#C08A62",
+    "hair": "#1E1814",
+    "tunic": "#A8643E",
+    "belt": "#3E6B4A",
+    "cap": "#E0A22E",
+    "bags": "#8A6A4A",
+    "sandals": "#7A4E2E"
+   },
+   "tris": 17574
+  }
+ },
+ "offSheetNote": "the five extras: not printed; UV0 samples model/extras_paint.png (fixed demo-palette paint, one flat colour per region), face decal on UV1 like the cast"
+}

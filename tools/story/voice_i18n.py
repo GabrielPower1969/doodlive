@@ -148,11 +148,29 @@ def main():
             rep_p = f"{ROOT}/assets/{story}/audio/voice/report-{lang}.json"
             sources = json.load(open(src_p)) if os.path.exists(src_p) else {}
             report = json.load(open(rep_p)) if os.path.exists(rep_p) else {}
+            cast_p = f"{HERE}/cast_{story}.json"
+            cast_lines = json.load(open(cast_p, encoding="utf-8")).get("lines", {}) if os.path.exists(cast_p) else {}
             with tts_lock.held(f"voice_i18n {story} {lang}"), tempfile.TemporaryDirectory() as tmp:
                 for line in tl["lines"]:
                     lid = line["id"]
                     text = tr.get("lines", {}).get(lid, {}).get(lang, "").strip()
                     done += 1
+                    if any(isinstance(v, dict) and v.get("speakLang") for v in cast_lines.get(lid, {}).values()):
+                        en = f"{ROOT}/assets/{story}/audio/voice/en/{lid}"   # spoken in another language in every track
+                        if os.path.exists(en + ".wav"):
+                            for ext in ("wav", "mp3"):
+                                if os.path.exists(f"{en}.{ext}"):
+                                    shutil.copyfile(f"{en}.{ext}", f"{out}/{lid}.{ext}")
+                            if not os.path.exists(f"{out}/{lid}.mp3"):
+                                V.ffmpeg("-i", f"{en}.wav", "-ac", "1", "-b:a", "96k", f"{out}/{lid}.mp3")
+                            sources[lid] = {"sig": "speakLang", "source": "copy:en (speakLang)"}
+                            report[lid] = dict(take=0, sec=round(V.duration(f"{out}/{lid}.wav"), 2), err=0.0, asr="",
+                                               tooLong=False, text=text, source="copy:en (speakLang)")
+                            json.dump(sources, open(src_p, "w"), ensure_ascii=False, indent=1)
+                            json.dump(report, open(rep_p, "w"), ensure_ascii=False, indent=1)
+                        else:
+                            print(f"   {lang} {lid}: speakLang line without an en clip yet, skipped")
+                        continue
                     if not text:
                         print(f"   {lang} {lid}: no translation, skipped"); continue
                     role = line.get("voice") or line.get("who") or "narrator"

@@ -244,6 +244,8 @@ namespace DoodLive.Story
                     if (clip) { src = pack; break; }
                 }
                 if (!clip) { clip = Resources.Load<AudioClip>($"{bundledDir}voice/{lang}/{l.id}"); if (clip) src = Bundled; }
+                var fb = FallbackLang(lang);   // Cantonese line not voiced: play the Mandarin clip (docs/I18N.md §6)
+                if (!clip && fb != null) { clip = Resources.Load<AudioClip>($"{bundledDir}voice/{fb}/{l.id}"); if (clip) src = Bundled; }
                 cast.Set(l.id, clip, src);
             }
             int n = tl?.lines?.Length ?? 0;
@@ -252,6 +254,10 @@ namespace DoodLive.Story
         }
 
         /// <summary>For StoryRetime.Load: installed clip length per line (0 = keep the baked slot).</summary>
+        /// <summary>The bundled language whose clip plays when a line has no clip in this one: Mandarin for Cantonese
+        /// (same story text, a voice is better than silence); null for every other language (subtitles only).</summary>
+        public static string FallbackLang(string lang) => lang == "yue" ? "zh" : null;
+
         public static Func<string, float> Durations(VoiceCast cast) => cast != null ? (Func<string, float>)cast.Duration : null;
 
         // ---------------- in-app recording ("mine") ----------------

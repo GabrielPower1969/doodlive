@@ -1,0 +1,74 @@
+{
+  "_doc": "This pack's entries in the shared files; tools/story/merge_packs.py merges them (docs/STORY-KIT.md). The registry entry is stored as `_registry_at_integration` (merge_packs ignores it) so the pack is not in the next APK until the lead renames it to `registry` at Integration (NEW-STORY.md §0, §6). `order` 14 assumes the `peter` pack takes 13: the lead sets the final number. `dg_god` (上帝 / God) is not repeated here: it already exists with all its translations (Exodus).",
+  "id": "babel",
+  "registry": {
+    "id": "babel",
+    "engine": "story",
+    "order": 15,
+    "title_zh": "巴别塔",
+    "title_en": "The Tower of Babel",
+    "sheets": [
+      "babel-A4",
+      "babel-A4-demo"
+    ],
+    "cast": [
+      "boss",
+      "brick",
+      "strong",
+      "mixer",
+      "lanky",
+      "stocky"
+    ],
+    "paint": {
+      "mixer": "extras_paint.png",
+      "lanky": "extras_paint.png",
+      "stocky": "extras_paint.png"
+    },
+    "set": "shinar",
+    "version": 1,
+    "status": "beta"
+  },
+  "library": {
+    "id": "babel",
+    "pinyin": "bā bié tǎ",
+    "blurb_zh": "很久以前，全世界的人都说一样的话。他们用砖盖一座通天高塔，想让自己出名——上帝变乱了他们的话，“砖！”“Comment？”“Was？”大家你听不懂我，我听不懂你！",
+    "blurb_en": "Long ago everyone spoke one language. The builders baked bricks for a tower up to the sky, to make a name for themselves, until God mixed up their words: “A brick!” “Comment?” “Was?” Nobody understands anybody!",
+    "minutes": 4,
+    "after": "peter"
+  },
+  "fx": {
+    "note": "The Tower of Babel: no new C#; every effect is an existing one or an alias (docs/babel/FX.md)",
+    "aliases": {
+      "lord_descends": "descend_light",
+      "words_mixed": "dizzy_stars",
+      "kiln_fire": "brazier_fire",
+      "tar_bubbles": "bubbles"
+    }
+  },
+  "strings": {
+    "dg_babel_boss": {
+      "zh": "工头",
+      "en": "The chief builder"
+    },
+    "dg_babel_brick": {
+      "zh": "老砖匠",
+      "en": "The old brickmaker"
+    },
+    "dg_babel_strong": {
+      "zh": "大力",
+      "en": "Big Strong"
+    },
+    "dg_babel_mixer": {
+      "zh": "拌沥青的",
+      "en": "The tar mixer"
+    },
+    "dg_babel_lanky": {
+      "zh": "高个子",
+      "en": "Lanky"
+    },
+    "dg_babel_stocky": {
+      "zh": "矮胖子",
+      "en": "Stocky"
+    }
+  }
+}

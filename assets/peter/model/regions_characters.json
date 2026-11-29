@@ -1,0 +1,855 @@
+{
+ "version": 1,
+ "generatedBy": "pipeline/pe_characters.py (via ls_characters.py)",
+ "note": "Per character: colourable regions (face attribute st_region), the mesh parts that carry them, demo colour, bbox on the sheet (x, y in art units, y up from the art rect bottom; the donkey's in side view, nose to -X), and anchors (regions too small to colour, or with a fixed colour, take a constant UV inside a larger region and print as detail lines). ID render for the line art: id_characters_2x.png/.json. Jesus and Peter are the Real Miracles designs (pipeline/mi_characters.py builders, unchanged) plus this pack's props. The five extras are not printed (offSheet).",
+ "sheet": {
+  "jesus": {
+   "sheetX": 0.0,
+   "sheetY": 0.015
+  },
+  "peter": {
+   "sheetX": 0.32,
+   "sheetY": 0.015
+  }
+ },
+ "sheetSource": "defaults",
+ "artHeightUnits": 1.227,
+ "characters": {
+  "jesus": {
+   "height": 0.36,
+   "bboxSheet": [
+    -0.1334,
+    0.0191,
+    0.1334,
+    0.3703
+   ],
+   "regions": {
+    "skin": {
+     "id": 1,
+     "hex": "#C99268",
+     "zh": "皮肤",
+     "en": "skin",
+     "parts": [
+      "face",
+      "handL",
+      "handR",
+      "legL",
+      "legR"
+     ],
+     "bboxSheet": [
+      -0.1334,
+      0.0191,
+      0.1334,
+      0.3655
+     ]
+    },
+    "hair": {
+     "id": 2,
+     "hex": "#4A3020",
+     "zh": "头发和胡子",
+     "en": "hair and beard",
+     "parts": [
+      "beard",
+      "hair"
+     ],
+     "bboxSheet": [
+      -0.0271,
+      0.2879,
+      0.0269,
+      0.3703
+     ]
+    },
+    "tunic": {
+     "id": 3,
+     "hex": "#F2E8D2",
+     "zh": "长衣",
+     "en": "tunic",
+     "parts": [
+      "tunic"
+     ],
+     "bboxSheet": [
+      -0.1285,
+      0.0468,
+      0.1286,
+      0.2825
+     ]
+    },
+    "sandals": {
+     "id": 4,
+     "hex": "#7A4E2E",
+     "zh": "凉鞋",
+     "en": "sandals",
+     "parts": [
+      "legL",
+      "legR",
+      "sandalL",
+      "sandalR"
+     ],
+     "bboxSheet": [
+      -0.0431,
+      0.0152,
+      0.0404,
+      0.0378
+     ],
+     "fixedColour": true,
+     "anchoredTo": "tunic",
+     "anchorUV": [
+      0.47375,
+      0.05522
+     ],
+     "printNote": "fixed colour from the face decal (UV1 swatch); print as detail lines"
+    },
+    "mantle": {
+     "id": 5,
+     "hex": "#9A5B34",
+     "zh": "外袍",
+     "en": "mantle",
+     "parts": [
+      "mantle"
+     ],
+     "bboxSheet": [
+      -0.0723,
+      0.0862,
+      0.0815,
+      0.2873
+     ]
+    },
+    "belt": {
+     "id": 6,
+     "hex": "#D2AE74",
+     "zh": "腰带",
+     "en": "belt",
+     "parts": [
+      "belt",
+      "beltFringe"
+     ],
+     "bboxSheet": [
+      -0.0528,
+      0.1313,
+      0.0525,
+      0.2315
+     ]
+    },
+    "towel": {
+     "id": 7,
+     "hex": "#F5F1E6",
+     "zh": "毛巾",
+     "en": "towel",
+     "parts": [
+      "towel"
+     ],
+     "bboxSheet": null,
+     "anchoredTo": "jesus.tunic",
+     "anchorUV": [
+      0.47375,
+      0.05522
+     ],
+     "printNote": "hidden-by-default prop, not printed with the figure; takes the colour at anchorUV (override: design.json characters.jesus.propUV.towel)"
+    },
+    "basin": {
+     "id": 8,
+     "hex": "#C46A3E",
+     "zh": "水盆",
+     "en": "basin",
+     "parts": [
+      "basin"
+     ],
+     "bboxSheet": null,
+     "anchoredTo": "peter.tunic",
+     "anchorUV": [
+      0.82125,
+      0.14242
+     ],
+     "printNote": "hidden-by-default prop, not printed with the figure; takes the colour at anchorUV (override: design.json characters.jesus.propUV.basin)"
+    },
+    "bread": {
+     "id": 9,
+     "hex": "#C98A4A",
+     "zh": "饼",
+     "en": "bread",
+     "parts": [
+      "bread"
+     ],
+     "bboxSheet": null,
+     "anchoredTo": "jesus.belt",
+     "anchorUV": [
+      0.47875,
+      0.17502
+     ],
+     "printNote": "hidden-by-default prop, not printed with the figure; takes the colour at anchorUV (override: design.json characters.jesus.propUV.bread)"
+    },
+    "cup": {
+     "id": 10,
+     "hex": "#C46A3E",
+     "zh": "杯",
+     "en": "cup",
+     "parts": [
+      "cup"
+     ],
+     "bboxSheet": null,
+     "anchoredTo": "peter.tunic",
+     "anchorUV": [
+      0.82125,
+      0.14242
+     ],
+     "printNote": "hidden-by-default prop, not printed with the figure; takes the colour at anchorUV (override: design.json characters.jesus.propUV.cup)"
+    }
+   },
+   "faceDecal": {
+    "rectLocal": [
+     -0.02232,
+     0.29174,
+     0.02232,
+     0.33638
+    ],
+    "px": 512,
+    "default": "kind",
+    "projection": "front",
+    "swatches": {
+     "sandals": [
+      0.955,
+      0.925,
+      0.995,
+      0.995
+     ]
+    },
+    "files": {
+     "kind": "docs/peter/design/faces/jesus_kind.png",
+     "talk": "docs/peter/design/faces/jesus_talk.png",
+     "smile": "docs/peter/design/faces/jesus_smile.png",
+     "laugh": "docs/peter/design/faces/jesus_laugh.png",
+     "firm": "docs/peter/design/faces/jesus_firm.png",
+     "gentle": "docs/peter/design/faces/jesus_gentle.png",
+     "look_up": "docs/peter/design/faces/jesus_look_up.png",
+     "sad": "docs/peter/design/faces/jesus_sad.png"
+    },
+    "clipExpression": {
+     "idle": "kind",
+     "talk": "talk",
+     "walk": "kind",
+     "stand_talk": "talk",
+     "ride": "kind",
+     "ride_wave": "smile",
+     "ride_talk": "talk",
+     "sad_look": "sad",
+     "tip_table": "firm",
+     "firm_talk": "firm",
+     "open_cage": "firm",
+     "rise_towel": "gentle",
+     "kneel_wash": "gentle",
+     "kneel_talk": "talk",
+     "kneel_laugh": "laugh",
+     "sit_supper": "kind",
+     "bless_bread": "look_up",
+     "lift_cup": "gentle",
+     "smile": "smile",
+     "laugh": "laugh",
+     "wave": "smile"
+    }
+   },
+   "blink": {
+    "bone": "eyelids",
+    "axis": "local Y (along the bone, pointing down)",
+    "open": 1.0,
+    "closed": 12.78,
+    "note": "scale the bone's Y; X/Z stay 1"
+   },
+   "restPose": {
+    "armDegBelowHorizontal": 55.0,
+    "facing": "+Z"
+   },
+   "props": {
+    "towel": {
+     "bone": "towel",
+     "mesh": "jesus_towel",
+     "node": "jesus/towel",
+     "shownByDefault": false
+    },
+    "basin": {
+     "bone": "basin",
+     "mesh": "jesus_basin",
+     "node": "jesus/basin",
+     "shownByDefault": false
+    },
+    "bread": {
+     "bone": "bread",
+     "mesh": "jesus_bread",
+     "node": "jesus/bread",
+     "shownByDefault": false
+    },
+    "cup": {
+     "bone": "cup",
+     "mesh": "jesus_cup",
+     "node": "jesus/cup",
+     "shownByDefault": false
+    }
+   },
+   "partAnchors": {
+    "handL.skin": {
+     "target": "jesus.FACE",
+     "uv": [
+      0.49325,
+      0.23411
+     ],
+     "local": [
+      -0.0067,
+      0.2723
+     ]
+    },
+    "handR.skin": {
+     "target": "jesus.FACE",
+     "uv": [
+      0.49325,
+      0.23411
+     ],
+     "local": [
+      -0.0067,
+      0.2723
+     ]
+    },
+    "legL.skin": {
+     "target": "jesus.FACE",
+     "uv": [
+      0.49325,
+      0.23411
+     ],
+     "local": [
+      -0.0067,
+      0.2723
+     ]
+    },
+    "legR.skin": {
+     "target": "jesus.FACE",
+     "uv": [
+      0.49325,
+      0.23411
+     ],
+     "local": [
+      -0.0067,
+      0.2723
+     ]
+    },
+    "beltFringe.belt": {
+     "target": "jesus.belt",
+     "uv": [
+      0.47875,
+      0.17502
+     ],
+     "local": [
+      -0.0212,
+      0.1997
+     ]
+    }
+   }
+  },
+  "peter": {
+   "height": 0.38,
+   "bboxSheet": [
+    0.1715,
+    0.0193,
+    0.4685,
+    0.396
+   ],
+   "regions": {
+    "skin": {
+     "id": 11,
+     "hex": "#BF8460",
+     "zh": "皮肤",
+     "en": "skin",
+     "parts": [
+      "armL",
+      "armR",
+      "face",
+      "handL",
+      "handR",
+      "kneeL",
+      "kneeR",
+      "legL",
+      "legR"
+     ],
+     "bboxSheet": [
+      0.1715,
+      0.0193,
+      0.4685,
+      0.3793
+     ]
+    },
+    "hair": {
+     "id": 12,
+     "hex": "#231A16",
+     "zh": "头发和胡子",
+     "en": "hair and beard",
+     "parts": [
+      "beard",
+      "hair"
+     ],
+     "bboxSheet": [
+      0.2791,
+      0.3066,
+      0.3609,
+      0.3901
+     ]
+    },
+    "headcloth": {
+     "id": 13,
+     "hex": "#6E8AA6",
+     "zh": "头巾",
+     "en": "head cloth",
+     "parts": [
+      "headcloth"
+     ],
+     "bboxSheet": [
+      0.2858,
+      0.2959,
+      0.3543,
+      0.396
+     ]
+    },
+    "tunic": {
+     "id": 14,
+     "hex": "#B4502F",
+     "zh": "长衣",
+     "en": "tunic",
+     "parts": [
+      "tunic"
+     ],
+     "bboxSheet": [
+      0.2162,
+      0.1293,
+      0.4238,
+      0.3053
+     ]
+    },
+    "sandals": {
+     "id": 15,
+     "hex": "#7A4E2E",
+     "zh": "凉鞋",
+     "en": "sandals",
+     "parts": [
+      "legL",
+      "legR",
+      "sandalL",
+      "sandalR"
+     ],
+     "bboxSheet": [
+      0.2693,
+      0.0152,
+      0.3674,
+      0.0391
+     ],
+     "fixedColour": true,
+     "anchoredTo": "tunic",
+     "anchorUV": [
+      0.82125,
+      0.14242
+     ],
+     "printNote": "fixed colour from the face decal (UV1 swatch); print as detail lines"
+    },
+    "vest": {
+     "id": 16,
+     "hex": "#D9C29A",
+     "zh": "背心",
+     "en": "vest",
+     "parts": [
+      "vest"
+     ],
+     "bboxSheet": [
+      0.225,
+      0.2471,
+      0.415,
+      0.3025
+     ]
+    },
+    "waistcloth": {
+     "id": 17,
+     "hex": "#5A3A26",
+     "zh": "腰布",
+     "en": "waist cloth",
+     "parts": [
+      "waistcloth"
+     ],
+     "bboxSheet": [
+      0.2613,
+      0.2198,
+      0.3789,
+      0.2578
+     ]
+    },
+    "rope": {
+     "id": 18,
+     "hex": "#C8A472",
+     "zh": "绳腰带",
+     "en": "rope belt",
+     "parts": [
+      "rope"
+     ],
+     "bboxSheet": [
+      0.2572,
+      0.1981,
+      0.3828,
+      0.2421
+     ],
+     "fixedColour": true,
+     "anchoredTo": "waistcloth",
+     "anchorUV": [
+      0.81875,
+      0.20314
+     ],
+     "printNote": "fixed colour from the face decal (UV1 swatch); print as detail lines"
+    },
+    "palm": {
+     "id": 19,
+     "hex": "#5E9A48",
+     "zh": "棕树枝",
+     "en": "palm frond",
+     "parts": [
+      "palm"
+     ],
+     "bboxSheet": null,
+     "anchoredTo": "peter.vest",
+     "anchorUV": [
+      0.85425,
+      0.22311
+     ],
+     "printNote": "hidden-by-default prop, not printed with the figure; takes the colour at anchorUV (override: design.json characters.peter.propUV.palm)"
+    },
+    "towel": {
+     "id": 20,
+     "hex": "#F5F1E6",
+     "zh": "毛巾",
+     "en": "towel",
+     "parts": [
+      "towel"
+     ],
+     "bboxSheet": null,
+     "anchoredTo": "jesus.tunic",
+     "anchorUV": [
+      0.47375,
+      0.05522
+     ],
+     "printNote": "hidden-by-default prop, not printed with the figure; takes the colour at anchorUV (override: design.json characters.peter.propUV.towel)"
+    },
+    "jug": {
+     "id": 21,
+     "hex": "#C46A3E",
+     "zh": "水罐",
+     "en": "jug",
+     "parts": [
+      "jug"
+     ],
+     "bboxSheet": null,
+     "anchoredTo": "peter.tunic",
+     "anchorUV": [
+      0.82125,
+      0.14242
+     ],
+     "printNote": "hidden-by-default prop, not printed with the figure; takes the colour at anchorUV (override: design.json characters.peter.propUV.jug)"
+    }
+   },
+   "faceDecal": {
+    "rectLocal": [
+     -0.02268,
+     0.30996,
+     0.02268,
+     0.35532
+    ],
+    "px": 512,
+    "default": "jolly",
+    "projection": "front",
+    "swatches": {
+     "rope": [
+      0.905,
+      0.925,
+      0.95,
+      0.995
+     ],
+     "sandals": [
+      0.955,
+      0.925,
+      0.995,
+      0.995
+     ]
+    },
+    "files": {
+     "jolly": "docs/peter/design/faces/peter_jolly.png",
+     "talk": "docs/peter/design/faces/peter_talk.png",
+     "shock": "docs/peter/design/faces/peter_shock.png",
+     "laugh": "docs/peter/design/faces/peter_laugh.png",
+     "amazed": "docs/peter/design/faces/peter_amazed.png",
+     "proud": "docs/peter/design/faces/peter_proud.png",
+     "sheepish": "docs/peter/design/faces/peter_sheepish.png",
+     "puzzled": "docs/peter/design/faces/peter_puzzled.png"
+    },
+    "clipExpression": {
+     "idle": "jolly",
+     "talk": "talk",
+     "walk": "jolly",
+     "laugh": "laugh",
+     "amazed": "amazed",
+     "cheer": "laugh",
+     "listen_stone": "puzzled",
+     "boast": "proud",
+     "argue": "talk",
+     "sit_bench": "jolly",
+     "refuse": "shock",
+     "offer_all": "laugh",
+     "sit_wash": "jolly",
+     "ashamed": "sheepish",
+     "sit_supper": "jolly",
+     "serve_rise": "jolly",
+     "kneel_serve": "jolly",
+     "wave": "jolly"
+    }
+   },
+   "blink": {
+    "bone": "eyelids",
+    "axis": "local Y (along the bone, pointing down)",
+    "open": 1.0,
+    "closed": 12.78,
+    "note": "scale the bone's Y; X/Z stay 1"
+   },
+   "restPose": {
+    "armDegBelowHorizontal": 55.0,
+    "facing": "+Z"
+   },
+   "props": {
+    "palm": {
+     "bone": "palm",
+     "mesh": "peter_palm",
+     "node": "peter/palm",
+     "shownByDefault": false
+    },
+    "towel": {
+     "bone": "towel",
+     "mesh": "peter_towel",
+     "node": "peter/towel",
+     "shownByDefault": false
+    },
+    "jug": {
+     "bone": "jug",
+     "mesh": "peter_jug",
+     "node": "peter/jug",
+     "shownByDefault": false
+    }
+   },
+   "partAnchors": {
+    "handL.skin": {
+     "target": "peter.FACE",
+     "uv": [
+      0.81975,
+      0.3042
+     ],
+     "local": [
+      -0.0003,
+      0.3582
+     ]
+    },
+    "handR.skin": {
+     "target": "peter.FACE",
+     "uv": [
+      0.81975,
+      0.3042
+     ],
+     "local": [
+      -0.0003,
+      0.3582
+     ]
+    },
+    "legL.skin": {
+     "target": "peter.FACE",
+     "uv": [
+      0.81975,
+      0.3042
+     ],
+     "local": [
+      -0.0003,
+      0.3582
+     ]
+    },
+    "legR.skin": {
+     "target": "peter.FACE",
+     "uv": [
+      0.81975,
+      0.3042
+     ],
+     "local": [
+      -0.0003,
+      0.3582
+     ]
+    },
+    "kneeL.skin": {
+     "target": "peter.FACE",
+     "uv": [
+      0.81975,
+      0.3042
+     ],
+     "local": [
+      -0.0003,
+      0.3582
+     ]
+    },
+    "kneeR.skin": {
+     "target": "peter.FACE",
+     "uv": [
+      0.81975,
+      0.3042
+     ],
+     "local": [
+      -0.0003,
+      0.3582
+     ]
+    },
+    "armL.skin": {
+     "target": "peter.FACE",
+     "uv": [
+      0.81975,
+      0.3042
+     ],
+     "local": [
+      -0.0003,
+      0.3582
+     ]
+    },
+    "armR.skin": {
+     "target": "peter.FACE",
+     "uv": [
+      0.81975,
+      0.3042
+     ],
+     "local": [
+      -0.0003,
+      0.3582
+     ]
+    }
+   }
+  }
+ },
+ "offSheet": {
+  "andrew": {
+   "height": 0.37,
+   "paint": "assets/peter/model/extras_paint.png",
+   "uv0": "paint texture",
+   "look": "Peter's little brother: lanky, curly black hair, neat beard, mustard tunic, Peter's blue-grey head cloth (cloth1 = its tail)",
+   "blendRigLocation": [
+    1.2,
+    0.0
+   ],
+   "faceDecal": {
+    "rectLocal": [
+     -0.02146,
+     0.30368,
+     0.02146,
+     0.34659
+    ],
+    "px": 512,
+    "default": "happy",
+    "files": {
+     "happy": "docs/peter/design/faces/andrew_happy.png",
+     "talk": "docs/peter/design/faces/andrew_talk.png",
+     "proud": "docs/peter/design/faces/andrew_proud.png",
+     "amazed": "docs/peter/design/faces/andrew_amazed.png",
+     "sheepish": "docs/peter/design/faces/andrew_sheepish.png",
+     "laugh": "docs/peter/design/faces/andrew_laugh.png"
+    },
+    "clipExpression": {
+     "idle": "happy",
+     "walk": "happy",
+     "talk": "talk",
+     "cheer": "laugh",
+     "boast": "proud",
+     "argue": "talk",
+     "laugh": "laugh",
+     "sit_bench": "happy",
+     "sit_wash": "happy",
+     "sit_supper": "happy",
+     "amazed": "amazed",
+     "ashamed": "sheepish",
+     "nudge": "laugh",
+     "wave": "happy"
+    },
+    "note": "one drawing per expression for the group (disciples / sellers), brows re-coloured per person"
+   },
+   "blink": {
+    "bone": "eyelids",
+    "axis": "local Y (along the bone, pointing down)",
+    "open": 1.0,
+    "closed": 12.78
+   },
+   "extraBones": {
+    "cloth1": "head"
+   },
+   "colours": {
+    "skin": "#BF8460",
+    "hair": "#231A16",
+    "tunic": "#D9A93A",
+    "belt": "#D2AE74",
+    "sandals": "#7A4E2E",
+    "band": "#6E8AA6"
+   },
+   "tris": 17860
+  },
+  "john": {
+   "height": 0.33,
+   "paint": "assets/peter/model/extras_paint.png",
+   "uv0": "paint texture",
+   "look": "the youngest: beardless, short wavy light-brown hair, sky-blue tunic, white sash (sash1)",
+   "blendRigLocation": [
+    0.8,
+    0.0
+   ],
+   "faceDecal": {
+    "rectLocal": [
+     -0.02146,
+     0.2704,
+     0.02146,
+     0.31331
+    ],
+    "px": 512,
+    "default": "happy",
+    "files": {
+     "happy": "docs/peter/design/faces/john_happy.png",
+     "talk": "docs/peter/design/faces/john_talk.png",
+     "proud": "docs/peter/design/faces/john_proud.png",
+     "amazed": "docs/peter/design/faces/john_amazed.png",
+     "sheepish": "docs/peter/design/faces/john_sheepish.png",
+     "laugh": "docs/peter/design/faces/john_laugh.png"
+    },
+    "clipExpression": {
+     "idle": "happy",
+     "walk": "happy",
+     "talk": "talk",
+     "cheer": "laugh",
+     "boast": "proud",
+     "argue": "talk",
+     "laugh": "laugh",
+     "sit_bench": "happy",
+     "sit_wash": "happy",
+     "sit_supper": "happy",
+     "amazed": "amazed",
+     "ashamed": "sheepish",
+     "nudge": "laugh",
+     "wave": "happy"
+    },
+    "note": "one drawing per expression for the group (disciples / sellers), brows re-coloured per person"
+   },
+   "blink": {
+    "bone": "eyelids",
+    "axis": "local Y (along the bone, pointing down)",
+    "open": 1.0,
+    "closed": 12.78
+   },
+   "extraBones": {
+    "sash1": "hips"
+   },
+   "colours": {
+    "skin": "#D6A27A",
+    "hair": "#9A6B42",
+    "tunic": "#7FB6E0",
+    "belt": "#F5F1E6",
+    "sandals": "#7A4E2E"
+   },
+   "tris": 17168
+  }
+ },
+ "offSheetNote": "the five extras: not printed; UV0 samples model/extras_paint.png (fixed demo-palette paint, one flat colour per region), face decal on UV1 like the cast"
+}

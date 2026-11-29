@@ -1,0 +1,484 @@
+{
+ "_doc": "Cantonese (yue) casting, read by tools/story/voice_yue.py. Qwen3-TTS reads Cantonese characters in Mandarin (tested 2026-11-29), so Cantonese uses Microsoft Edge neural voices (edge-tts; the line text leaves the machine, accepted for public Bible-story lines). Only three zh-HK voices exist (WanLung male, HiuMaan female, HiuGaai female, edge-tts list_voices 2026-11-30), so characters are told apart by per-role rate (speed, %) and pitch (Hz) offsets and a voice.py FX chain (plain, warm, nasal, offstage, field). Lookup for a role: stories.<story>.<role>, then roles.<role>, then roles._crowd for crowd roles, else roles._man. Children and boys higher, old men lower and slower, narrator warm and steady. `why` says who the role is. Lines a pack speaks in another language (`speakLang` in tools/story/cast_<id>.json, e.g. babel's French and German lines) are not spoken in Cantonese: their zh clip (the foreign-language take) is copied.",
+ "voices": {
+  "M": "zh-HK-WanLungNeural",
+  "F": "zh-HK-HiuMaanNeural",
+  "G": "zh-HK-HiuGaaiNeural"
+ },
+ "crowds": [
+  "crowd",
+  "people",
+  "friends",
+  "servants",
+  "reapers",
+  "soldiers"
+ ],
+ "roles": {
+  "narrator": {
+   "voice": "F",
+   "rate": "-6%",
+   "pitch": "+0Hz",
+   "fx": "plain",
+   "why": "warm female storyteller, steady, unhurried (the zh narrator is female too)"
+  },
+  "jesus": {
+   "voice": "M",
+   "rate": "-8%",
+   "pitch": "-3Hz",
+   "fx": "warm",
+   "why": "calm, kind, a little slower"
+  },
+  "peter": {
+   "voice": "M",
+   "rate": "+4%",
+   "pitch": "-2Hz",
+   "fx": "plain",
+   "why": "big hearty fisherman, quick to speak"
+  },
+  "john": {
+   "voice": "M",
+   "rate": "+2%",
+   "pitch": "+9Hz",
+   "fx": "plain",
+   "why": "the youngest disciple, lighter"
+  },
+  "god": {
+   "voice": "M",
+   "rate": "-12%",
+   "pitch": "-10Hz",
+   "fx": "warm",
+   "why": "low, full, very calm, never shouting"
+  },
+  "pharaoh": {
+   "voice": "M",
+   "rate": "-6%",
+   "pitch": "-8Hz",
+   "fx": "plain",
+   "why": "vain booming cartoon king"
+  },
+  "brother": {
+   "voice": "M",
+   "rate": "-4%",
+   "pitch": "-8Hz",
+   "fx": "plain",
+   "why": "sulky big brother, heavy"
+  },
+  "_man": {
+   "voice": "M",
+   "rate": "+0%",
+   "pitch": "+0Hz",
+   "fx": "plain",
+   "why": "any other man"
+  },
+  "_crowd": {
+   "voice": "M",
+   "rate": "+8%",
+   "pitch": "+2Hz",
+   "fx": "offstage",
+   "why": "one voice of an excited crowd"
+  }
+ },
+ "stories": {
+  "gabriel": {
+   "gabriel": {
+    "voice": "M",
+    "rate": "-6%",
+    "pitch": "-6Hz",
+    "fx": "warm",
+    "why": "archangel, young warrior, deep warm baritone"
+   }
+  },
+  "david-goliath": {
+   "david": {
+    "voice": "G",
+    "rate": "+4%",
+    "pitch": "-4Hz",
+    "fx": "plain",
+    "why": "shepherd boy of about twelve: young female voice pitched a little down reads as a boy"
+   },
+   "goliath": {
+    "voice": "M",
+    "rate": "-16%",
+    "pitch": "-20Hz",
+    "fx": "warm",
+    "why": "huge cartoon giant, slow, booming"
+   },
+   "saul": {
+    "voice": "M",
+    "rate": "-10%",
+    "pitch": "-8Hz",
+    "fx": "offstage",
+    "why": "older worried king"
+   }
+  },
+  "esther": {
+   "king": {
+    "voice": "M",
+    "rate": "-8%",
+    "pitch": "-8Hz",
+    "fx": "warm",
+    "why": "grand Persian king, proud but kind"
+   },
+   "haman": {
+    "voice": "M",
+    "rate": "+6%",
+    "pitch": "+8Hz",
+    "fx": "nasal",
+    "why": "comic pompous villain"
+   },
+   "mordecai": {
+    "voice": "M",
+    "rate": "-12%",
+    "pitch": "-6Hz",
+    "fx": "offstage",
+    "why": "wise old man"
+   },
+   "esther": {
+    "voice": "G",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "fx": "plain",
+    "why": "young queen, sweet and brave"
+   },
+   "herald": {
+    "voice": "M",
+    "rate": "+4%",
+    "pitch": "+3Hz",
+    "fx": "offstage",
+    "why": "palace crier"
+   }
+  },
+  "ruth": {
+   "ruth": {
+    "voice": "G",
+    "rate": "-3%",
+    "pitch": "-2Hz",
+    "fx": "plain",
+    "why": "young widow, soft and loyal"
+   },
+   "naomi": {
+    "voice": "F",
+    "rate": "-12%",
+    "pitch": "-10Hz",
+    "fx": "plain",
+    "why": "older mother-in-law, tired, tender"
+   },
+   "boaz": {
+    "voice": "M",
+    "rate": "-5%",
+    "pitch": "-4Hz",
+    "fx": "field",
+    "why": "kind generous landowner"
+   }
+  },
+  "daniel": {
+   "king": {
+    "voice": "M",
+    "rate": "-10%",
+    "pitch": "-10Hz",
+    "fx": "warm",
+    "why": "old king, kind and worried"
+   },
+   "daniel": {
+    "voice": "M",
+    "rate": "-4%",
+    "pitch": "+0Hz",
+    "fx": "plain",
+    "why": "calm gentle big brother"
+   },
+   "officer": {
+    "voice": "M",
+    "rate": "+5%",
+    "pitch": "+12Hz",
+    "fx": "nasal",
+    "why": "whiny comic official"
+   }
+  },
+  "exodus": {
+   "moses": {
+    "voice": "M",
+    "rate": "-10%",
+    "pitch": "-12Hz",
+    "fx": "warm",
+    "why": "old shepherd, deep and steady"
+   },
+   "miriam": {
+    "voice": "G",
+    "rate": "+6%",
+    "pitch": "+4Hz",
+    "fx": "plain",
+    "why": "lively big sister"
+   }
+  },
+  "prodigal": {
+   "son": {
+    "voice": "M",
+    "rate": "+6%",
+    "pitch": "+10Hz",
+    "fx": "plain",
+    "why": "young cheeky son"
+   },
+   "father": {
+    "voice": "M",
+    "rate": "-10%",
+    "pitch": "-8Hz",
+    "fx": "warm",
+    "why": "loving old father"
+   }
+  },
+  "jonah": {
+   "jonah": {
+    "voice": "M",
+    "rate": "+0%",
+    "pitch": "+2Hz",
+    "fx": "plain",
+    "why": "ordinary stubborn man"
+   },
+   "captain": {
+    "voice": "M",
+    "rate": "-10%",
+    "pitch": "-16Hz",
+    "fx": "warm",
+    "why": "bear-like old sea captain"
+   }
+  },
+  "joseph": {
+   "joseph": {
+    "voice": "M",
+    "rate": "+3%",
+    "pitch": "+7Hz",
+    "fx": "plain",
+    "why": "young dreamer"
+   },
+   "jacob": {
+    "voice": "M",
+    "rate": "-12%",
+    "pitch": "-10Hz",
+    "fx": "warm",
+    "why": "old father"
+   }
+  },
+  "miracles": {
+   "man": {
+    "voice": "M",
+    "rate": "-2%",
+    "pitch": "+4Hz",
+    "fx": "plain",
+    "why": "shy young man, then joyful"
+   },
+   "friend1": {
+    "voice": "M",
+    "rate": "+5%",
+    "pitch": "+3Hz",
+    "fx": "plain",
+    "why": "energetic leader friend"
+   },
+   "friend2": {
+    "voice": "M",
+    "rate": "-12%",
+    "pitch": "-12Hz",
+    "fx": "warm",
+    "why": "big slow gentle giant"
+   },
+   "friend3": {
+    "voice": "M",
+    "rate": "+10%",
+    "pitch": "+14Hz",
+    "fx": "plain",
+    "why": "small quick flustered youth"
+   }
+  },
+  "lastsupper": {
+   "james": {
+    "voice": "M",
+    "rate": "+3%",
+    "pitch": "+4Hz",
+    "fx": "plain",
+    "why": "disciple"
+   },
+   "andrew": {
+    "voice": "M",
+    "rate": "+2%",
+    "pitch": "+6Hz",
+    "fx": "plain",
+    "why": "disciple, Peter's brother"
+   },
+   "seller1": {
+    "voice": "M",
+    "rate": "+8%",
+    "pitch": "+7Hz",
+    "fx": "nasal",
+    "why": "market seller calling out"
+   },
+   "seller2": {
+    "voice": "M",
+    "rate": "+6%",
+    "pitch": "-5Hz",
+    "fx": "plain",
+    "why": "money changer"
+   }
+  },
+  "risen": {
+   "angel": {
+    "voice": "M",
+    "rate": "-2%",
+    "pitch": "+6Hz",
+    "fx": "plain",
+    "why": "young bright angel, calm"
+   },
+   "mary": {
+    "voice": "G",
+    "rate": "-2%",
+    "pitch": "+0Hz",
+    "fx": "plain",
+    "why": "young woman, full of feeling"
+   },
+   "joanna": {
+    "voice": "F",
+    "rate": "+3%",
+    "pitch": "-4Hz",
+    "fx": "plain",
+    "why": "brisk practical woman in her forties"
+   },
+   "thomas": {
+    "voice": "M",
+    "rate": "-2%",
+    "pitch": "-4Hz",
+    "fx": "plain",
+    "why": "doubting disciple"
+   }
+  },
+  "saul": {
+   "saul": {
+    "voice": "M",
+    "rate": "+3%",
+    "pitch": "-4Hz",
+    "fx": "plain",
+    "why": "angry young Pharisee, then changed"
+   },
+   "priest": {
+    "voice": "M",
+    "rate": "-12%",
+    "pitch": "-10Hz",
+    "fx": "plain",
+    "why": "old dry priest"
+   },
+   "shortguard": {
+    "voice": "M",
+    "rate": "+8%",
+    "pitch": "+14Hz",
+    "fx": "plain",
+    "why": "small comic guard"
+   },
+   "tallguard": {
+    "voice": "M",
+    "rate": "-6%",
+    "pitch": "-12Hz",
+    "fx": "plain",
+    "why": "tall slow guard"
+   },
+   "ananias": {
+    "voice": "M",
+    "rate": "-6%",
+    "pitch": "-6Hz",
+    "fx": "plain",
+    "why": "older, scared but faithful"
+   },
+   "barnabas": {
+    "voice": "M",
+    "rate": "-4%",
+    "pitch": "-3Hz",
+    "fx": "warm",
+    "why": "warm encouraging big man"
+   }
+  },
+  "peter": {
+   "peter": {
+    "voice": "M",
+    "rate": "-2%",
+    "pitch": "-10Hz",
+    "fx": "warm",
+    "why": "big burly fisherman, deep and loud"
+   },
+   "andrew": {
+    "voice": "M",
+    "rate": "-6%",
+    "pitch": "-2Hz",
+    "fx": "plain",
+    "why": "Peter's mild younger brother"
+   },
+   "jesus": {
+    "voice": "M",
+    "rate": "-8%",
+    "pitch": "-2Hz",
+    "fx": "warm",
+    "why": "warm, clear, calm"
+   },
+   "john": {
+    "voice": "M",
+    "rate": "+5%",
+    "pitch": "+12Hz",
+    "fx": "plain",
+    "why": "youngest friend, about nineteen"
+   },
+   "girl": {
+    "voice": "G",
+    "rate": "+4%",
+    "pitch": "+6Hz",
+    "fx": "plain",
+    "why": "servant girl of sixteen, curious"
+   }
+  },
+  "babel": {
+   "boss": {
+    "voice": "M",
+    "rate": "+5%",
+    "pitch": "+8Hz",
+    "fx": "plain",
+    "why": "showy young chief builder, bright tenor"
+   },
+   "brick": {
+    "voice": "M",
+    "rate": "-12%",
+    "pitch": "-6Hz",
+    "fx": "plain",
+    "why": "small old brickmaker, soft"
+   },
+   "mixer": {
+    "voice": "M",
+    "rate": "+8%",
+    "pitch": "+4Hz",
+    "fx": "nasal",
+    "why": "cheerful chatty mixer"
+   },
+   "stocky": {
+    "voice": "M",
+    "rate": "-2%",
+    "pitch": "-10Hz",
+    "fx": "plain",
+    "why": "short gruff grumbler"
+   },
+   "lanky": {
+    "voice": "M",
+    "rate": "-4%",
+    "pitch": "+16Hz",
+    "fx": "plain",
+    "why": "tall thin nervous young builder"
+   },
+   "god": {
+    "voice": "M",
+    "rate": "-12%",
+    "pitch": "-8Hz",
+    "fx": "warm",
+    "why": "calm, warm, never shouting"
+   },
+   "strong": {
+    "voice": "M",
+    "rate": "-4%",
+    "pitch": "-12Hz",
+    "fx": "warm",
+    "why": "big jolly builder, round baritone"
+   }
+  }
+ }
+}

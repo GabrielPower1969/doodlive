@@ -1,0 +1,454 @@
+{
+ "_doc": "The Tower of Babel voice cast (docs/babel/VOICE.md). narrator copied unchanged from cast_saul.json (the family storyteller of every pack); god copied from cast_jonah.json (the same God voice as Jonah, VoiceDesign, pitch pinned). boss / brick / strong / lanky / stocky start from the Saul pack's VoiceDesign descriptions of the matching body (saul / ananias / barnabas / tallguard / shortguard) with their own age and character words; mixer is new. Lines with `speakLang` are spoken in that language in both tracks (tools/story/voice_babel.py renders them once with the en role and copies the take to zh). Run through tools/story/voice_babel.py. Overnight run: takes 1 for every role (local TTS took ~2 min per take with other agents sharing the GPU); re-run with more takes for the final mix.",
+ "names": {
+  "narrator": {
+   "zh": "讲故事的人",
+   "en": "Narrator"
+  },
+  "god": {
+   "zh": "上帝",
+   "en": "God"
+  },
+  "boss": {
+   "zh": "工头",
+   "en": "The chief builder"
+  },
+  "brick": {
+   "zh": "老砖匠",
+   "en": "The old brickmaker"
+  },
+  "strong": {
+   "zh": "大力",
+   "en": "Big Strong"
+  },
+  "mixer": {
+   "zh": "拌沥青的",
+   "en": "The tar mixer"
+  },
+  "lanky": {
+   "zh": "高个子",
+   "en": "Lanky"
+  },
+  "stocky": {
+   "zh": "矮胖子",
+   "en": "Stocky"
+  }
+ },
+ "refZh": {},
+ "sayMap": {},
+ "cast": {
+  "zh": {
+   "narrator": {
+    "engine": "qwen",
+    "voice": "vivian",
+    "takes": 1,
+    "minPace": 3.3,
+    "fx": "plain",
+    "chain": "expressive",
+    "instruct": "一位温暖的女讲故事人，像妈妈在床边给四到十岁的孩子讲圣经故事，声音亲切、生动、自然，语速正常流畅，不拖沓。这一句：",
+    "why": "copied unchanged from cast_lastsupper.json (one voice across Miracles, The King Who Serves and He Is Risen)"
+   },
+   "god": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "fx": "warm",
+    "chain": "expressive",
+    "design": "男性，中年，声音温暖、清亮、圆润柔和，嗓音干净不沙哑、不带气声，非常平静、从容，慈爱亲切，像一位微笑着的好父亲，吐字清楚，绝不吼叫。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸声，语速正常流畅，不拖沓。声音温暖友好、清澈，带着微笑，让孩子喜欢，不吓人。这一句：",
+    "minPace": 2.4,
+    "maxPause": 1.3,
+    "reverb": {
+     "rt60": 1.4,
+     "wet": 0.14,
+     "predelay": 0.025,
+     "tail": 0.35
+    },
+    "f0Hz": [
+     80,
+     125
+    ],
+    "why": "copied from cast_jonah.json (one God voice across packs), takes 12 -> 4 for the overnight run",
+    "hnrMin": 11,
+    "f0Weight": 100
+   },
+   "boss": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "minPace": 2.6,
+    "maxPause": 1.2,
+    "f0Hz": [
+     150,
+     215
+    ],
+    "f0Weight": 120,
+    "fx": "plain",
+    "chain": "expressive",
+    "design": "男性，三十岁左右的年轻工头，嗓音清亮洪亮，偏男高音，自信、爱炫耀、有点自大，像个爱发号施令的大哥，滑稽而不凶，吐字清楚。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音让孩子喜欢，不吓人。这一句：",
+    "why": "from cast_saul.json `saul` (same body), re-described for this role"
+   },
+   "brick": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "minPace": 2.6,
+    "maxPause": 1.2,
+    "f0Hz": [
+     130,
+     210
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "design": "男性，六十多岁的老砖匠，矮小圆胖，嗓音柔软、温和、略带沙哑，慈祥，有点胆小，心地善良，说话慢一点。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音让孩子喜欢，不吓人。这一句：",
+    "why": "from cast_saul.json `ananias` (same body), re-described for this role"
+   },
+   "strong": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "minPace": 2.6,
+    "maxPause": 1.2,
+    "f0Hz": [
+     105,
+     150
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "design": "男性，四十岁左右，身材高大的建筑工人，男中低音，宽厚圆润、温暖的大嗓门，爱笑、憨厚、乐呵呵，从不粗哑。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音让孩子喜欢，不吓人。这一句：",
+    "why": "from cast_saul.json `barnabas` (same body), re-described for this role"
+   },
+   "lanky": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "minPace": 2.6,
+    "maxPause": 1.2,
+    "f0Hz": [
+     175,
+     260
+    ],
+    "f0Weight": 120,
+    "fx": "plain",
+    "chain": "expressive",
+    "design": "男性，二十多岁的瘦高个儿建筑工，声音又细又高，有点紧张，反应慢半拍，滑稽，耳语时压低声音。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音让孩子喜欢，不吓人。这一句：",
+    "why": "from cast_saul.json `tallguard` (same body), re-described for this role"
+   },
+   "stocky": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "minPace": 2.6,
+    "maxPause": 1.2,
+    "f0Hz": [
+     95,
+     140
+    ],
+    "f0Weight": 120,
+    "fx": "plain",
+    "chain": "expressive",
+    "design": "男性，四十岁左右的矮胖建筑工，嗓音圆滚滚、粗声粗气，爱发牢骚，喘着气，滑稽可笑。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音让孩子喜欢，不吓人。这一句：",
+    "why": "from cast_saul.json `shortguard` (same body), re-described for this role"
+   },
+   "mixer": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "minPace": 2.6,
+    "maxPause": 1.2,
+    "f0Hz": [
+     120,
+     190
+    ],
+    "f0Weight": 120,
+    "fx": "plain",
+    "chain": "expressive",
+    "design": "男性，五十岁左右，嗓音明亮、轻快、带点鼻音的男中音，乐天派，说话像唱歌一样，滑稽可爱。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音让孩子喜欢，不吓人。这一句：",
+    "why": "new VoiceDesign voice (cheerful, light, sing-song): pitch range between Brick and Strong"
+   }
+  },
+  "en": {
+   "narrator": {
+    "engine": "qwen",
+    "voice": "vivian",
+    "takes": 1,
+    "minPace": 2.6,
+    "maxPause": 1.2,
+    "fx": "plain",
+    "chain": "expressive",
+    "instruct": "A warm woman storyteller, like a mother at a child's bedside telling a Bible story to a child of four to ten: friendly, lively, natural, at a natural flowing pace, never dragging. This line: ",
+    "why": "copied unchanged from cast_lastsupper.json (one voice across Miracles, The King Who Serves and He Is Risen)"
+   },
+   "god": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "fx": "warm",
+    "chain": "expressive",
+    "minPace": 2.2,
+    "maxPause": 1.4,
+    "design": "A middle-aged man with a warm, clear, smooth, round voice, clean and never hoarse or breathy, very calm and unhurried, kind and fatherly like a smiling loving dad, crisp diction, never shouting. Clear standard English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, not overacted, with real breaths, at a natural flowing pace. Warm, clear and friendly, a smile in the voice, lovable to young children, never scary. This line: ",
+    "reverb": {
+     "rt60": 1.4,
+     "wet": 0.14,
+     "predelay": 0.025,
+     "tail": 0.35
+    },
+    "f0Hz": [
+     90,
+     140
+    ],
+    "why": "copied from cast_jonah.json (one God voice across packs), takes 12 -> 4 for the overnight run",
+    "hnrMin": 11,
+    "f0Weight": 100
+   },
+   "boss": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "minPace": 2.2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     150,
+     215
+    ],
+    "f0Weight": 120,
+    "fx": "plain",
+    "chain": "expressive",
+    "design": "A young chief builder of about thirty with a clear, ringing, bright tenor voice, confident, showy and a bit full of himself, a bossy big brother who is funny rather than mean, crisp diction. Clear standard English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Lovable to young children, never scary. This line: ",
+    "why": "from cast_saul.json `saul` (same body), re-described for this role"
+   },
+   "brick": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "minPace": 2.2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     130,
+     210
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "design": "An old brickmaker in his sixties, small and round, with a soft, gentle, slightly husky voice, kind and a little timid, speaking a bit slowly. Clear standard English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Lovable to young children, never scary. This line: ",
+    "why": "from cast_saul.json `ananias` (same body), re-described for this role"
+   },
+   "strong": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "minPace": 2.2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     105,
+     150
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "design": "A big strong builder of about forty with a full, warm, round baritone, jolly and good-natured, always ready to laugh, never rough. Clear standard English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Lovable to young children, never scary. This line: ",
+    "why": "from cast_saul.json `barnabas` (same body), re-described for this role"
+   },
+   "lanky": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "minPace": 2.2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     175,
+     260
+    ],
+    "f0Weight": 120,
+    "fx": "plain",
+    "chain": "expressive",
+    "design": "A tall, thin young builder in his twenties with a thin, high voice, a bit nervous and a beat slow, comic, dropping to a whisper when worried. Clear standard English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Lovable to young children, never scary. This line: ",
+    "why": "from cast_saul.json `tallguard` (same body), re-described for this role"
+   },
+   "stocky": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "minPace": 2.2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     95,
+     140
+    ],
+    "f0Weight": 120,
+    "fx": "plain",
+    "chain": "expressive",
+    "design": "A short, round builder of about forty with a round, gruff, puffing voice, a grumbler, funny. Clear standard English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Lovable to young children, never scary. This line: ",
+    "why": "from cast_saul.json `shortguard` (same body), re-described for this role"
+   },
+   "mixer": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 1,
+    "minPace": 2.2,
+    "maxPause": 1.2,
+    "f0Hz": [
+     120,
+     190
+    ],
+    "f0Weight": 120,
+    "fx": "plain",
+    "chain": "expressive",
+    "design": "A cheerful man of about fifty with a bright, light, slightly nasal mid voice, an optimist who talks almost like singing, funny and lovable. Clear standard English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Lovable to young children, never scary. This line: ",
+    "why": "new VoiceDesign voice (cheerful, light, sing-song): pitch range between Brick and Strong"
+   }
+  }
+ },
+ "lines": {
+  "bb_20": {
+   "zh": {
+    "speakLang": "fr",
+    "say": "Comment ? Je ne comprends pas !",
+    "instruct": "Speak in natural, native French, for a children's radio play, funny and friendly. This line:"
+   },
+   "en": {
+    "speakLang": "fr",
+    "say": "Comment ? Je ne comprends pas !",
+    "instruct": "Speak in natural, native French, for a children's radio play, funny and friendly. This line:"
+   },
+   "m_en": "French words; the same take in both tracks"
+  },
+  "bb_22": {
+   "zh": {
+    "speakLang": "de",
+    "say": "Was? Was sagst du da?",
+    "instruct": "Speak in natural, native German, for a children's radio play, funny and friendly. This line:"
+   },
+   "en": {
+    "speakLang": "de",
+    "say": "Was? Was sagst du da?",
+    "instruct": "Speak in natural, native German, for a children's radio play, funny and friendly. This line:"
+   },
+   "m_en": "German words; the same take in both tracks"
+  },
+  "bb_23": {
+   "zh": {
+    "speakLang": "ja",
+    "say": "えっ？なに？わからないよ！",
+    "instruct": "Speak in natural, native Japanese, for a children's radio play, funny and friendly. This line:",
+    "takes": 1
+   },
+   "en": {
+    "speakLang": "ja",
+    "say": "えっ？なに？わからないよ！",
+    "instruct": "Speak in natural, native Japanese, for a children's radio play, funny and friendly. This line:",
+    "takes": 1
+   },
+   "m_en": "Japanese words; the same take in both tracks"
+  },
+  "bb_24": {
+   "zh": {
+    "speakLang": "es",
+    "say": "¿Qué? ¡No entiendo nada!",
+    "instruct": "Speak in natural, native Spanish, for a children's radio play, funny and friendly. This line:"
+   },
+   "en": {
+    "speakLang": "es",
+    "say": "¿Qué? ¡No entiendo nada!",
+    "instruct": "Speak in natural, native Spanish, for a children's radio play, funny and friendly. This line:"
+   },
+   "m_en": "Spanish words; the same take in both tracks"
+  },
+  "bb_25": {
+   "zh": {
+    "speakLang": "pt",
+    "say": "O quê? Eu não entendo!",
+    "instruct": "Speak in natural, native Portuguese, for a children's radio play, funny and friendly. This line:"
+   },
+   "en": {
+    "speakLang": "pt",
+    "say": "O quê? Eu não entendo!",
+    "instruct": "Speak in natural, native Portuguese, for a children's radio play, funny and friendly. This line:"
+   },
+   "m_en": "Portuguese words; the same take in both tracks"
+  },
+  "bb_31": {
+   "zh": {
+    "speakLang": "fr",
+    "say": "Au revoir !",
+    "instruct": "Speak in natural, native French, for a children's radio play, funny and friendly. This line:"
+   },
+   "en": {
+    "speakLang": "fr",
+    "say": "Au revoir !",
+    "instruct": "Speak in natural, native French, for a children's radio play, funny and friendly. This line:"
+   },
+   "m_en": "French words; the same take in both tracks"
+  },
+  "bb_32": {
+   "zh": {
+    "speakLang": "de",
+    "say": "Tschüss!",
+    "instruct": "Speak in natural, native German, for a children's radio play, funny and friendly. This line:"
+   },
+   "en": {
+    "speakLang": "de",
+    "say": "Tschüss!",
+    "instruct": "Speak in natural, native German, for a children's radio play, funny and friendly. This line:"
+   },
+   "m_en": "German words; the same take in both tracks"
+  },
+  "bb_33": {
+   "zh": {
+    "speakLang": "ja",
+    "say": "さようなら！",
+    "instruct": "Speak in natural, native Japanese, for a children's radio play, funny and friendly. This line:",
+    "takes": 1
+   },
+   "en": {
+    "speakLang": "ja",
+    "say": "さようなら！",
+    "instruct": "Speak in natural, native Japanese, for a children's radio play, funny and friendly. This line:",
+    "takes": 1
+   },
+   "m_en": "Japanese words; the same take in both tracks"
+  },
+  "bb_34": {
+   "zh": {
+    "speakLang": "es",
+    "say": "¡Adiós, amigos!",
+    "instruct": "Speak in natural, native Spanish, for a children's radio play, funny and friendly. This line:"
+   },
+   "en": {
+    "speakLang": "es",
+    "say": "¡Adiós, amigos!",
+    "instruct": "Speak in natural, native Spanish, for a children's radio play, funny and friendly. This line:"
+   },
+   "m_en": "Spanish words; the same take in both tracks"
+  },
+  "bb_35": {
+   "zh": {
+    "speakLang": "pt",
+    "say": "Tchau, tchau!",
+    "instruct": "Speak in natural, native Portuguese, for a children's radio play, funny and friendly. This line:"
+   },
+   "en": {
+    "speakLang": "pt",
+    "say": "Tchau, tchau!",
+    "instruct": "Speak in natural, native Portuguese, for a children's radio play, funny and friendly. This line:"
+   },
+   "m_en": "Portuguese words; the same take in both tracks"
+  }
+ }
+}
