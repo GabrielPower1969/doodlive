@@ -194,6 +194,14 @@ namespace DoodLive
                 { "dg_babel_lanky", "高个子" },
                 { "dg_babel_stocky", "矮胖子" },
                 { "dg_peter_girl", "使女" },
+                { "dg_elijah_elijah", "以利亚" },
+                { "dg_elijah_ahab", "亚哈王" },
+                { "dg_elijah_farmer", "老农夫" },
+                { "dg_elijah_baal1", "巴力先知（高个子）" },
+                { "dg_elijah_baal2", "巴力先知（矮胖子）" },
+                { "dg_zacchaeus", "撒该" },
+                { "dg_zacchaeus_seller1", "卖饼的大叔" },
+                { "dg_zacchaeus_seller2", "种田的大叔" },
             } },
             { "en", new Dictionary<string, string>
             {
@@ -378,6 +386,14 @@ namespace DoodLive
                 { "dg_babel_lanky", "Lanky" },
                 { "dg_babel_stocky", "Stocky" },
                 { "dg_peter_girl", "The servant girl" },
+                { "dg_elijah_elijah", "Elijah" },
+                { "dg_elijah_ahab", "King Ahab" },
+                { "dg_elijah_farmer", "The old farmer" },
+                { "dg_elijah_baal1", "Baal's prophet (tall)" },
+                { "dg_elijah_baal2", "Baal's prophet (short)" },
+                { "dg_zacchaeus", "Zacchaeus" },
+                { "dg_zacchaeus_seller1", "The baker" },
+                { "dg_zacchaeus_seller2", "The farmer" },
             } },
             { "fr", new Dictionary<string, string>
             {
@@ -562,6 +578,14 @@ namespace DoodLive
                 { "dg_babel_lanky", "Le grand maigre" },
                 { "dg_babel_stocky", "Le petit rond" },
                 { "dg_peter_girl", "La servante" },
+                { "dg_elijah_elijah", "Élie" },
+                { "dg_elijah_ahab", "Le roi Achab" },
+                { "dg_elijah_farmer", "Le vieux fermier" },
+                { "dg_elijah_baal1", "Le prophète de Baal (grand)" },
+                { "dg_elijah_baal2", "Le prophète de Baal (petit)" },
+                { "dg_zacchaeus", "Zachée" },
+                { "dg_zacchaeus_seller1", "Le boulanger" },
+                { "dg_zacchaeus_seller2", "Le fermier" },
             } },
             { "de", new Dictionary<string, string>
             {
@@ -746,6 +770,14 @@ namespace DoodLive
                 { "dg_babel_lanky", "Der Lange" },
                 { "dg_babel_stocky", "Der Stämmige" },
                 { "dg_peter_girl", "Die Magd" },
+                { "dg_elijah_elijah", "Elia" },
+                { "dg_elijah_ahab", "König Ahab" },
+                { "dg_elijah_farmer", "Der alte Bauer" },
+                { "dg_elijah_baal1", "Baals Prophet (groß)" },
+                { "dg_elijah_baal2", "Baals Prophet (klein)" },
+                { "dg_zacchaeus", "Zachäus" },
+                { "dg_zacchaeus_seller1", "Der Bäcker" },
+                { "dg_zacchaeus_seller2", "Der Bauer" },
             } },
             { "ja", new Dictionary<string, string>
             {
@@ -930,6 +962,14 @@ namespace DoodLive
                 { "dg_babel_lanky", "のっぽ" },
                 { "dg_babel_stocky", "ずんぐり" },
                 { "dg_peter_girl", "めしつかいの少女" },
+                { "dg_elijah_elijah", "エリヤ" },
+                { "dg_elijah_ahab", "アハブ王" },
+                { "dg_elijah_farmer", "おじいさんの農夫" },
+                { "dg_elijah_baal1", "バアルの預言者（のっぽ）" },
+                { "dg_elijah_baal2", "バアルの預言者（ちび）" },
+                { "dg_zacchaeus", "ザアカイ" },
+                { "dg_zacchaeus_seller1", "パン屋さん" },
+                { "dg_zacchaeus_seller2", "農家のおじさん" },
             } },
             { "es", new Dictionary<string, string>
             {
@@ -1114,6 +1154,14 @@ namespace DoodLive
                 { "dg_babel_lanky", "Larguirucho" },
                 { "dg_babel_stocky", "Rechoncho" },
                 { "dg_peter_girl", "La criada" },
+                { "dg_elijah_elijah", "Elías" },
+                { "dg_elijah_ahab", "El rey Acab" },
+                { "dg_elijah_farmer", "El viejo granjero" },
+                { "dg_elijah_baal1", "El profeta de Baal (alto)" },
+                { "dg_elijah_baal2", "El profeta de Baal (bajito)" },
+                { "dg_zacchaeus", "Zaqueo" },
+                { "dg_zacchaeus_seller1", "El panadero" },
+                { "dg_zacchaeus_seller2", "El granjero" },
             } },
             { "ar", new Dictionary<string, string>
             {
@@ -1298,6 +1346,14 @@ namespace DoodLive
                 { "dg_babel_lanky", "الطويل النحيف" },
                 { "dg_babel_stocky", "القصير السمين" },
                 { "dg_peter_girl", "الجارية" },
+                { "dg_elijah_elijah", "إيليا" },
+                { "dg_elijah_ahab", "الملك آخاب" },
+                { "dg_elijah_farmer", "المزارع العجوز" },
+                { "dg_elijah_baal1", "نبيّ البعل (الطويل)" },
+                { "dg_elijah_baal2", "نبيّ البعل (القصير)" },
+                { "dg_zacchaeus", "زكا" },
+                { "dg_zacchaeus_seller1", "الخبّاز" },
+                { "dg_zacchaeus_seller2", "المزارع" },
             } },
             { "pt", new Dictionary<string, string>
             {
@@ -1482,6 +1538,14 @@ namespace DoodLive
                 { "dg_babel_lanky", "Magricela" },
                 { "dg_babel_stocky", "Baixinho" },
                 { "dg_peter_girl", "A criada" },
+                { "dg_elijah_elijah", "Elias" },
+                { "dg_elijah_ahab", "O rei Acabe" },
+                { "dg_elijah_farmer", "O velho agricultor" },
+                { "dg_elijah_baal1", "O profeta de Baal (alto)" },
+                { "dg_elijah_baal2", "O profeta de Baal (baixinho)" },
+                { "dg_zacchaeus", "Zaqueu" },
+                { "dg_zacchaeus_seller1", "O padeiro" },
+                { "dg_zacchaeus_seller2", "O agricultor" },
             } },
             { "yue", new Dictionary<string, string>
             {
@@ -1666,6 +1730,14 @@ namespace DoodLive
                 { "dg_babel_lanky", "高佬" },
                 { "dg_babel_stocky", "矮冬瓜" },
                 { "dg_peter_girl", "使女" },
+                { "dg_elijah_elijah", "以利亞" },
+                { "dg_elijah_ahab", "亞哈王" },
+                { "dg_elijah_farmer", "老農夫" },
+                { "dg_elijah_baal1", "巴力先知（高個子）" },
+                { "dg_elijah_baal2", "巴力先知（矮肥嗰個）" },
+                { "dg_zacchaeus", "撒該" },
+                { "dg_zacchaeus_seller1", "賣餅嘅阿叔" },
+                { "dg_zacchaeus_seller2", "耕田嘅阿叔" },
             } },
         };
         public static readonly string[] Langs = { "zh", "en", "fr", "de", "ja", "es", "ar", "pt", "yue" };

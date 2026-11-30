@@ -1,0 +1,275 @@
+{
+  "_doc": "Zacchaeus voice cast (docs/zacchaeus/VOICE.md). narrator / jesus copied from cast_peter.json (same voices across the Jesus packs, incl. the timbre pins); zacchaeus, baker and farmer are new. Run through tools/story/voice_zacchaeus.py (the peter guards). Roles seller1 / seller2 are the baker / the farmer (rig ids; subtitle names dg_zacchaeus_seller1 / 2).",
+  "names": {
+    "narrator": {
+      "zh": "讲故事的人",
+      "en": "Narrator"
+    },
+    "jesus": {
+      "zh": "耶稣",
+      "en": "Jesus"
+    },
+    "zacchaeus": {
+      "zh": "撒该",
+      "en": "Zacchaeus"
+    },
+    "seller1": {
+      "zh": "卖饼的大叔",
+      "en": "The baker"
+    },
+    "seller2": {
+      "zh": "种田的大叔",
+      "en": "The farmer"
+    }
+  },
+  "refZh": {},
+  "sayMap": {},
+  "cast": {
+    "zh": {
+      "narrator": {
+        "engine": "qwen",
+        "voice": "vivian",
+        "takes": 2,
+        "minPace": 3.3,
+        "fx": "plain",
+        "chain": "expressive",
+        "instruct": "一位温暖的女讲故事人，像妈妈在床边给四到十岁的孩子讲圣经故事，声音亲切、生动、自然，语速正常流畅，不拖沓。这一句：",
+        "why": "copied from cast_peter.json (same narrator and Jesus across Real Miracles, The King Who Serves, Peter and this pack)"
+      },
+      "jesus": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 2,
+        "minPace": 2.6,
+        "maxPause": 1.2,
+        "f0Hz": [
+          120,
+          160
+        ],
+        "f0Weight": 120,
+        "fx": "warm",
+        "chain": "expressive",
+        "design": "男性，三十岁左右，嗓音温暖、清亮、柔和圆润，干净不沙哑，平静从容，亲切又带一点点俏皮的笑意，吐字清楚，像一位温柔的好老师，从不吼叫。普通话标准。",
+        "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+        "mfccRef": [
+          447.53,
+          -191.85,
+          217.57,
+          -144.0,
+          137.73,
+          -92.19,
+          36.22,
+          25.25,
+          -24.54,
+          10.65,
+          -37.86,
+          36.54
+        ],
+        "mfccTol": 65,
+        "mfccWeight": 0.1,
+        "why": "copied from cast_peter.json (same narrator and Jesus across Real Miracles, The King Who Serves, Peter and this pack)"
+      },
+      "zacchaeus": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 2,
+        "maxPause": 1.2,
+        "f0Hz": [
+          150,
+          230
+        ],
+        "f0Weight": 120,
+        "fx": "plain",
+        "chain": "expressive",
+        "minPace": 2.6,
+        "design": "男性，四十岁左右，个子非常矮小的有钱人，声音偏高、偏细、语速快，有点尖但不刺耳，像一只机灵的小松鼠；开头有点小气、得意、爱哼哼，后来变得非常真诚、开心、热情。普通话标准。",
+        "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+        "why": "new role for Zacchaeus (docs/zacchaeus/VOICE.md)"
+      },
+      "seller1": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 2,
+        "maxPause": 1.2,
+        "f0Hz": [
+          100,
+          150
+        ],
+        "f0Weight": 120,
+        "fx": "warm",
+        "chain": "expressive",
+        "minPace": 2.6,
+        "design": "男性，五十岁左右，又胖又圆的卖饼大叔，声音浑厚、圆润、嗓门大，平时乐呵呵的，生气时也很好笑，不吓人。普通话标准。",
+        "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+        "why": "new role for Zacchaeus (docs/zacchaeus/VOICE.md)"
+      },
+      "seller2": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 2,
+        "maxPause": 1.2,
+        "f0Hz": [
+          110,
+          160
+        ],
+        "f0Weight": 120,
+        "fx": "plain",
+        "chain": "expressive",
+        "minPace": 2.6,
+        "design": "男性，五十多岁，又瘦又高的种田大叔，声音干巴巴、有点沙、慢吞吞，爱嘟囔、发牢骚，但心肠软。普通话标准。",
+        "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+        "why": "new role for Zacchaeus (docs/zacchaeus/VOICE.md)"
+      }
+    },
+    "en": {
+      "narrator": {
+        "engine": "qwen",
+        "voice": "vivian",
+        "takes": 2,
+        "minPace": 2.6,
+        "maxPause": 1.2,
+        "fx": "plain",
+        "chain": "expressive",
+        "instruct": "A warm woman storyteller, like a mother at a child's bedside telling a Bible story to a child of four to ten: friendly, lively, natural, at a natural flowing pace, never dragging. This line: ",
+        "why": "copied from cast_peter.json (same narrator and Jesus across Real Miracles, The King Who Serves, Peter and this pack)"
+      },
+      "jesus": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 2,
+        "minPace": 2.2,
+        "maxPause": 1.2,
+        "f0Hz": [
+          120,
+          160
+        ],
+        "f0Weight": 120,
+        "fx": "warm",
+        "chain": "expressive",
+        "design": "A man of about thirty with a warm, clear, soft and round voice, clean and never hoarse, calm and unhurried, kind with a hint of playful smile, crisp diction, like a gentle teacher who never shouts. Clear standard American English.",
+        "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+        "mfccRef": [
+          391.03,
+          -192.24,
+          231.9,
+          -178.53,
+          147.73,
+          -97.43,
+          24.48,
+          -4.5,
+          -25.99,
+          10.75,
+          -44.5,
+          30.48
+        ],
+        "mfccTol": 65,
+        "mfccWeight": 0.1,
+        "why": "copied from cast_peter.json (same narrator and Jesus across Real Miracles, The King Who Serves, Peter and this pack)"
+      },
+      "zacchaeus": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 2,
+        "maxPause": 1.2,
+        "f0Hz": [
+          150,
+          230
+        ],
+        "f0Weight": 120,
+        "fx": "plain",
+        "chain": "expressive",
+        "minPace": 2.2,
+        "design": "A man of about forty, a very short rich man: a higher, thin, quick voice, a little nasal but never grating, like a clever little squirrel; at first stingy, smug and huffy, later very sincere, happy and warm. Standard American English.",
+        "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+        "why": "new role for Zacchaeus (docs/zacchaeus/VOICE.md)"
+      },
+      "seller1": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 2,
+        "maxPause": 1.2,
+        "f0Hz": [
+          100,
+          150
+        ],
+        "f0Weight": 120,
+        "fx": "warm",
+        "chain": "expressive",
+        "minPace": 2.2,
+        "design": "A round, plump baker of about fifty: a deep, round, booming voice, usually jolly, funny even when cross, never scary. Standard American English.",
+        "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+        "why": "new role for Zacchaeus (docs/zacchaeus/VOICE.md)"
+      },
+      "seller2": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 2,
+        "maxPause": 1.2,
+        "f0Hz": [
+          110,
+          160
+        ],
+        "f0Weight": 120,
+        "fx": "plain",
+        "chain": "expressive",
+        "minPace": 2.2,
+        "design": "A thin, tall farmer in his fifties: a dry, slightly gravelly, slow voice, a grumbler, but soft-hearted. Standard American English.",
+        "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+        "why": "new role for Zacchaeus (docs/zacchaeus/VOICE.md)"
+      }
+    }
+  },
+  "lines": {
+    "zc_19": {
+      "zh": {
+        "takes": 4,
+        "seed": 71
+      }
+    },
+    "zc_04": {
+      "zh": {
+        "takes": 8,
+        "seed": 520,
+        "phrases": [
+          {
+            "text": "撒该，"
+          },
+          {
+            "text": "你又多收我的钱！",
+            "gap": 0.12
+          }
+        ]
+      }
+    },
+    "zc_17": {
+      "zh": {
+        "takes": 4,
+        "seed": 300,
+        "phrases": [
+          {
+            "text": "撒该。"
+          },
+          {
+            "text": "快下来！今天我要住在你家里。",
+            "gap": 0.18
+          }
+        ]
+      }
+    },
+    "zc_27": {
+      "zh": {
+        "takes": 8,
+        "seed": 510,
+        "phrases": [
+          {
+            "text": "撒该，"
+          },
+          {
+            "text": "你……你真的变了！",
+            "gap": 0.2
+          }
+        ]
+      }
+    }
+  }
+}

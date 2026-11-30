@@ -76,6 +76,8 @@ namespace DoodLive.DavidGoliath
                     foreach (var d in SaulFx.Defs) if (!map.ContainsKey(d.Id)) map[d.Id] = d;   // Saul Sees the Light! (StoryFxSaul.cs: road_light, scales_fall; CONTRACT §8)
                     foreach (var d in new FxDef[] { new StoryFxAlias("fish_splash", "splash"), new StoryFxAlias("beach_fire", "brazier_fire") }) if (!map.ContainsKey(d.Id)) map[d.Id] = d;   // peter: aliases
                     foreach (var d in new FxDef[] { new StoryFxAlias("lord_descends", "descend_light"), new StoryFxAlias("words_mixed", "dizzy_stars"), new StoryFxAlias("kiln_fire", "brazier_fire"), new StoryFxAlias("tar_bubbles", "bubbles") }) if (!map.ContainsKey(d.Id)) map[d.Id] = d;   // babel: aliases
+                    foreach (var d in ElijahFx.Defs) if (!map.ContainsKey(d.Id)) map[d.Id] = d;   // Elijah (StoryFxElijah.cs: altar_fire, steam_puff; CONTRACT §8)
+                    foreach (var d in new FxDef[] { new StoryFxAlias("fire_from_heaven", "descend_light"), new StoryFxAlias("altar_flash", "hit_flash") }) if (!map.ContainsKey(d.Id)) map[d.Id] = d;   // elijah: aliases
                     // story-fx:end
                 }
                 return map;

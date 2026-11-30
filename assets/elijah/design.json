@@ -1,0 +1,1422 @@
+{
+ "version": 1,
+ "artHeightUnits": 1.227,
+ "lines": {
+  "outerPx": 4.5,
+  "detailPx": 3.0,
+  "note": "same weights as every story pack; faces come from decals"
+ },
+ "sheet": {
+  "page": [
+   1240,
+   1754
+  ],
+  "dpi": 150,
+  "art": [
+   120,
+   283,
+   1000,
+   1227
+  ],
+  "markers": [
+   [
+    62,
+    225
+   ],
+   [
+    1178,
+    225
+   ],
+   [
+    1178,
+    1568
+   ],
+   [
+    62,
+    1568
+   ]
+  ],
+  "markerSize": 64,
+  "title": {
+   "hanzi": "火从天降",
+   "pinyin": "huǒ cóng tiān jiàng",
+   "english": "Elijah and the Fire from Heaven",
+   "box": 78,
+   "gap": 44,
+   "cy": 106,
+   "label": "DoodLive · 涂上颜色，再用手机扫一扫",
+   "note": "tools/story/sheet_elijah.py title-search 2026-11-30: worst NCC 0.469 (joseph-A4)"
+  },
+  "footer": {
+   "rect": [
+    210,
+    1604,
+    820,
+    110
+   ],
+   "lines": [
+    "四个黑方块要完整拍进画面 · 不要涂到黑方块上",
+    "列王纪上 18 · 1 Kings 18"
+   ],
+   "note": "centred on the page (x 620); line 1 at rect y + 40, line 2 at y + 76"
+  },
+  "edgeRule": "all ink except the four markers (fixed by the template) >= 6 mm (35.4 px) from every page edge; title cy keeps the pinyin >= 6 mm from the top"
+ },
+ "characters": {
+  "ahab": {
+   "height": 0.375,
+   "sheetX": -0.32,
+   "sheetY": 0.015
+  },
+  "elijah": {
+   "height": 0.39,
+   "sheetX": 0.0,
+   "sheetY": 0.015
+  },
+  "farmer": {
+   "height": 0.33,
+   "sheetX": 0.32,
+   "sheetY": 0.015
+  }
+ },
+ "set": {
+  "generatedBy": "pipeline/el_carmel.py",
+  "doc": "docs/elijah/SET.md",
+  "contract": "docs/elijah/CONTRACT.md §6",
+  "root": "carmel",
+  "units": "art-width units; glTF (x, h, z): page = XZ plane at h 0, +z toward the viewer, z 0 = art rect bottom",
+  "nodes": {
+   "ground": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "path": [
+    0.3,
+    0.0,
+    0.02
+   ],
+   "sea": [
+    0.45,
+    0.003,
+    -0.53
+   ],
+   "ridge": [
+    -0.15,
+    0.0,
+    -0.535
+   ],
+   "baalAltar": [
+    -0.27,
+    0.082,
+    -0.3
+   ],
+   "baalWood": [
+    -0.27,
+    0.082,
+    -0.3
+   ],
+   "baalGift": [
+    -0.27,
+    0.112,
+    -0.3
+   ],
+   "lordAltar": [
+    0.22,
+    0.092,
+    -0.3
+   ],
+   "oldStones": [
+    0.22,
+    0.006,
+    -0.3
+   ],
+   "lordStones": [
+    0.22,
+    0.006,
+    -0.3
+   ],
+   "trench": [
+    0.22,
+    0.003,
+    -0.3
+   ],
+   "trenchWater": [
+    0.22,
+    0.005,
+    -0.3
+   ],
+   "lordWood": [
+    0.22,
+    0.092,
+    -0.3
+   ],
+   "lordGift": [
+    0.22,
+    0.118,
+    -0.3
+   ],
+   "jars": [
+    0.455,
+    0.0,
+    -0.15
+   ],
+   "seatRock": [
+    0.46,
+    0.0,
+    0.15
+   ],
+   "olive1": [
+    -0.545,
+    0.0,
+    -0.06
+   ],
+   "olive2": [
+    -0.035,
+    0.0,
+    -0.425
+   ],
+   "rocks": [
+    -0.565,
+    0.0,
+    0.165
+   ],
+   "cloud": [
+    0.47,
+    0.34,
+    -0.53
+   ]
+  },
+  "altar": {
+   "lord": [
+    0.22,
+    0.092,
+    -0.3
+   ],
+   "baal": [
+    -0.27,
+    0.082,
+    -0.3
+   ],
+   "trench": [
+    0.1,
+    0.119,
+    0.13
+   ],
+   "seatRock": [
+    0.46,
+    0.036,
+    0.15
+   ],
+   "note": "lordAltar / baalAltar pivots sit on the altar tops (fx and camera aim there)"
+  },
+  "footprints": {
+   "floor": [
+    -0.6,
+    -0.5875,
+    0.6,
+    0.21
+   ],
+   "baalAltar": [
+    -0.355,
+    -0.185,
+    -0.348,
+    -0.252,
+    0.082
+   ],
+   "lordPlatformR": 0.096,
+   "jars": [
+    [
+     0.455,
+     -0.15
+    ],
+    [
+     0.505,
+     -0.17
+    ],
+    [
+     0.475,
+     -0.205
+    ],
+    [
+     0.53,
+     -0.128
+    ]
+   ],
+   "olives": {
+    "olive1": [
+     -0.545,
+     -0.06
+    ],
+    "olive2": [
+     -0.035,
+     -0.425
+    ]
+   },
+   "rocks": [
+    [
+     -0.565,
+     0.165,
+     0.03
+    ],
+    [
+     0.575,
+     0.09,
+     0.024
+    ],
+    [
+     -0.09,
+     -0.3,
+     0.024
+    ],
+    [
+     0.555,
+     -0.3,
+     0.028
+    ],
+    [
+     -0.47,
+     -0.43,
+     0.032
+    ],
+    [
+     0.36,
+     -0.42,
+     0.03
+    ]
+   ],
+   "seaX0": 0.3,
+   "cloud": [
+    0.47,
+    0.34,
+    -0.53
+   ]
+  },
+  "hiddenAtStart": [
+   "lordStones",
+   "trench",
+   "trenchWater",
+   "lordWood",
+   "lordGift",
+   "cloud"
+  ],
+  "propAnchors": {
+   "farmer/jug": {
+    "region": [
+     "jars",
+     "jar"
+    ],
+    "uv": [
+     0.3505,
+     0.54238
+    ]
+   }
+  },
+  "uvRule": {
+   "linear": "a = A.P, b = B.P: u = a / scale + sheetX + 0.5, v = (b / scale + sheetY) / 1.227",
+   "drawingModel": "P = the vertex",
+   "edgeOn": "faces with |n . D| < 0.22 (n in drawing space) take one clean texel of their region",
+   "namedTexels": "no-raster bits take one texel of a named (drawing, region); constUV in model/set_id_2x.json"
+  },
+  "drawings": {
+   "lord": {
+    "A": [
+     1,
+     0,
+     -0.0
+    ],
+    "B": [
+     0,
+     1,
+     -0.55
+    ],
+    "D": [
+     0.0,
+     0.55,
+     1
+    ],
+    "scale": 0.555,
+    "cx": 0.247,
+    "y0": 0.428,
+    "decorOnly": [
+     "lstone",
+     "wood",
+     "gift",
+     "trench"
+    ],
+    "members": [
+     "lordAltar",
+     "lordStones",
+     "trench",
+     "lordWood",
+     "lordGift"
+    ],
+    "sheetX": -0.1494,
+    "sheetY": 0.25557,
+    "bboxSheet": [
+     0.0128,
+     0.428,
+     0.4812,
+     0.8516
+    ]
+   },
+   "jars": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 0.62,
+    "cx": -0.097,
+    "y0": 0.44,
+    "decorOnly": [
+     "jar"
+    ],
+    "members": [
+     "jars"
+    ],
+    "sheetX": -0.0944,
+    "sheetY": 0.44,
+    "bboxSheet": [
+     -0.1886,
+     0.44,
+     -0.0054,
+     0.6982
+    ]
+   },
+   "baal": {
+    "A": [
+     1,
+     0,
+     -0.0
+    ],
+    "B": [
+     0,
+     1,
+     -0.5
+    ],
+    "D": [
+     0.0,
+     0.5,
+     1
+    ],
+    "scale": 0.665,
+    "cx": -0.3425,
+    "y0": 0.44,
+    "decorOnly": [
+     "stone",
+     "cloth",
+     "wood",
+     "gift"
+    ],
+    "members": [
+     "baalAltar",
+     "baalWood",
+     "baalGift"
+    ],
+    "sheetX": 0.06352,
+    "sheetY": 0.25053,
+    "bboxSheet": [
+     -0.4823,
+     0.44,
+     -0.2027,
+     0.7153
+    ]
+   },
+   "olive": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 0.74,
+    "cx": -0.335,
+    "y0": 0.78,
+    "decorOnly": [
+     "trunk",
+     "leaf"
+    ],
+    "members": [
+     "olive1"
+    ],
+    "sheetX": 0.39659,
+    "sheetY": 0.78933,
+    "bboxSheet": [
+     -0.477,
+     0.78,
+     -0.193,
+     1.2067
+    ]
+   },
+   "ground": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     0,
+     -1
+    ],
+    "D": [
+     0,
+     1,
+     0
+    ],
+    "scale": 2.35,
+    "cx": 0.18,
+    "y0": 0.868,
+    "decorOnly": [
+     "ground",
+     "path",
+     "sea",
+     "rock"
+    ],
+    "members": [
+     "ground",
+     "path",
+     "sea",
+     "ridge",
+     "rocks",
+     "seatRock"
+    ],
+    "sheetX": 0.19785,
+    "sheetY": 0.95736,
+    "bboxSheet": [
+     -0.0932,
+     0.868,
+     0.4532,
+     1.2128
+    ]
+   }
+  },
+  "pieces": [
+   {
+    "id": "ground",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 2.35,
+     "sheetX": 0.19785,
+     "sheetY": 0.95736
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "ground"
+    ],
+    "heightMax": 0.0022,
+    "tris": 4614
+   },
+   {
+    "id": "path",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 2.35,
+     "sheetX": 0.19785,
+     "sheetY": 0.95736
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "path"
+    ],
+    "heightMax": 0.0028,
+    "tris": 544
+   },
+   {
+    "id": "sea",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 2.35,
+     "sheetX": 0.19785,
+     "sheetY": 0.95736
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "sea"
+    ],
+    "heightMax": 0.003,
+    "tris": 246
+   },
+   {
+    "id": "ridge",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 2.35,
+     "sheetX": 0.19785,
+     "sheetY": 0.95736
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "rock"
+    ],
+    "heightMax": 0.1348,
+    "tris": 2016
+   },
+   {
+    "id": "baalAltar",
+    "drawing": "baal",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.0,
+      0.5,
+      1
+     ],
+     "scale": 0.665,
+     "sheetX": 0.06352,
+     "sheetY": 0.25053
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "cloth",
+     "stone"
+    ],
+    "heightMax": 0.082,
+    "tris": 23
+   },
+   {
+    "id": "baalWood",
+    "drawing": "baal",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.0,
+      0.5,
+      1
+     ],
+     "scale": 0.665,
+     "sheetX": 0.06352,
+     "sheetY": 0.25053
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "wood"
+    ],
+    "heightMax": 0.112,
+    "tris": 192
+   },
+   {
+    "id": "baalGift",
+    "drawing": "baal",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.5
+     ],
+     "D": [
+      0.0,
+      0.5,
+      1
+     ],
+     "scale": 0.665,
+     "sheetX": 0.06352,
+     "sheetY": 0.25053
+    },
+    "instanced": false,
+    "namedTexels": {
+     "rope": [
+      "baal",
+      "wood"
+     ]
+    },
+    "regions": [
+     "gift",
+     "rope"
+    ],
+    "heightMax": 0.1635,
+    "tris": 696
+   },
+   {
+    "id": "lordAltar",
+    "drawing": "lord",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.55
+     ],
+     "D": [
+      0.0,
+      0.55,
+      1
+     ],
+     "scale": 0.555,
+     "sheetX": -0.1494,
+     "sheetY": 0.25557
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "earth"
+    ],
+    "heightMax": 0.006,
+    "tris": 134
+   },
+   {
+    "id": "oldStones",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "lstone": [
+      "lord",
+      "lstone"
+     ]
+    },
+    "regions": [
+     "lstone"
+    ],
+    "heightMax": 0.0341,
+    "tris": 600
+   },
+   {
+    "id": "lordStones",
+    "drawing": "lord",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.55
+     ],
+     "D": [
+      0.0,
+      0.55,
+      1
+     ],
+     "scale": 0.555,
+     "sheetX": -0.1494,
+     "sheetY": 0.25557
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "lstone"
+    ],
+    "heightMax": 0.0947,
+    "tris": 2016
+   },
+   {
+    "id": "trench",
+    "drawing": "lord",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.55
+     ],
+     "D": [
+      0.0,
+      0.55,
+      1
+     ],
+     "scale": 0.555,
+     "sheetX": -0.1494,
+     "sheetY": 0.25557
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "trench"
+    ],
+    "heightMax": 0.0085,
+    "tris": 384
+   },
+   {
+    "id": "trenchWater",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "water": [
+      "ground",
+      "sea"
+     ]
+    },
+    "regions": [
+     "water"
+    ],
+    "heightMax": 0.0052,
+    "tris": 96
+   },
+   {
+    "id": "lordWood",
+    "drawing": "lord",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.55
+     ],
+     "D": [
+      0.0,
+      0.55,
+      1
+     ],
+     "scale": 0.555,
+     "sheetX": -0.1494,
+     "sheetY": 0.25557
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "wood"
+    ],
+    "heightMax": 0.118,
+    "tris": 192
+   },
+   {
+    "id": "lordGift",
+    "drawing": "lord",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.55
+     ],
+     "D": [
+      0.0,
+      0.55,
+      1
+     ],
+     "scale": 0.555,
+     "sheetX": -0.1494,
+     "sheetY": 0.25557
+    },
+    "instanced": false,
+    "namedTexels": {
+     "rope": [
+      "lord",
+      "wood"
+     ]
+    },
+    "regions": [
+     "gift",
+     "rope"
+    ],
+    "heightMax": 0.1695,
+    "tris": 696
+   },
+   {
+    "id": "jars",
+    "drawing": "jars",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 0.62,
+     "sheetX": -0.0944,
+     "sheetY": 0.44
+    },
+    "instanced": false,
+    "namedTexels": {
+     "jar": [
+      "jars",
+      "jar"
+     ]
+    },
+    "regions": [
+     "jar"
+    ],
+    "heightMax": 0.0721,
+    "tris": 960
+   },
+   {
+    "id": "seatRock",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 2.35,
+     "sheetX": 0.19785,
+     "sheetY": 0.95736
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "rock"
+    ],
+    "heightMax": 0.0368,
+    "tris": 168
+   },
+   {
+    "id": "olive1",
+    "drawing": "olive",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 0.74,
+     "sheetX": 0.39659,
+     "sheetY": 0.78933
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "leaf",
+     "trunk"
+    ],
+    "heightMax": 0.3089,
+    "tris": 960
+   },
+   {
+    "id": "olive2",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "trunk": [
+      "olive",
+      "trunk"
+     ],
+     "leaf": [
+      "olive",
+      "leaf"
+     ]
+    },
+    "regions": [
+     "leaf",
+     "trunk"
+    ],
+    "heightMax": 0.3432,
+    "tris": 960
+   },
+   {
+    "id": "rocks",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 2.35,
+     "sheetX": 0.19785,
+     "sheetY": 0.95736
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "rock"
+    ],
+    "heightMax": 0.0336,
+    "tris": 720
+   },
+   {
+    "id": "cloud",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "cloud": [
+      "lord",
+      "gift"
+     ]
+    },
+    "regions": [
+     "cloud"
+    ],
+    "heightMax": 0.3834,
+    "tris": 980
+   }
+  ],
+  "constUV": [
+   {
+    "node": "oldStones/lstone",
+    "uv": [
+     0.7545,
+     0.522
+    ],
+    "region": "lstone"
+   },
+   {
+    "node": "baalGift/rope",
+    "uv": [
+     0.0995,
+     0.50244
+    ],
+    "region": "wood"
+   },
+   {
+    "node": "lordGift/rope",
+    "uv": [
+     0.8215,
+     0.59535
+    ],
+    "region": "wood"
+   },
+   {
+    "node": "trenchWater/water",
+    "uv": [
+     0.9115,
+     0.9621
+    ],
+    "region": "sea"
+   },
+   {
+    "node": "olive2/trunk",
+    "uv": [
+     0.1635,
+     0.66137
+    ],
+    "region": "trunk"
+   },
+   {
+    "node": "olive2/leaf",
+    "uv": [
+     0.1595,
+     0.92298
+    ],
+    "region": "leaf"
+   },
+   {
+    "node": "cloud/cloud",
+    "uv": [
+     0.7455,
+     0.65648
+    ],
+    "region": "gift"
+   },
+   {
+    "node": "jars/jar",
+    "uv": [
+     0.3505,
+     0.54238
+    ],
+    "region": "jar"
+   }
+  ],
+  "clearance": {
+   "hard": "OK",
+   "nearest": {
+    "note": "[low zone (y+0.012..0.17), overhead (y+0.17..head top)] nearest plan distance (needs >= 0.05 / 0.035)",
+    "mark E_PATH": [
+     0.124,
+     0.508
+    ],
+    "mark E_MEET": [
+     0.243,
+     0.36
+    ],
+    "mark E_MID": [
+     0.241,
+     0.303
+    ],
+    "mark E_SEAT": [
+     0.106,
+     0.649
+    ],
+    "mark E_EAR": [
+     0.206,
+     0.388
+    ],
+    "mark STONES": [
+     0.084,
+     0.314
+    ],
+    "mark E_POINT": [
+     0.17,
+     0.254
+    ],
+    "mark PRAY": [
+     0.081,
+     0.173
+    ],
+    "mark E_S11": [
+     0.102,
+     0.398
+    ],
+    "mark E_RAIN": [
+     0.094,
+     0.335
+    ],
+    "mark E_ROW": [
+     0.37,
+     0.426
+    ],
+    "mark AHAB": [
+     0.268,
+     0.317
+    ],
+    "mark AHAB_KNEEL": [
+     0.227,
+     0.301
+    ],
+    "mark AHAB_ROW": [
+     0.344,
+     0.298
+    ],
+    "mark F_S01": [
+     0.249,
+     0.355
+    ],
+    "mark FARMER": [
+     0.294,
+     0.437
+    ],
+    "mark F_S05": [
+     0.267,
+     0.471
+    ],
+    "mark F_S07": [
+     0.239,
+     0.33
+    ],
+    "mark F_JARS": [
+     0.101,
+     0.463
+    ],
+    "mark F_POUR": [
+     0.072,
+     0.296
+    ],
+    "mark F_S09": [
+     0.302,
+     0.385
+    ],
+    "mark F_S11": [
+     0.294,
+     0.389
+    ],
+    "mark F_S12": [
+     0.266,
+     0.345
+    ],
+    "mark F_ROW": [
+     0.322,
+     0.476
+    ],
+    "mark B1": [
+     0.153,
+     0.077
+    ],
+    "mark B1_HOP": [
+     0.089,
+     0.09
+    ],
+    "mark B1_IN": [
+     0.084,
+     0.139
+    ],
+    "mark B1_PEEK": [
+     0.253,
+     0.182
+    ],
+    "mark B1_KNEEL": [
+     0.235,
+     0.164
+    ],
+    "mark B2": [
+     0.204,
+     0.238
+    ],
+    "mark B2_HOP": [
+     0.076,
+     0.175
+    ],
+    "mark B2_IN": [
+     0.084,
+     0.241
+    ],
+    "mark B2_PEEK": [
+     0.324,
+     0.307
+    ],
+    "mark B2_KNEEL": [
+     0.344,
+     0.281
+    ],
+    "walk S02 elijah E_PATH>E_MEET": [
+     0.124,
+     0.36
+    ],
+    "walk S05 baal1 B1>B1_HOP": [
+     0.089,
+     0.061
+    ],
+    "walk S05 baal1 B1_HOP>B1_IN": [
+     0.068,
+     0.09
+    ],
+    "walk S05 baal1 B1_IN>B1": [
+     0.084,
+     0.077
+    ],
+    "walk S05 baal2 B2>B2_HOP": [
+     0.076,
+     0.175
+    ],
+    "walk S05 baal2 B2_HOP>B2_IN": [
+     0.068,
+     0.175
+    ],
+    "walk S05 baal2 B2_IN>B2": [
+     0.084,
+     0.233
+    ],
+    "walk S08 farmer F_JARS>F_POUR": [
+     0.059,
+     0.296
+    ]
+   },
+   "exempt": {
+    "E_SEAT": [
+     "seatRock"
+    ]
+   },
+   "info": {
+    "lordAltar": [
+     0.22,
+     0.092,
+     -0.3
+    ],
+    "trench": [
+     0.1,
+     0.119,
+     0.13
+    ],
+    "seatTop": 0.036
+   }
+  },
+  "sheetLayout": {
+   "characters": {
+    "ahab": {
+     "sheetX": -0.32,
+     "sheetY": 0.015,
+     "height": 0.375,
+     "box": [
+      -0.4564,
+      0.0193,
+      -0.1836,
+      0.3903
+     ]
+    },
+    "elijah": {
+     "sheetX": 0.0,
+     "sheetY": 0.015,
+     "height": 0.39,
+     "box": [
+      -0.1412,
+      0.0194,
+      0.1412,
+      0.405
+     ]
+    },
+    "farmer": {
+     "sheetX": 0.32,
+     "sheetY": 0.015,
+     "height": 0.33,
+     "box": [
+      0.1901,
+      0.0188,
+      0.4499,
+      0.3433
+     ]
+    }
+   },
+   "charactersFrom": "model/regions_characters.json"
+  },
+  "demoColours": {
+   "ground": "#D8B575",
+   "path": "#E6CC94",
+   "rock": "#B5A48C",
+   "sea": "#4F8FB8",
+   "stone": "#CDBF9F",
+   "cloth": "#E58A3A",
+   "wood": "#8A5A33",
+   "gift": "#EBDDBA",
+   "rope": "#A0763F",
+   "lstone": "#9DA7AE",
+   "earth": "#B98E5A",
+   "trench": "#7A5A3A",
+   "water": "#59A6D9",
+   "jar": "#C2703F",
+   "trunk": "#7E6A55",
+   "leaf": "#8FA068",
+   "cloud": "#E9EEF3"
+  },
+  "tris": 17197,
+  "budget": 60000
+ }
+}

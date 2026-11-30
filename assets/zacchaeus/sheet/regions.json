@@ -1,0 +1,541 @@
+{
+ "note": "regions.png pixel value = id (0 = paper), same pixels as lineart.png. Cast: rest pose, front orthographic (UV0 front projection at characters.<id>.sheetX/sheetY). char 'set': drawings of the set (design.json set.drawings; 'part' = drawing, 'nodes' = the set nodes that sample it). Parts with detailOf are printed as detail lines and take that region's colour (anchorUV).",
+ "ids": [
+  {
+   "id": 1,
+   "char": "zacchaeus",
+   "part": "face",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 2,
+   "char": "zacchaeus",
+   "part": "hair",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#2A1E16"
+  },
+  {
+   "id": 3,
+   "char": "zacchaeus",
+   "part": "beard",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#2A1E16"
+  },
+  {
+   "id": 4,
+   "char": "zacchaeus",
+   "part": "turban",
+   "piece": 0,
+   "region": "turban",
+   "hex": "#F1E3C4"
+  },
+  {
+   "id": 5,
+   "char": "zacchaeus",
+   "part": "turban",
+   "piece": 0,
+   "region": "trim",
+   "hex": "#D9A93A"
+  },
+  {
+   "id": 6,
+   "char": "zacchaeus",
+   "part": "robe",
+   "piece": 0,
+   "region": "robe",
+   "hex": "#7A4FA0"
+  },
+  {
+   "id": 7,
+   "char": "zacchaeus",
+   "part": "robe",
+   "piece": 1,
+   "region": "robe",
+   "hex": "#7A4FA0"
+  },
+  {
+   "id": 8,
+   "char": "zacchaeus",
+   "part": "hemTrim",
+   "piece": 0,
+   "region": "trim",
+   "hex": "#D9A93A"
+  },
+  {
+   "id": 9,
+   "char": "zacchaeus",
+   "part": "trim",
+   "piece": 0,
+   "region": "trim",
+   "hex": "#D9A93A"
+  },
+  {
+   "id": 10,
+   "char": "zacchaeus",
+   "part": "handL",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 11,
+   "char": "zacchaeus",
+   "part": "legL",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 12,
+   "char": "zacchaeus",
+   "part": "legL",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 13,
+   "char": "zacchaeus",
+   "part": "legL",
+   "piece": 0,
+   "region": "slippers",
+   "hex": "#C2453A"
+  },
+  {
+   "id": 14,
+   "char": "zacchaeus",
+   "part": "handR",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 15,
+   "char": "zacchaeus",
+   "part": "legR",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 16,
+   "char": "zacchaeus",
+   "part": "legR",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 17,
+   "char": "zacchaeus",
+   "part": "legR",
+   "piece": 0,
+   "region": "slippers",
+   "hex": "#C2453A"
+  },
+  {
+   "id": 18,
+   "char": "zacchaeus",
+   "part": "sash",
+   "piece": 0,
+   "region": "sash",
+   "hex": "#C2453A"
+  },
+  {
+   "id": 19,
+   "char": "zacchaeus",
+   "part": "pouch",
+   "piece": 0,
+   "region": "pouch",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 20,
+   "char": "zacchaeus",
+   "part": "pouch",
+   "piece": 0,
+   "region": "sash",
+   "hex": "#C2453A"
+  },
+  {
+   "id": 21,
+   "char": "jesus",
+   "part": "face",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#C99268"
+  },
+  {
+   "id": 22,
+   "char": "jesus",
+   "part": "hair",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#4A3020"
+  },
+  {
+   "id": 23,
+   "char": "jesus",
+   "part": "beard",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#4A3020"
+  },
+  {
+   "id": 24,
+   "char": "jesus",
+   "part": "tunic",
+   "piece": 0,
+   "region": "tunic",
+   "hex": "#F2E8D2"
+  },
+  {
+   "id": 25,
+   "char": "jesus",
+   "part": "tunic",
+   "piece": 1,
+   "region": "tunic",
+   "hex": "#F2E8D2"
+  },
+  {
+   "id": 26,
+   "char": "jesus",
+   "part": "handL",
+   "piece": 0,
+   "region": "skin@handL",
+   "hex": "#C99268",
+   "detailOf": "skin"
+  },
+  {
+   "id": 27,
+   "char": "jesus",
+   "part": "legL",
+   "piece": 1,
+   "region": "skin@legL",
+   "hex": "#C99268",
+   "detailOf": "skin"
+  },
+  {
+   "id": 28,
+   "char": "jesus",
+   "part": "legL",
+   "piece": 0,
+   "region": "skin@legL",
+   "hex": "#C99268",
+   "detailOf": "skin"
+  },
+  {
+   "id": 29,
+   "char": "jesus",
+   "part": "legL",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 30,
+   "char": "jesus",
+   "part": "handR",
+   "piece": 0,
+   "region": "skin@handR",
+   "hex": "#C99268",
+   "detailOf": "skin"
+  },
+  {
+   "id": 31,
+   "char": "jesus",
+   "part": "legR",
+   "piece": 1,
+   "region": "skin@legR",
+   "hex": "#C99268",
+   "detailOf": "skin"
+  },
+  {
+   "id": 32,
+   "char": "jesus",
+   "part": "legR",
+   "piece": 0,
+   "region": "skin@legR",
+   "hex": "#C99268",
+   "detailOf": "skin"
+  },
+  {
+   "id": 33,
+   "char": "jesus",
+   "part": "legR",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 34,
+   "char": "jesus",
+   "part": "mantle",
+   "piece": 0,
+   "region": "mantle",
+   "hex": "#9A5B34"
+  },
+  {
+   "id": 35,
+   "char": "jesus",
+   "part": "mantle",
+   "piece": 1,
+   "region": "mantle",
+   "hex": "#9A5B34"
+  },
+  {
+   "id": 36,
+   "char": "jesus",
+   "part": "belt",
+   "piece": 0,
+   "region": "belt",
+   "hex": "#D2AE74"
+  },
+  {
+   "id": 37,
+   "char": "jesus",
+   "part": "beltFringe",
+   "piece": 0,
+   "region": "belt@beltFringe",
+   "hex": "#D2AE74",
+   "detailOf": "belt"
+  },
+  {
+   "id": 38,
+   "char": "jesus",
+   "part": "sandalL",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 39,
+   "char": "jesus",
+   "part": "sandalR",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 40,
+   "char": "jesus",
+   "part": "towel",
+   "piece": 0,
+   "region": "towel",
+   "hex": "#F5F1E6",
+   "detailOf": "set.wall"
+  },
+  {
+   "id": 41,
+   "char": "jesus",
+   "part": "basin",
+   "piece": 0,
+   "region": "basin",
+   "hex": "#C46A3E",
+   "detailOf": "set.table"
+  },
+  {
+   "id": 42,
+   "char": "jesus",
+   "part": "bread",
+   "piece": 0,
+   "region": "bread",
+   "hex": "#C98A4A",
+   "detailOf": "set.table"
+  },
+  {
+   "id": 43,
+   "char": "jesus",
+   "part": "cup",
+   "piece": 0,
+   "region": "cup",
+   "hex": "#C46A3E",
+   "detailOf": "set.table"
+  },
+  {
+   "id": 44,
+   "char": "set",
+   "part": "tree",
+   "piece": 0,
+   "region": "trunk",
+   "hex": "#8A6A4A",
+   "nodes": [
+    "tree",
+    "palms"
+   ]
+  },
+  {
+   "id": 45,
+   "char": "set",
+   "part": "tree",
+   "piece": 0,
+   "region": "leaf",
+   "hex": "#5E9A48",
+   "nodes": [
+    "tree",
+    "palms"
+   ]
+  },
+  {
+   "id": 46,
+   "char": "set",
+   "part": "booth",
+   "piece": 0,
+   "region": "table",
+   "hex": "#A57A4E",
+   "nodes": [
+    "booth",
+    "coinStack",
+    "booth",
+    "feastTable"
+   ]
+  },
+  {
+   "id": 47,
+   "char": "set",
+   "part": "booth",
+   "piece": 0,
+   "region": "coin",
+   "hex": "#D9A93A",
+   "nodes": [
+    "booth",
+    "coinStack",
+    "coinStack",
+    "giftCoins"
+   ]
+  },
+  {
+   "id": 48,
+   "char": "set",
+   "part": "booth",
+   "piece": 0,
+   "region": "awning",
+   "hex": "#E8843A",
+   "nodes": [
+    "booth",
+    "coinStack",
+    "tree"
+   ]
+  },
+  {
+   "id": 49,
+   "char": "set",
+   "part": "booth",
+   "piece": 0,
+   "region": "stripe",
+   "hex": "#F1E3C4",
+   "nodes": [
+    "booth",
+    "coinStack",
+    "booth",
+    "feastTable"
+   ]
+  },
+  {
+   "id": 50,
+   "char": "set",
+   "part": "house",
+   "piece": 0,
+   "region": "wall",
+   "hex": "#E6CFA0",
+   "nodes": [
+    "house"
+   ]
+  },
+  {
+   "id": 51,
+   "char": "set",
+   "part": "house",
+   "piece": 0,
+   "region": "roof",
+   "hex": "#C46A3E",
+   "nodes": [
+    "house",
+    "backHouses",
+    "feastTable",
+    "pots"
+   ]
+  },
+  {
+   "id": 52,
+   "char": "set",
+   "part": "house",
+   "piece": 0,
+   "region": "door",
+   "hex": "#3E78B8",
+   "nodes": [
+    "house",
+    "backHouses"
+   ]
+  },
+  {
+   "id": 53,
+   "char": "set",
+   "part": "house",
+   "piece": 0,
+   "region": "window",
+   "hex": "#4A3A30",
+   "nodes": [
+    "house",
+    "backHouses",
+    "gate"
+   ]
+  },
+  {
+   "id": 54,
+   "char": "set",
+   "part": "city",
+   "piece": 0,
+   "region": "wall",
+   "hex": "#E6CFA0",
+   "nodes": [
+    "backHouses",
+    "gate"
+   ]
+  },
+  {
+   "id": 55,
+   "char": "set",
+   "part": "city",
+   "piece": 0,
+   "region": "gate",
+   "hex": "#D2B27A",
+   "nodes": [
+    "backHouses",
+    "gate"
+   ]
+  },
+  {
+   "id": 56,
+   "char": "set",
+   "part": "ground",
+   "piece": 0,
+   "region": "ground",
+   "hex": "#E9D8AE",
+   "nodes": [
+    "ground",
+    "street"
+   ]
+  },
+  {
+   "id": 57,
+   "char": "set",
+   "part": "ground",
+   "piece": 0,
+   "region": "street",
+   "hex": "#D9C08E",
+   "nodes": [
+    "ground",
+    "street"
+   ]
+  }
+ ]
+}

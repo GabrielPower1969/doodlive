@@ -1,0 +1,1295 @@
+{
+ "version": 1,
+ "artHeightUnits": 1.227,
+ "lines": {
+  "outerPx": 4.5,
+  "detailPx": 3.0,
+  "note": "same weights as every story pack; faces come from decals"
+ },
+ "sheet": {
+  "page": [
+   1240,
+   1754
+  ],
+  "dpi": 150,
+  "art": [
+   120,
+   283,
+   1000,
+   1227
+  ],
+  "markers": [
+   [
+    62,
+    225
+   ],
+   [
+    1178,
+    225
+   ],
+   [
+    1178,
+    1568
+   ],
+   [
+    62,
+    1568
+   ]
+  ],
+  "markerSize": 64,
+  "title": {
+   "hanzi": "撒该爬树",
+   "pinyin": "sā gāi pá shù",
+   "english": "Zacchaeus Climbs a Tree",
+   "box": 92,
+   "gap": 20,
+   "cy": 112,
+   "label": "DoodLive · 涂上颜色，再用手机扫一扫",
+   "note": "placeholder until tools/story/sheet_zacchaeus.py title-search measures it against every other sheet"
+  },
+  "footer": {
+   "rect": [
+    210,
+    1604,
+    820,
+    110
+   ],
+   "lines": [
+    "四个黑方块要完整拍进画面 · 不要涂到黑方块上",
+    "路加福音 19 · Luke 19"
+   ],
+   "note": "centred on the page (x 620); line 1 at rect y + 40, line 2 at y + 76"
+  },
+  "edgeRule": "all ink except the four markers (fixed by the template) >= 6 mm (35.4 px) from every page edge; title cy keeps the pinyin >= 6 mm from the top"
+ },
+ "characters": {
+  "zacchaeus": {
+   "height": 0.285,
+   "sheetX": -0.32,
+   "sheetY": 0.015
+  },
+  "jesus": {
+   "height": 0.36,
+   "sheetX": 0.0,
+   "sheetY": 0.015
+  }
+ },
+ "set": {
+  "generatedBy": "pipeline/zc_jericho.py",
+  "doc": "docs/zacchaeus/SET.md",
+  "contract": "docs/zacchaeus/CONTRACT.md §6",
+  "root": "jericho",
+  "units": "art-width units; glTF (x, h, z): page = XZ plane at h 0, +z toward the viewer, z 0 = art rect bottom",
+  "nodes": {
+   "ground": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "street": [
+    0.3,
+    0.0,
+    0.02
+   ],
+   "booth": [
+    -0.42,
+    0.1,
+    0.13
+   ],
+   "coinStack": [
+    -0.4,
+    0.1,
+    0.13
+   ],
+   "giftCoins": [
+    -0.12,
+    0.003,
+    -0.13
+   ],
+   "house": [
+    -0.41,
+    0.0,
+    -0.4
+   ],
+   "feastTable": [
+    -0.44,
+    0.075,
+    -0.315
+   ],
+   "backHouses": [
+    0.09,
+    0.0,
+    -0.45
+   ],
+   "gate": [
+    0.5,
+    0.0,
+    -0.52
+   ],
+   "palms": [
+    0.36,
+    0.0,
+    -0.46
+   ],
+   "pots": [
+    0.06,
+    0.0,
+    -0.33
+   ],
+   "tree": [
+    0.3,
+    0.0,
+    -0.12
+   ]
+  },
+  "climb": {
+   "fork": [
+    0.288,
+    0.19,
+    -0.11
+   ],
+   "branchSeat": [
+    0.205,
+    0.365,
+    0.038
+   ],
+   "branchPath": [
+    [
+     0.288,
+     0.19,
+     -0.11
+    ],
+    [
+     0.272,
+     0.29,
+     -0.072
+    ],
+    [
+     0.252,
+     0.344,
+     -0.03
+    ],
+    [
+     0.236,
+     0.348,
+     -0.004
+    ],
+    [
+     0.205,
+     0.352,
+     0.038
+    ],
+    [
+     0.168,
+     0.358,
+     0.082
+    ]
+   ],
+   "branchRadius": [
+    0.026,
+    0.023,
+    0.018,
+    0.016,
+    0.013,
+    0.01
+   ],
+   "holds": [
+    [
+     0.302,
+     0.06,
+     -0.082
+    ],
+    [
+     0.296,
+     0.12,
+     -0.082
+    ],
+    [
+     0.29,
+     0.195,
+     -0.08
+    ],
+    [
+     0.268,
+     0.29,
+     -0.05
+    ]
+   ],
+   "trunk": {
+    "centre": [
+     0.3,
+     -0.12
+    ],
+    "r": 0.04
+   },
+   "note": "empties tree/fork, tree/branch, tree/climbPath0..3 in the GLB at the same places"
+  },
+  "footprints": {
+   "floor": [
+    -0.6,
+    -0.5875,
+    0.6,
+    0.21
+   ],
+   "booth": {
+    "table": [
+     -0.5,
+     -0.34,
+     0.1,
+     0.16,
+     0.1
+    ],
+    "awning": [
+     -0.53,
+     -0.31,
+     0.04,
+     0.2,
+     0.34
+    ],
+    "poles": [
+     [
+      -0.53,
+      0.12
+     ],
+     [
+      -0.31,
+      0.12
+     ]
+    ]
+   },
+   "house": [
+    -0.6,
+    -0.22,
+    -0.56,
+    -0.4,
+    0.4
+   ],
+   "houseUpper": [
+    -0.56,
+    -0.36,
+    -0.56,
+    -0.44,
+    0.58
+   ],
+   "courtWall": [
+    -0.6,
+    -0.585,
+    -0.4,
+    -0.22,
+    0.1
+   ],
+   "feastTable": [
+    -0.5,
+    -0.38,
+    -0.34,
+    -0.29,
+    0.075
+   ],
+   "giftCoins": [
+    -0.12,
+    -0.13
+   ],
+   "coinStack": [
+    -0.4,
+    0.13
+   ],
+   "backHouses": [
+    [
+     -0.12,
+     0.1,
+     -0.56,
+     -0.45,
+     0.38
+    ],
+    [
+     0.12,
+     0.3,
+     -0.56,
+     -0.47,
+     0.32
+    ]
+   ],
+   "gate": {
+    "box": [
+     0.4,
+     0.6,
+     -0.585,
+     -0.52,
+     0.46
+    ],
+    "arch": [
+     0.455,
+     0.545,
+     0.33
+    ]
+   },
+   "palms": [
+    [
+     0.36,
+     -0.46
+    ],
+    [
+     0.585,
+     -0.44
+    ]
+   ],
+   "pots": [
+    [
+     0.06,
+     -0.33
+    ],
+    [
+     -0.15,
+     -0.36
+    ],
+    [
+     0.55,
+     0.12
+    ]
+   ],
+   "street": "from the gate (0.50, -0.56) bending to the front left (-0.62, 0.19), 0.13 wide"
+  },
+  "hiddenAtStart": [
+   "feastTable",
+   "giftCoins"
+  ],
+  "propAnchors": {
+   "jesus/towel": {
+    "region": [
+     "house",
+     "wall"
+    ],
+    "uv": [
+     0.2235,
+     0.76976
+    ]
+   },
+   "jesus/basin": {
+    "region": [
+     "booth",
+     "table"
+    ],
+    "uv": [
+     0.1895,
+     0.29381
+    ]
+   },
+   "jesus/bread": {
+    "region": [
+     "booth",
+     "table"
+    ],
+    "uv": [
+     0.1895,
+     0.29381
+    ]
+   },
+   "jesus/cup": {
+    "region": [
+     "booth",
+     "table"
+    ],
+    "uv": [
+     0.1895,
+     0.29381
+    ]
+   }
+  },
+  "uvRule": {
+   "linear": "a = A.P, b = B.P: u = a / scale + sheetX + 0.5, v = (b / scale + sheetY) / 1.227",
+   "drawingModel": "P = the vertex",
+   "edgeOn": "faces with |n . D| < 0.22 (n in drawing space) take one clean texel of their region",
+   "namedTexels": "no-raster bits take one texel of a named (drawing, region); constUV in model/set_id_2x.json"
+  },
+  "drawings": {
+   "tree": {
+    "A": [
+     1,
+     0,
+     -0.55
+    ],
+    "B": [
+     0,
+     1,
+     -0.12
+    ],
+    "D": [
+     0.55,
+     0.12,
+     1
+    ],
+    "scale": 1.7,
+    "cx": 0.32,
+    "y0": 0.02,
+    "decorOnly": [
+     "trunk",
+     "leaf"
+    ],
+    "members": [
+     "tree"
+    ],
+    "sheetX": 0.11618,
+    "sheetY": 0.01581,
+    "bboxSheet": [
+     0.1568,
+     0.02,
+     0.4832,
+     0.4725
+    ]
+   },
+   "booth": {
+    "A": [
+     1,
+     0,
+     -0.0
+    ],
+    "B": [
+     0,
+     1,
+     -0.45
+    ],
+    "D": [
+     0.0,
+     0.45,
+     1
+    ],
+    "scale": 1.1,
+    "cx": -0.31,
+    "y0": 0.34,
+    "decorOnly": [
+     "table",
+     "awning",
+     "stripe",
+     "coin",
+     "scroll"
+    ],
+    "members": [
+     "booth",
+     "coinStack"
+    ],
+    "sheetX": 0.07182,
+    "sheetY": 0.35636,
+    "bboxSheet": [
+     -0.41,
+     0.34,
+     -0.21,
+     0.6627
+    ]
+   },
+   "house": {
+    "A": [
+     1,
+     0,
+     -0.0
+    ],
+    "B": [
+     0,
+     1,
+     -0.4
+    ],
+    "D": [
+     0.0,
+     0.4,
+     1
+    ],
+    "scale": 1.45,
+    "cx": -0.3,
+    "y0": 0.68,
+    "decorOnly": [
+     "wall",
+     "roof",
+     "door"
+    ],
+    "members": [
+     "house"
+    ],
+    "sheetX": -0.01724,
+    "sheetY": 0.61931,
+    "bboxSheet": [
+     -0.4366,
+     0.68,
+     -0.1634,
+     1.187
+    ]
+   },
+   "city": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 2.5,
+    "cx": 0.29,
+    "y0": 0.5,
+    "decorOnly": [
+     "wall",
+     "gate"
+    ],
+    "members": [
+     "backHouses",
+     "gate"
+    ],
+    "sheetX": 0.194,
+    "sheetY": 0.5,
+    "bboxSheet": [
+     0.146,
+     0.5,
+     0.434,
+     0.6936
+    ]
+   },
+   "ground": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     0,
+     -1
+    ],
+    "D": [
+     0,
+     1,
+     0
+    ],
+    "scale": 4.0,
+    "cx": 0.045,
+    "y0": 0.8,
+    "decorOnly": [
+     "ground",
+     "street"
+    ],
+    "members": [
+     "ground",
+     "street"
+    ],
+    "sheetX": 0.045,
+    "sheetY": 0.8525,
+    "bboxSheet": [
+     -0.105,
+     0.8,
+     0.195,
+     0.9994
+    ]
+   }
+  },
+  "pieces": [
+   {
+    "id": "ground",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 4.0,
+     "sheetX": 0.045,
+     "sheetY": 0.8525
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "ground"
+    ],
+    "heightMax": 0.0022,
+    "tris": 3811
+   },
+   {
+    "id": "street",
+    "drawing": "ground",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      0,
+      -1
+     ],
+     "D": [
+      0,
+      1,
+      0
+     ],
+     "scale": 4.0,
+     "sheetX": 0.045,
+     "sheetY": 0.8525
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "street"
+    ],
+    "heightMax": 0.0028,
+    "tris": 1362
+   },
+   {
+    "id": "booth",
+    "drawing": "booth",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.45
+     ],
+     "D": [
+      0.0,
+      0.45,
+      1
+     ],
+     "scale": 1.1,
+     "sheetX": 0.07182,
+     "sheetY": 0.35636
+    },
+    "instanced": false,
+    "namedTexels": {
+     "table": [
+      "booth",
+      "table"
+     ],
+     "scroll": [
+      "booth",
+      "stripe"
+     ]
+    },
+    "regions": [
+     "awning",
+     "coin",
+     "scroll",
+     "stripe",
+     "table"
+    ],
+    "heightMax": 0.355,
+    "tris": 190
+   },
+   {
+    "id": "coinStack",
+    "drawing": "booth",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.45
+     ],
+     "D": [
+      0.0,
+      0.45,
+      1
+     ],
+     "scale": 1.1,
+     "sheetX": 0.07182,
+     "sheetY": 0.35636
+    },
+    "instanced": false,
+    "namedTexels": {
+     "coin": [
+      "booth",
+      "coin"
+     ]
+    },
+    "regions": [
+     "coin"
+    ],
+    "heightMax": 0.1248,
+    "tris": 336
+   },
+   {
+    "id": "giftCoins",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "coin": [
+      "booth",
+      "coin"
+     ]
+    },
+    "regions": [
+     "coin"
+    ],
+    "heightMax": 0.0068,
+    "tris": 672
+   },
+   {
+    "id": "house",
+    "drawing": "house",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.4
+     ],
+     "D": [
+      0.0,
+      0.4,
+      1
+     ],
+     "scale": 1.45,
+     "sheetX": -0.01724,
+     "sheetY": 0.61931
+    },
+    "instanced": false,
+    "namedTexels": null,
+    "regions": [
+     "door",
+     "roof",
+     "wall",
+     "window"
+    ],
+    "heightMax": 0.596,
+    "tris": 63
+   },
+   {
+    "id": "feastTable",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "table": [
+      "booth",
+      "table"
+     ],
+     "cloth": [
+      "booth",
+      "stripe"
+     ],
+     "food": [
+      "booth",
+      "table"
+     ],
+     "jar": [
+      "house",
+      "roof"
+     ]
+    },
+    "regions": [
+     "cloth",
+     "food",
+     "jar",
+     "table"
+    ],
+    "heightMax": 0.123,
+    "tris": 326
+   },
+   {
+    "id": "backHouses",
+    "drawing": "city",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 2.5,
+     "sheetX": 0.194,
+     "sheetY": 0.5
+    },
+    "instanced": false,
+    "namedTexels": {
+     "roof": [
+      "house",
+      "roof"
+     ],
+     "door": [
+      "house",
+      "door"
+     ],
+     "window": [
+      "house",
+      "window"
+     ]
+    },
+    "regions": [
+     "door",
+     "roof",
+     "wall",
+     "window"
+    ],
+    "heightMax": 0.394,
+    "tris": 58
+   },
+   {
+    "id": "gate",
+    "drawing": "city",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 2.5,
+     "sheetX": 0.194,
+     "sheetY": 0.5
+    },
+    "instanced": false,
+    "namedTexels": {
+     "arch": [
+      "house",
+      "window"
+     ]
+    },
+    "regions": [
+     "arch",
+     "gate"
+    ],
+    "heightMax": 0.484,
+    "tris": 70
+   },
+   {
+    "id": "palms",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "palmTrunk": [
+      "tree",
+      "trunk"
+     ],
+     "palmLeaf": [
+      "tree",
+      "leaf"
+     ]
+    },
+    "regions": [
+     "palmLeaf",
+     "palmTrunk"
+    ],
+    "heightMax": 0.63,
+    "tris": 522
+   },
+   {
+    "id": "pots",
+    "drawing": null,
+    "frontUV": null,
+    "instanced": false,
+    "namedTexels": {
+     "jar": [
+      "house",
+      "roof"
+     ]
+    },
+    "regions": [
+     "jar"
+    ],
+    "heightMax": 0.062,
+    "tris": 360
+   },
+   {
+    "id": "tree",
+    "drawing": "tree",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.55
+     ],
+     "B": [
+      0,
+      1,
+      -0.12
+     ],
+     "D": [
+      0.55,
+      0.12,
+      1
+     ],
+     "scale": 1.7,
+     "sheetX": 0.11618,
+     "sheetY": 0.01581
+    },
+    "instanced": false,
+    "namedTexels": {
+     "fig": [
+      "booth",
+      "awning"
+     ]
+    },
+    "regions": [
+     "fig",
+     "leaf",
+     "trunk"
+    ],
+    "heightMax": 0.762,
+    "tris": 3364
+   }
+  ],
+  "constUV": [
+   {
+    "node": "tree/fig",
+    "uv": [
+     0.1155,
+     0.49267
+    ],
+    "region": "awning"
+   },
+   {
+    "node": "booth/table",
+    "uv": [
+     0.1895,
+     0.29381
+    ],
+    "region": "table"
+   },
+   {
+    "node": "booth/scroll",
+    "uv": [
+     0.1655,
+     0.49267
+    ],
+    "region": "stripe"
+   },
+   {
+    "node": "coinStack/coin",
+    "uv": [
+     0.1575,
+     0.33374
+    ],
+    "region": "coin"
+   },
+   {
+    "node": "giftCoins/coin",
+    "uv": [
+     0.1575,
+     0.33374
+    ],
+    "region": "coin"
+   },
+   {
+    "node": "feastTable/table",
+    "uv": [
+     0.1895,
+     0.29381
+    ],
+    "region": "table"
+   },
+   {
+    "node": "feastTable/cloth",
+    "uv": [
+     0.1655,
+     0.49267
+    ],
+    "region": "stripe"
+   },
+   {
+    "node": "feastTable/food",
+    "uv": [
+     0.1895,
+     0.29381
+    ],
+    "region": "table"
+   },
+   {
+    "node": "feastTable/jar",
+    "uv": [
+     0.2855,
+     0.8423
+    ],
+    "region": "roof"
+   },
+   {
+    "node": "backHouses/roof",
+    "uv": [
+     0.2855,
+     0.8423
+    ],
+    "region": "roof"
+   },
+   {
+    "node": "backHouses/door",
+    "uv": [
+     0.2095,
+     0.65648
+    ],
+    "region": "door"
+   },
+   {
+    "node": "backHouses/window",
+    "uv": [
+     0.2955,
+     0.73798
+    ],
+    "region": "window"
+   },
+   {
+    "node": "gate/arch",
+    "uv": [
+     0.2955,
+     0.73798
+    ],
+    "region": "window"
+   },
+   {
+    "node": "palms/palmTrunk",
+    "uv": [
+     0.8205,
+     0.14303
+    ],
+    "region": "trunk"
+   },
+   {
+    "node": "palms/palmLeaf",
+    "uv": [
+     0.8645,
+     0.3044
+    ],
+    "region": "leaf"
+   },
+   {
+    "node": "pots/jar",
+    "uv": [
+     0.2855,
+     0.8423
+    ],
+    "region": "roof"
+   }
+  ],
+  "clearance": {
+   "hard": "OK",
+   "nearest": {
+    "note": "[low zone (y+0.012..0.17), overhead (y+0.17..head top)] nearest plan distance (needs >= 0.05 / 0.035)",
+    "mark BOOTH_Z": [
+     0.091,
+     0.429
+    ],
+    "mark BOOTH_B": [
+     0.089,
+     0.05
+    ],
+    "mark BOOTH_F": [
+     0.153,
+     0.15
+    ],
+    "mark CROWD_B": [
+     0.225,
+     0.167
+    ],
+    "mark CROWD_F": [
+     0.134,
+     0.037
+    ],
+    "mark HOP_Z0": [
+     0.325,
+     0.3
+    ],
+    "mark HOP_Z1": [
+     0.271,
+     0.235
+    ],
+    "mark TREE_FOOT": [
+     0.266,
+     0.428
+    ],
+    "mark LAND": [
+     0.164,
+     0.131
+    ],
+    "mark GATE": [
+     0.069,
+     0.07
+    ],
+    "mark ROAD_J": [
+     0.112,
+     0.121
+    ],
+    "mark UNDER_TREE": [
+     0.173,
+     0.123
+    ],
+    "mark HOUSE_J": [
+     0.106,
+     0.179
+    ],
+    "mark HOUSE_Z": [
+     0.164,
+     0.221
+    ],
+    "mark HOUSE_B": [
+     0.245,
+     0.309
+    ],
+    "mark HOUSE_F": [
+     0.151,
+     0.253
+    ],
+    "mark END_J": [
+     0.252,
+     0.221
+    ],
+    "mark END_Z": [
+     0.275,
+     0.247
+    ],
+    "walk S02 baker BOOTH_B>CROWD_B": [
+     0.089,
+     0.05
+    ],
+    "walk S02 farmer BOOTH_F>CROWD_F": [
+     0.134,
+     0.037
+    ],
+    "walk S04 zacchaeus BOOTH_Z>HOP_Z0": [
+     0.082,
+     0.3
+    ],
+    "walk S04 zacchaeus HOP_Z0>HOP_Z1": [
+     0.271,
+     0.235
+    ],
+    "walk S04 zacchaeus HOP_Z1>TREE_FOOT": [
+     0.266,
+     0.415
+    ],
+    "walk S06 jesus GATE>ROAD_J": [
+     0.069,
+     0.07
+    ],
+    "walk S06 jesus ROAD_J>UNDER_TREE": [
+     0.111,
+     0.121
+    ],
+    "walk S12 jesus HOUSE_J>END_J": [
+     0.106,
+     0.177
+    ],
+    "walk S12 zacchaeus HOUSE_Z>END_Z": [
+     0.164,
+     0.221
+    ]
+   },
+   "exempt": {
+    "BOOTH_Z": [
+     "booth"
+    ],
+    "TREE_FOOT": [
+     "tree"
+    ]
+   },
+   "info": {
+    "branchSeat": [
+     0.205,
+     0.365,
+     0.038
+    ],
+    "fork": [
+     0.288,
+     0.19,
+     -0.11
+    ],
+    "trunkR": 0.04
+   }
+  },
+  "sheetLayout": {
+   "characters": {
+    "zacchaeus": {
+     "sheetX": -0.32,
+     "sheetY": 0.015,
+     "height": 0.285,
+     "box": [
+      -0.4303,
+      0.0163,
+      -0.2097,
+      0.3011
+     ]
+    },
+    "jesus": {
+     "sheetX": 0.0,
+     "sheetY": 0.015,
+     "height": 0.36,
+     "box": [
+      -0.1334,
+      0.0191,
+      0.1334,
+      0.3703
+     ]
+    }
+   },
+   "charactersFrom": "model/regions_characters.json"
+  },
+  "demoColours": {
+   "wall": "#E6CFA0",
+   "roof": "#C46A3E",
+   "door": "#3E78B8",
+   "gate": "#D2B27A",
+   "arch": "#5A4232",
+   "trunk": "#8A6A4A",
+   "leaf": "#5E9A48",
+   "fig": "#B5653A",
+   "palmTrunk": "#9C7A52",
+   "palmLeaf": "#6E9A48",
+   "awning": "#E8843A",
+   "stripe": "#F1E3C4",
+   "table": "#A57A4E",
+   "coin": "#D9A93A",
+   "scroll": "#F1E3C4",
+   "cloth": "#F5F1E6",
+   "food": "#C98A4A",
+   "jar": "#B5653A",
+   "ground": "#E9D8AE",
+   "street": "#D9C08E",
+   "window": "#4A3A30",
+   "sky": "#BFE0F5"
+  },
+  "tris": 11134,
+  "budget": 60000
+ }
+}

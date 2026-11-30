@@ -1,0 +1,83 @@
+{
+ "_doc": "Face decal per clip (docs/elijah/CONTRACT.md §4; faces from pipeline/el_characters.py, chosen for this story's moments). Integration-owned; read by tools/story/pack.py. StorySetup loads docs/elijah/design/faces/<cast id>_<face>.png.",
+ "elijah": {
+  "default": "kind",
+  "clips": {
+   "idle": "kind",
+   "walk": "kind",
+   "talk": "talk",
+   "wave": "happy",
+   "point": "talk",
+   "cup_ear": "laugh",
+   "sit_watch": "happy",
+   "build": "happy",
+   "pray_up": "pray",
+   "kneel_pray": "pray",
+   "amazed_back": "amazed",
+   "cheer": "laugh"
+  }
+ },
+ "ahab": {
+  "default": "angry",
+  "clips": {
+   "idle": "angry",
+   "walk": "angry",
+   "talk": "talk",
+   "wave": "kind",
+   "angry_talk": "shout",
+   "kneel": "pray",
+   "cheer": "laugh"
+  }
+ },
+ "farmer": {
+  "default": "gentle",
+  "clips": {
+   "idle": "gentle",
+   "walk": "gentle",
+   "wave": "joy",
+   "listen": "gentle",
+   "cheer": "joy",
+   "kneel_pray": "look_up",
+   "amazed": "fright",
+   "look_up": "look_up",
+   "shake_jar": "gulp",
+   "look_down": "whisper",
+   "carry_jar": "brave",
+   "pour": "brave"
+  }
+ },
+ "baal1": {
+  "default": "happy",
+  "clips": {
+   "idle": "happy",
+   "walk": "happy",
+   "listen": "happy",
+   "shrug": "puzzled",
+   "duck": "shock",
+   "scratch_head": "puzzled",
+   "dance": "happy",
+   "boast": "happy",
+   "shout": "shock",
+   "puff": "puff",
+   "flop": "sleepy",
+   "peek": "puzzled",
+   "kneel": "amazed"
+  }
+ },
+ "baal2": {
+  "default": "happy",
+  "clips": {
+   "idle": "happy",
+   "walk": "happy",
+   "listen": "happy",
+   "puff": "puff",
+   "duck": "shock",
+   "boast": "happy",
+   "dance": "happy",
+   "shout": "shock",
+   "flop": "sleepy",
+   "peek": "puzzled",
+   "kneel": "amazed"
+  }
+ }
+}

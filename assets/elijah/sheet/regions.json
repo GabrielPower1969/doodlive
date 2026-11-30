@@ -1,0 +1,800 @@
+{
+ "note": "regions.png pixel value = id (0 = paper), same pixels as lineart.png. Cast: rest pose, front orthographic (UV0 front projection at characters.<id>.sheetX/sheetY). char 'set': drawings of the set (design.json set.drawings; 'part' = drawing, 'nodes' = the set nodes that sample it). Parts with detailOf are printed as detail lines and take that region's colour (anchorUV).",
+ "ids": [
+  {
+   "id": 1,
+   "char": "ahab",
+   "part": "face",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#D2A07A"
+  },
+  {
+   "id": 2,
+   "char": "ahab",
+   "part": "hair",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#3E2A1E"
+  },
+  {
+   "id": 3,
+   "char": "ahab",
+   "part": "tunic",
+   "piece": 0,
+   "region": "tunic",
+   "hex": "#8E2A3A"
+  },
+  {
+   "id": 4,
+   "char": "ahab",
+   "part": "armL",
+   "piece": 0,
+   "region": "skin@armL",
+   "hex": "#D2A07A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 5,
+   "char": "ahab",
+   "part": "handL",
+   "piece": 0,
+   "region": "skin@handL",
+   "hex": "#D2A07A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 6,
+   "char": "ahab",
+   "part": "armR",
+   "piece": 0,
+   "region": "skin@armR",
+   "hex": "#D2A07A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 7,
+   "char": "ahab",
+   "part": "handR",
+   "piece": 0,
+   "region": "skin@handR",
+   "hex": "#D2A07A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 8,
+   "char": "ahab",
+   "part": "kneeL",
+   "piece": 0,
+   "region": "skin@kneeL",
+   "hex": "#D2A07A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 9,
+   "char": "ahab",
+   "part": "legL",
+   "piece": 1,
+   "region": "skin@legL",
+   "hex": "#D2A07A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 10,
+   "char": "ahab",
+   "part": "legL",
+   "piece": 0,
+   "region": "skin@legL",
+   "hex": "#D2A07A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 11,
+   "char": "ahab",
+   "part": "legL",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 12,
+   "char": "ahab",
+   "part": "sandalL",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 13,
+   "char": "ahab",
+   "part": "kneeR",
+   "piece": 0,
+   "region": "skin@kneeR",
+   "hex": "#D2A07A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 14,
+   "char": "ahab",
+   "part": "legR",
+   "piece": 1,
+   "region": "skin@legR",
+   "hex": "#D2A07A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 15,
+   "char": "ahab",
+   "part": "legR",
+   "piece": 0,
+   "region": "skin@legR",
+   "hex": "#D2A07A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 16,
+   "char": "ahab",
+   "part": "legR",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 17,
+   "char": "ahab",
+   "part": "sandalR",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 18,
+   "char": "ahab",
+   "part": "beard",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#3E2A1E"
+  },
+  {
+   "id": 19,
+   "char": "ahab",
+   "part": "tunic",
+   "piece": 1,
+   "region": "tunic",
+   "hex": "#8E2A3A"
+  },
+  {
+   "id": 20,
+   "char": "ahab",
+   "part": "belt",
+   "piece": 0,
+   "region": "belt",
+   "hex": "#C9A03A"
+  },
+  {
+   "id": 21,
+   "char": "ahab",
+   "part": "cloak",
+   "piece": 0,
+   "region": "cloak",
+   "hex": "#5A2A6E"
+  },
+  {
+   "id": 22,
+   "char": "ahab",
+   "part": "crown",
+   "piece": 0,
+   "region": "crown",
+   "hex": "#E8C040"
+  },
+  {
+   "id": 23,
+   "char": "elijah",
+   "part": "face",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#B87C56"
+  },
+  {
+   "id": 24,
+   "char": "elijah",
+   "part": "hair",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#2E241C"
+  },
+  {
+   "id": 25,
+   "char": "elijah",
+   "part": "tunic",
+   "piece": 0,
+   "region": "tunic",
+   "hex": "#E6D8B8"
+  },
+  {
+   "id": 26,
+   "char": "elijah",
+   "part": "armL",
+   "piece": 0,
+   "region": "skin@armL",
+   "hex": "#B87C56",
+   "detailOf": "skin"
+  },
+  {
+   "id": 27,
+   "char": "elijah",
+   "part": "handL",
+   "piece": 0,
+   "region": "skin@handL",
+   "hex": "#B87C56",
+   "detailOf": "skin"
+  },
+  {
+   "id": 28,
+   "char": "elijah",
+   "part": "armR",
+   "piece": 0,
+   "region": "skin@armR",
+   "hex": "#B87C56",
+   "detailOf": "skin"
+  },
+  {
+   "id": 29,
+   "char": "elijah",
+   "part": "handR",
+   "piece": 0,
+   "region": "skin@handR",
+   "hex": "#B87C56",
+   "detailOf": "skin"
+  },
+  {
+   "id": 30,
+   "char": "elijah",
+   "part": "kneeL",
+   "piece": 0,
+   "region": "skin@kneeL",
+   "hex": "#B87C56",
+   "detailOf": "skin"
+  },
+  {
+   "id": 31,
+   "char": "elijah",
+   "part": "legL",
+   "piece": 1,
+   "region": "skin@legL",
+   "hex": "#B87C56",
+   "detailOf": "skin"
+  },
+  {
+   "id": 32,
+   "char": "elijah",
+   "part": "legL",
+   "piece": 0,
+   "region": "skin@legL",
+   "hex": "#B87C56",
+   "detailOf": "skin"
+  },
+  {
+   "id": 33,
+   "char": "elijah",
+   "part": "legL",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 34,
+   "char": "elijah",
+   "part": "sandalL",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 35,
+   "char": "elijah",
+   "part": "kneeR",
+   "piece": 0,
+   "region": "skin@kneeR",
+   "hex": "#B87C56",
+   "detailOf": "skin"
+  },
+  {
+   "id": 36,
+   "char": "elijah",
+   "part": "legR",
+   "piece": 1,
+   "region": "skin@legR",
+   "hex": "#B87C56",
+   "detailOf": "skin"
+  },
+  {
+   "id": 37,
+   "char": "elijah",
+   "part": "legR",
+   "piece": 0,
+   "region": "skin@legR",
+   "hex": "#B87C56",
+   "detailOf": "skin"
+  },
+  {
+   "id": 38,
+   "char": "elijah",
+   "part": "legR",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 39,
+   "char": "elijah",
+   "part": "sandalR",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 40,
+   "char": "elijah",
+   "part": "beard",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#2E241C"
+  },
+  {
+   "id": 41,
+   "char": "elijah",
+   "part": "tunic",
+   "piece": 1,
+   "region": "tunic",
+   "hex": "#E6D8B8"
+  },
+  {
+   "id": 42,
+   "char": "elijah",
+   "part": "belt",
+   "piece": 0,
+   "region": "belt",
+   "hex": "#5A3A22"
+  },
+  {
+   "id": 43,
+   "char": "elijah",
+   "part": "cloak",
+   "piece": 0,
+   "region": "cloak",
+   "hex": "#6A4A30"
+  },
+  {
+   "id": 44,
+   "char": "farmer",
+   "part": "face",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#E0AE8A"
+  },
+  {
+   "id": 45,
+   "char": "farmer",
+   "part": "hair",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#A8A8A0"
+  },
+  {
+   "id": 46,
+   "char": "farmer",
+   "part": "beard",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#A8A8A0"
+  },
+  {
+   "id": 47,
+   "char": "farmer",
+   "part": "tunic",
+   "piece": 0,
+   "region": "tunic",
+   "hex": "#6E8EB0"
+  },
+  {
+   "id": 48,
+   "char": "farmer",
+   "part": "armL",
+   "piece": 0,
+   "region": "skin@armL",
+   "hex": "#E0AE8A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 49,
+   "char": "farmer",
+   "part": "handL",
+   "piece": 0,
+   "region": "skin@handL",
+   "hex": "#E0AE8A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 50,
+   "char": "farmer",
+   "part": "armR",
+   "piece": 0,
+   "region": "skin@armR",
+   "hex": "#E0AE8A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 51,
+   "char": "farmer",
+   "part": "handR",
+   "piece": 0,
+   "region": "skin@handR",
+   "hex": "#E0AE8A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 52,
+   "char": "farmer",
+   "part": "kneeL",
+   "piece": 0,
+   "region": "skin@kneeL",
+   "hex": "#E0AE8A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 53,
+   "char": "farmer",
+   "part": "legL",
+   "piece": 1,
+   "region": "skin@legL",
+   "hex": "#E0AE8A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 54,
+   "char": "farmer",
+   "part": "legL",
+   "piece": 0,
+   "region": "skin@legL",
+   "hex": "#E0AE8A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 55,
+   "char": "farmer",
+   "part": "legL",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 56,
+   "char": "farmer",
+   "part": "sandalL",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 57,
+   "char": "farmer",
+   "part": "kneeR",
+   "piece": 0,
+   "region": "skin@kneeR",
+   "hex": "#E0AE8A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 58,
+   "char": "farmer",
+   "part": "legR",
+   "piece": 1,
+   "region": "skin@legR",
+   "hex": "#E0AE8A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 59,
+   "char": "farmer",
+   "part": "legR",
+   "piece": 0,
+   "region": "skin@legR",
+   "hex": "#E0AE8A",
+   "detailOf": "skin"
+  },
+  {
+   "id": 60,
+   "char": "farmer",
+   "part": "legR",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 61,
+   "char": "farmer",
+   "part": "sandalR",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#7A4E2E",
+   "detailOf": "tunic"
+  },
+  {
+   "id": 62,
+   "char": "farmer",
+   "part": "hat",
+   "piece": 0,
+   "region": "cap",
+   "hex": "#E2C46A"
+  },
+  {
+   "id": 63,
+   "char": "farmer",
+   "part": "tunic",
+   "piece": 1,
+   "region": "tunic",
+   "hex": "#6E8EB0"
+  },
+  {
+   "id": 64,
+   "char": "farmer",
+   "part": "shawl",
+   "piece": 0,
+   "region": "shawl",
+   "hex": "#EADBB8"
+  },
+  {
+   "id": 65,
+   "char": "farmer",
+   "part": "jug",
+   "piece": 0,
+   "region": "jug",
+   "hex": "#C0703E",
+   "detailOf": "set.jar"
+  },
+  {
+   "id": 66,
+   "char": "set",
+   "part": "lord",
+   "piece": 0,
+   "region": "earth",
+   "hex": "#B98E5A",
+   "nodes": [
+    "lordAltar",
+    "lordStones",
+    "trench",
+    "lordWood",
+    "lordGift"
+   ]
+  },
+  {
+   "id": 67,
+   "char": "set",
+   "part": "lord",
+   "piece": 0,
+   "region": "lstone",
+   "hex": "#9DA7AE",
+   "nodes": [
+    "lordAltar",
+    "lordStones",
+    "trench",
+    "lordWood",
+    "lordGift",
+    "oldStones"
+   ]
+  },
+  {
+   "id": 68,
+   "char": "set",
+   "part": "lord",
+   "piece": 0,
+   "region": "trench",
+   "hex": "#7A5A3A",
+   "nodes": [
+    "lordAltar",
+    "lordStones",
+    "trench",
+    "lordWood",
+    "lordGift"
+   ]
+  },
+  {
+   "id": 69,
+   "char": "set",
+   "part": "lord",
+   "piece": 0,
+   "region": "wood",
+   "hex": "#8A5A33",
+   "nodes": [
+    "lordAltar",
+    "lordStones",
+    "trench",
+    "lordWood",
+    "lordGift",
+    "lordGift"
+   ]
+  },
+  {
+   "id": 70,
+   "char": "set",
+   "part": "lord",
+   "piece": 0,
+   "region": "gift",
+   "hex": "#EBDDBA",
+   "nodes": [
+    "lordAltar",
+    "lordStones",
+    "trench",
+    "lordWood",
+    "lordGift",
+    "cloud"
+   ]
+  },
+  {
+   "id": 71,
+   "char": "set",
+   "part": "jars",
+   "piece": 0,
+   "region": "jar",
+   "hex": "#C2703F",
+   "nodes": [
+    "jars",
+    "jars"
+   ]
+  },
+  {
+   "id": 72,
+   "char": "set",
+   "part": "baal",
+   "piece": 0,
+   "region": "stone",
+   "hex": "#CDBF9F",
+   "nodes": [
+    "baalAltar",
+    "baalWood",
+    "baalGift"
+   ]
+  },
+  {
+   "id": 73,
+   "char": "set",
+   "part": "baal",
+   "piece": 0,
+   "region": "cloth",
+   "hex": "#E58A3A",
+   "nodes": [
+    "baalAltar",
+    "baalWood",
+    "baalGift"
+   ]
+  },
+  {
+   "id": 74,
+   "char": "set",
+   "part": "baal",
+   "piece": 0,
+   "region": "wood",
+   "hex": "#8A5A33",
+   "nodes": [
+    "baalAltar",
+    "baalWood",
+    "baalGift",
+    "baalGift"
+   ]
+  },
+  {
+   "id": 75,
+   "char": "set",
+   "part": "baal",
+   "piece": 0,
+   "region": "gift",
+   "hex": "#EBDDBA",
+   "nodes": [
+    "baalAltar",
+    "baalWood",
+    "baalGift"
+   ]
+  },
+  {
+   "id": 76,
+   "char": "set",
+   "part": "olive",
+   "piece": 0,
+   "region": "trunk",
+   "hex": "#7E6A55",
+   "nodes": [
+    "olive1",
+    "olive2"
+   ]
+  },
+  {
+   "id": 77,
+   "char": "set",
+   "part": "olive",
+   "piece": 0,
+   "region": "leaf",
+   "hex": "#8FA068",
+   "nodes": [
+    "olive1",
+    "olive2"
+   ]
+  },
+  {
+   "id": 78,
+   "char": "set",
+   "part": "ground",
+   "piece": 0,
+   "region": "ground",
+   "hex": "#D8B575",
+   "nodes": [
+    "ground",
+    "path",
+    "sea",
+    "ridge",
+    "rocks",
+    "seatRock"
+   ]
+  },
+  {
+   "id": 79,
+   "char": "set",
+   "part": "ground",
+   "piece": 0,
+   "region": "path",
+   "hex": "#E6CC94",
+   "nodes": [
+    "ground",
+    "path",
+    "sea",
+    "ridge",
+    "rocks",
+    "seatRock"
+   ]
+  },
+  {
+   "id": 80,
+   "char": "set",
+   "part": "ground",
+   "piece": 0,
+   "region": "sea",
+   "hex": "#4F8FB8",
+   "nodes": [
+    "ground",
+    "path",
+    "sea",
+    "ridge",
+    "rocks",
+    "seatRock",
+    "trenchWater"
+   ]
+  },
+  {
+   "id": 81,
+   "char": "set",
+   "part": "ground",
+   "piece": 0,
+   "region": "rock",
+   "hex": "#B5A48C",
+   "nodes": [
+    "ground",
+    "path",
+    "sea",
+    "ridge",
+    "rocks",
+    "seatRock"
+   ]
+  }
+ ]
+}
