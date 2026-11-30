@@ -452,3 +452,21 @@ Mark how sure we are: **confirmed** (reproduced/fixed here) or **suspected** (li
 - **Fix:** the keys now live in `strings.json` in all eight languages.
 - **Prevention:** never edit `L10n.cs`; add a string to `strings.json` and run `gen_i18n.py`. Before a build, compare the
   keys used in code (`L10n.T("...")`) with the keys in `strings.json`.
+
+## 2026-11-30 — L54 · The line eraser erased dark hair and beards: "双面脸" on 20 of 38 characters
+- **Symptom:** owner: every story should look like David, "不要气球人双面脸". On the phone Daniel's brown hair was white
+  and skin-coloured shards, Zacchaeus's black beard was half white, Jesus's hair had skin-coloured blocks; from behind,
+  a head looked like a second face. David and Goliath were clean.
+- **Cause:** `PageWarp.EraseLines` took every dark, low-saturation pixel for a printed line (`IsInk`: max < 175 and
+  max − min < 45) and filled it with the *brightest* colour within 4 px. Dark hair, beards and tree trunks are that
+  colour too: thin areas were replaced completely, large ones got a 4 px rim of skin or paper. The demo textures go
+  through it (`ARColoringController.LineFree`) and so does every real scan. David's palette has no dark fill
+  (auburn hair), which is why pack #1 never showed it.
+- **Fix:** `LineMask`: ink that survives a morphological opening with a 7 × 7 square (`FillKeep = 3`) is a painted
+  fill and stays; only thin strokes are erased, and a fill counts as a colour a line may take.
+- **Prevention:** `tools/audit/` (README there). `linefree.py` is a Python copy of the eraser and
+  `eraser_check.py` compiles the C# and compares the two byte for byte; `render_audit.py` renders every character
+  front, 3/4, **back** and clay with the erased texture. Look at the back of the head before calling a character
+  done (L51 said this already; nobody rendered the back *after* the eraser). A new palette may use dark hair again.
+- **Not checked:** a real photographed colouring with black crayon; crayon that crosses a line may now leave a
+  short piece of the line.

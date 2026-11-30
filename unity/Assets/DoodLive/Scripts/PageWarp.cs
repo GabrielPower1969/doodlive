@@ -168,16 +168,24 @@ namespace DoodLive
 
         static byte C255(float v) => (byte)(v < 0 ? 0 : v > 255 ? 255 : v);
 
-        /// <summary>Fill thin dark ink lines with the brightest nearby non-ink colour (returns a new array).</summary>
+        /// <summary>Dark ink at least 2 * FillKeep + 1 pixels across is a painted fill (black hair, a dark beard, a tree
+        /// trunk), not a printed line, and EraseLines leaves it alone. tools/audit/linefree.py mirrors this value
+        /// (LINEFREE_KEEP): change both together.</summary>
+        public const int FillKeep = 3;
+
+        /// <summary>Fill thin dark ink lines with the brightest nearby colour that is not a line (returns a new array).
+        /// Until 2026-11-30 every dark, grey-ish pixel counted as a line, so dark hair and beards were erased too and
+        /// filled with skin or paper: the back of a head turned face-coloured (docs/LESSONS.md L54).</summary>
         public static Color32[] EraseLines(Color32[] src, int W, int H, int radius = 4)
         {
             var o = (Color32[])src.Clone();
+            var line = LineMask(src, W, H, FillKeep);
             int[,] dirs = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 }, { 1, 1 }, { -1, -1 }, { 1, -1 }, { -1, 1 } };
             for (int y = 0; y < H; y++)
                 for (int x = 0; x < W; x++)
                 {
                     int i = y * W + x;
-                    if (!IsInk(src[i])) continue;
+                    if (!line[i]) continue;
                     int best = -1, bi = i;
                     for (int r = 1; r <= radius; r++)
                         for (int k = 0; k < 8; k++)
@@ -185,7 +193,7 @@ namespace DoodLive
                             int xx = x + dirs[k, 0] * r, yy = y + dirs[k, 1] * r;
                             if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
                             int j = yy * W + xx;
-                            if (IsInk(src[j])) continue;
+                            if (line[j]) continue;
                             int s = src[j].r + src[j].g + src[j].b;
                             if (s > best) { best = s; bi = j; }
                         }
@@ -193,6 +201,58 @@ namespace DoodLive
                 }
             return o;
         }
+
+        /// <summary>True where a pixel is ink AND part of a thin stroke. Ink that survives a morphological opening with
+        /// a (2 keep + 1)^2 square (windows clamped to the image) is a fill and comes back false.</summary>
+        static bool[] LineMask(Color32[] src, int W, int H, int keep)
+        {
+            int n = W * H;
+            var ink = new bool[n];
+            for (int i = 0; i < n; i++) ink[i] = IsInk(src[i]);
+            if (keep <= 0) return ink;
+            var sum = new int[(W + 1) * (H + 1)];
+            var core = new bool[n];
+            Integral(ink, W, H, sum);
+            for (int y = 0; y < H; y++)
+            {
+                int y0 = Mathf.Max(0, y - keep), y1 = Mathf.Min(H, y + keep + 1);
+                for (int x = 0; x < W; x++)
+                {
+                    if (!ink[y * W + x]) continue;
+                    int x0 = Mathf.Max(0, x - keep), x1 = Mathf.Min(W, x + keep + 1);
+                    core[y * W + x] = Window(sum, W, x0, y0, x1, y1) == (x1 - x0) * (y1 - y0);   // every pixel of the window is ink
+                }
+            }
+            Integral(core, W, H, sum);
+            for (int y = 0; y < H; y++)
+            {
+                int y0 = Mathf.Max(0, y - keep), y1 = Mathf.Min(H, y + keep + 1);
+                for (int x = 0; x < W; x++)
+                {
+                    int i = y * W + x;
+                    if (!ink[i]) continue;
+                    int x0 = Mathf.Max(0, x - keep), x1 = Mathf.Min(W, x + keep + 1);
+                    if (Window(sum, W, x0, y0, x1, y1) > 0) ink[i] = false;   // within reach of a core pixel: a fill, keep it
+                }
+            }
+            return ink;
+        }
+
+        static void Integral(bool[] m, int W, int H, int[] s)
+        {
+            for (int y = 0; y < H; y++)
+            {
+                int row = 0;
+                for (int x = 0; x < W; x++)
+                {
+                    if (m[y * W + x]) row++;
+                    s[(y + 1) * (W + 1) + x + 1] = s[y * (W + 1) + x + 1] + row;
+                }
+            }
+        }
+
+        static int Window(int[] s, int W, int x0, int y0, int x1, int y1) =>
+            s[y1 * (W + 1) + x1] - s[y0 * (W + 1) + x1] - s[y1 * (W + 1) + x0] + s[y0 * (W + 1) + x0];
 
         static bool IsInk(Color32 c)
         {
