@@ -681,7 +681,7 @@
      -1.1
     ],
     "baseRadius": 0.1,
-    "height": 0.7946
+    "height": 0.768
    },
    "trees": [
     [
@@ -1972,11 +1972,10 @@
     "zones": null,
     "regions": [
      "cloud",
-     "cloud2",
-     "heart"
+     "cloud2"
     ],
-    "heightMax": 0.7946,
-    "tris": 5068,
+    "heightMax": 0.768,
+    "tris": 3864,
     "hiddenAtStart": true
    },
    {
@@ -2863,7 +2862,9 @@
     ]
    ]
   },
-  "castOverlap": null,
+  "castOverlap": {
+   "note": "size mismatch (2454, 2000) vs (3508, 2480)"
+  },
   "sheetLayout": {
    "characters": {
     "eliphaz": {
@@ -2912,7 +2913,52 @@
     }
    },
    "charactersFrom": "the lead's boxes (CONTRACT §2)",
-   "charactersMeasured": {},
+   "charactersMeasured": {
+    "job": {
+     "sheetX": 0.0,
+     "sheetY": 0.015,
+     "height": 0.312,
+     "box": [
+      -0.1255,
+      0.015,
+      0.1255,
+      0.327
+     ]
+    },
+    "eliphaz": {
+     "sheetX": -0.34,
+     "sheetY": 0.015,
+     "height": 0.336,
+     "box": [
+      -0.475,
+      0.015,
+      -0.205,
+      0.3865
+     ]
+    },
+    "bildad": {
+     "sheetX": -0.28,
+     "sheetY": 0.4,
+     "height": 0.27,
+     "box": [
+      -0.3885,
+      0.4,
+      -0.1715,
+      0.678
+     ]
+    },
+    "zophar": {
+     "sheetX": 0.34,
+     "sheetY": 0.015,
+     "height": 0.3,
+     "box": [
+      0.2195,
+      0.015,
+      0.4605,
+      0.316
+     ]
+    }
+   },
    "drawings": {
     "house": [
      -0.4826,
@@ -2986,7 +3032,7 @@
    "trunk": "#8E5F3A"
   },
   "unpaintedHex": "#C9C391",
-  "tris": 46696,
+  "tris": 45492,
   "budget": 60000
  },
  "generatedBy": "pipeline/jb_characters.py (via nt_characters.py) design (characters, palette, faceDecals, sheet, lines); the \"set\" key is written by pipeline/jb_uz.py",

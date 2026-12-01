@@ -1039,9 +1039,10 @@ WHIRL_BONES = [("whirlRoot", (WHIRL[0], 0.0, WHIRL[1]), (WHIRL[0], 0.30, WHIRL[1
 
 
 def build_whirl(root):
-    """armature `whirl` (bones whirlRoot, whirlTop) with the skinned `whirlMesh`: three spiral cloud ribbons (pale sky
-    and cream) widening from r 0.06 at the base to 0.17 at the top, a crown of cloud puffs, and the warm gold heart
-    seen between the ribbons; hidden until S09"""
+    """armature `whirl` (bones whirlRoot, whirlTop) with the skinned `whirlMesh`: a tornado funnel (narrow at the
+    ground, wide at the top) with three spiral ridges running up it, a flat cloud ring on top, a dust swirl at its
+    foot and three thin wind streaks winding round it; hidden until S09. (2026-12-02: the first version was strings
+    of round cloud puffs and read like a stack of balloons on the phone.)"""
     wx, wz = WHIRL
     rig = make_rig("whirl", root, (wx, 0.0, wz), WHIRL_BONES)
     mb = MB()
@@ -1049,41 +1050,47 @@ def build_whirl(root):
     def wts(h):
         t = min(1.0, max(0.0, (h - 0.15) / 0.45))
         return {"whirlRoot": 1.0 - t, "whirlTop": t}
+
+    def weigh_from(i0):
+        for j in range(i0, len(mb.V)):
+            mb.W[j] = wts(mb.V[j][1])
     mb.nr = True
-    for k in range(3):                                   # three swirling strings of cloud puffs
-        for i in range(20):
-            t = i / 19
-            h = 0.030 + (WHIRL_H - 0.11) * t
-            R = 0.042 + 0.118 * t ** 1.2
-            a = TAU * k / 3 + TAU * 1.5 * t
-            i0 = len(mb.V)
-            lumpy(mb, (wx + R * math.cos(a), h, wz + R * math.sin(a) * 0.92), 0.026 + 0.032 * t,
-                  "cloud" if (i + 2 * k) % 3 == 0 else "cloud2", seg=8, rings=5, sh=0.78, amp=0.16, seed=7 * k + i)
-            for j in range(i0, len(mb.V)):
-                mb.W[j] = wts(mb.V[j][1])
-    pts, rad = [], []
-    for i in range(40):                                  # a thin wind streak winding the other way round
-        t = i / 39
-        R = 0.060 + 0.120 * t
-        a = 0.8 + TAU * 1.3 * t
-        pts.append((wx + R * math.cos(a), 0.06 + (WHIRL_H - 0.20) * t, wz + R * math.sin(a) * 0.92))
-        rad.append(0.005 + 0.004 * t)
+    top = WHIRL_H - 0.07
+    n = 18
+    prof = [(0.0, 0.012)]
+    for i in range(n + 1):
+        t = i / n
+        prof.append((0.022 + 0.140 * t ** 1.35, 0.016 + (top - 0.016) * t))
+    prof.append((0.0, top + 0.012))
+
+    def ridges(th, i, k):
+        t = min(1.0, max(0.0, (i - 1) / n))
+        return 1.0 + 0.16 * math.sin(3 * th - TAU * 1.6 * t) * (0.3 + 0.7 * t)
     i0 = len(mb.V)
-    tube(mb, pts, rad, "cloud", seg=6)
-    for j in range(i0, len(mb.V)):
-        mb.W[j] = wts(mb.V[j][1])
-    for k in range(7):
-        a = TAU * k / 7
+    lathe(mb, prof, "cloud", C=(wx, 0.0, wz), seg=36, rfun=ridges, sv=0.92)
+    weigh_from(i0)
+    i0 = len(mb.V)                                       # flat cloud ring crowning the funnel
+    lathe(mb, [(0.0, top - 0.004), (0.120, top - 0.012), (0.205, top + 0.002), (0.215, top + 0.020),
+               (0.170, top + 0.038), (0.0, top + 0.034)], "cloud2", C=(wx, 0.0, wz), seg=36, sv=0.92,
+          rfun=lambda th, i, k: 1.0 + 0.06 * math.sin(5 * th + i))
+    weigh_from(i0)
+    for k in range(3):                                   # wind streaks winding up round the funnel
+        pts, rad = [], []
+        for i in range(48):
+            t = i / 47
+            h = 0.03 + (top - 0.08) * t
+            R = 0.050 + 0.150 * t ** 1.3
+            a = TAU * k / 3 + TAU * 1.8 * t
+            pts.append((wx + R * math.cos(a), h, wz + R * math.sin(a) * 0.92))
+            rad.append(0.0035 + 0.0040 * math.sin(math.pi * t))
         i0 = len(mb.V)
-        lumpy(mb, (wx + 0.15 * math.cos(a), WHIRL_H - 0.055 + 0.015 * math.sin(3 * a), wz + 0.14 * math.sin(a)),
-              0.050, "cloud2" if k % 2 else "cloud", seg=8, rings=5, sh=0.7, amp=0.15, seed=k)
-        for j in range(i0, len(mb.V)):
-            mb.W[j] = wts(mb.V[j][1])
-    for (hh, r) in ((0.28, 0.046), (0.44, 0.040), (0.58, 0.030)):
-        i0 = len(mb.V)
-        sphere(mb, (wx, hh, wz), r, "heart", seg=10, rings=6)
-        for j in range(i0, len(mb.V)):
-            mb.W[j] = wts(mb.V[j][1])
+        tube(mb, pts, rad, "cloud2", seg=6)
+        weigh_from(i0)
+    pts = [(wx + 0.075 * math.cos(TAU * i / 40), 0.012 + 0.004 * math.sin(3 * TAU * i / 40),
+            wz + 0.070 * math.sin(TAU * i / 40)) for i in range(40)]
+    i0 = len(mb.V)                                       # dust swirl at the foot
+    tube(mb, pts, 0.010, "cloud2", seg=6, closed=True)
+    weigh_from(i0)
     mb.nr = False
     ob = make_obj("whirlMesh", mb, rig, origin=(wx, 0.0, wz), smooth_angle=70)
     skin(ob, rig)
