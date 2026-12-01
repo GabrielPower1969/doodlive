@@ -218,6 +218,13 @@ namespace DoodLive
                 { "dg_paul_skipper", "船长" },
                 { "dg_paul_publius", "部百流" },
                 { "dg_paul_gabriel", "天使" },
+                { "dg_furnace_king", "尼布甲尼撒王" },
+                { "dg_furnace_shadrach", "沙得拉" },
+                { "dg_furnace_meshach", "米煞" },
+                { "dg_furnace_abednego", "亚伯尼歌" },
+                { "dg_creation_adam", "亚当" },
+                { "dg_creation_eve", "夏娃" },
+                { "dg_creation_god", "上帝" },
             } },
             { "en", new Dictionary<string, string>
             {
@@ -426,6 +433,13 @@ namespace DoodLive
                 { "dg_paul_skipper", "The captain" },
                 { "dg_paul_publius", "Publius" },
                 { "dg_paul_gabriel", "The angel" },
+                { "dg_furnace_king", "King Nebuchadnezzar" },
+                { "dg_furnace_shadrach", "Shadrach" },
+                { "dg_furnace_meshach", "Meshach" },
+                { "dg_furnace_abednego", "Abednego" },
+                { "dg_creation_adam", "Adam" },
+                { "dg_creation_eve", "Eve" },
+                { "dg_creation_god", "God" },
             } },
             { "fr", new Dictionary<string, string>
             {
@@ -634,6 +648,13 @@ namespace DoodLive
                 { "dg_paul_skipper", "The captain" },
                 { "dg_paul_publius", "Publius" },
                 { "dg_paul_gabriel", "The angel" },
+                { "dg_furnace_king", "King Nebuchadnezzar" },
+                { "dg_furnace_shadrach", "Shadrach" },
+                { "dg_furnace_meshach", "Meshach" },
+                { "dg_furnace_abednego", "Abednego" },
+                { "dg_creation_adam", "Adam" },
+                { "dg_creation_eve", "Ève" },
+                { "dg_creation_god", "Dieu" },
             } },
             { "de", new Dictionary<string, string>
             {
@@ -842,6 +863,13 @@ namespace DoodLive
                 { "dg_paul_skipper", "The captain" },
                 { "dg_paul_publius", "Publius" },
                 { "dg_paul_gabriel", "The angel" },
+                { "dg_furnace_king", "King Nebuchadnezzar" },
+                { "dg_furnace_shadrach", "Shadrach" },
+                { "dg_furnace_meshach", "Meshach" },
+                { "dg_furnace_abednego", "Abednego" },
+                { "dg_creation_adam", "Adam" },
+                { "dg_creation_eve", "Eva" },
+                { "dg_creation_god", "Gott" },
             } },
             { "ja", new Dictionary<string, string>
             {
@@ -1050,6 +1078,13 @@ namespace DoodLive
                 { "dg_paul_skipper", "The captain" },
                 { "dg_paul_publius", "Publius" },
                 { "dg_paul_gabriel", "The angel" },
+                { "dg_furnace_king", "King Nebuchadnezzar" },
+                { "dg_furnace_shadrach", "Shadrach" },
+                { "dg_furnace_meshach", "Meshach" },
+                { "dg_furnace_abednego", "Abednego" },
+                { "dg_creation_adam", "アダム" },
+                { "dg_creation_eve", "エバ" },
+                { "dg_creation_god", "神さま" },
             } },
             { "es", new Dictionary<string, string>
             {
@@ -1258,6 +1293,13 @@ namespace DoodLive
                 { "dg_paul_skipper", "The captain" },
                 { "dg_paul_publius", "Publius" },
                 { "dg_paul_gabriel", "The angel" },
+                { "dg_furnace_king", "King Nebuchadnezzar" },
+                { "dg_furnace_shadrach", "Shadrach" },
+                { "dg_furnace_meshach", "Meshach" },
+                { "dg_furnace_abednego", "Abednego" },
+                { "dg_creation_adam", "Adán" },
+                { "dg_creation_eve", "Eva" },
+                { "dg_creation_god", "Dios" },
             } },
             { "ar", new Dictionary<string, string>
             {
@@ -1466,6 +1508,13 @@ namespace DoodLive
                 { "dg_paul_skipper", "The captain" },
                 { "dg_paul_publius", "Publius" },
                 { "dg_paul_gabriel", "The angel" },
+                { "dg_furnace_king", "King Nebuchadnezzar" },
+                { "dg_furnace_shadrach", "Shadrach" },
+                { "dg_furnace_meshach", "Meshach" },
+                { "dg_furnace_abednego", "Abednego" },
+                { "dg_creation_adam", "آدم" },
+                { "dg_creation_eve", "حوّاء" },
+                { "dg_creation_god", "الله" },
             } },
             { "pt", new Dictionary<string, string>
             {
@@ -1674,6 +1723,13 @@ namespace DoodLive
                 { "dg_paul_skipper", "The captain" },
                 { "dg_paul_publius", "Publius" },
                 { "dg_paul_gabriel", "The angel" },
+                { "dg_furnace_king", "King Nebuchadnezzar" },
+                { "dg_furnace_shadrach", "Shadrach" },
+                { "dg_furnace_meshach", "Meshach" },
+                { "dg_furnace_abednego", "Abednego" },
+                { "dg_creation_adam", "Adão" },
+                { "dg_creation_eve", "Eva" },
+                { "dg_creation_god", "Deus" },
             } },
             { "yue", new Dictionary<string, string>
             {
@@ -1882,6 +1938,13 @@ namespace DoodLive
                 { "dg_paul_skipper", "船长" },
                 { "dg_paul_publius", "部百流" },
                 { "dg_paul_gabriel", "天使" },
+                { "dg_furnace_king", "尼布甲尼撒王" },
+                { "dg_furnace_shadrach", "沙得拉" },
+                { "dg_furnace_meshach", "米煞" },
+                { "dg_furnace_abednego", "亚伯尼歌" },
+                { "dg_creation_adam", "亞當" },
+                { "dg_creation_eve", "夏娃" },
+                { "dg_creation_god", "上帝" },
             } },
         };
         public static readonly string[] Langs = { "zh", "en", "fr", "de", "ja", "es", "ar", "pt", "yue" };

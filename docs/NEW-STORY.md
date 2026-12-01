@@ -47,6 +47,14 @@ flowchart LR
 
 ## 2. Look (characters + set roles, best model) → **Gate 2: look**
 
+- [ ] **Reference → three-view → model (owner's rule, 2026-12-02).** Before any character geometry:
+      1. research the eyes, costume, make-up and props online (period dress, children's-Bible practice) and write
+         the findings with sources and their grade (A/B/C/D) to `docs/<id>/design/turnaround/NOTES.md`;
+      2. generate one front / side / back three-view per character (or group) from that research, e.g. Figma AI
+         `generate_image`, saved as `docs/<id>/design/turnaround/<who>.png`;
+      3. model to the three-view, then write `docs/<id>/design/turnaround/compare.jpg` (drawing next to the model's
+         front / side / back) and list in `PLAN.md` what was not followed and why (printability, triangle budget).
+      Example: `docs/furnace/design/turnaround/`.
 - [ ] `docs/<id>/DESIGN.md`: palette inside `docs/DESIGN-DIRECTION.md`, each character's silhouette and costume.
 - [ ] Characters: constants + builders only in `pipeline/<xx>_characters.py`; `story_kit.include(globals(), "characters")`
       provides the skeleton, heads, hair, hands, robes, hoods, eyelids, UV fixes, previews and checks.

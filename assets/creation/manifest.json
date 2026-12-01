@@ -1,0 +1,145 @@
+{
+ "_doc": "This pack's entries in the shared files; tools/story/merge_packs.py merges them (docs/STORY-KIT.md). Registry order 21 (furnace takes 22); the book goes on the shelf after pack #0 gabriel, i.e. the first Bible story (docs/creation/PLAN.md decision 3).",
+ "id": "creation",
+ "registry": {
+  "id": "creation",
+  "engine": "story",
+  "order": 21,
+  "title_zh": "起初：上帝创造世界",
+  "title_en": "In the Beginning",
+  "sheets": [
+   "creation-A4",
+   "creation-A4-demo"
+  ],
+  "cast": [
+   "adam",
+   "eve"
+  ],
+  "set": "eden",
+  "version": 1,
+  "status": "beta"
+ },
+ "library": {
+  "id": "creation",
+  "pinyin": "qǐ chū: shàng dì chuàng zào shì jiè",
+  "blurb_zh": "起初，到处黑漆漆的，只有深深的水。上帝说“要有光”，就有了光！一天又一天，上帝造了天空、大海、花草树木、太阳月亮和星星，还有鱼、鸟和各种动物。最后，上帝造了亚当和夏娃。上帝看着他所造的一切，都非常好！",
+  "blurb_en": "In the beginning, everything was dark, with deep water everywhere. God said, \"Let there be light!\" and there was light! Day by day God made the sky, the sea, the plants and trees, the sun, moon and stars, and fish, birds and all kinds of animals. Last of all He made Adam and Eve. God looked at everything He had made, and it was very good!",
+  "minutes": 4,
+  "after": "gabriel",
+  "cover": {
+   "render": {
+    "light": "day",
+    "res": [
+     1200,
+     1600
+    ],
+    "frame": 30,
+    "ambient": 0.95,
+    "cam": {
+     "pos": [
+      0.0,
+      0.26,
+      0.78
+     ],
+     "look": [
+      0.0,
+      0.21,
+      -0.35
+     ],
+     "lens": 32
+    },
+    "show": [
+     "sun",
+     "clouds",
+     "trees",
+     "flowers",
+     "birds",
+     "lions",
+     "horse",
+     "sheep",
+     "oxen",
+     "hippo"
+    ],
+    "glows": [
+     [
+      [
+       0.0,
+       0.30,
+       0.12
+      ],
+      1.2,
+      [
+       1.0,
+       0.92,
+       0.78
+      ]
+     ]
+    ],
+    "cast": [
+     {
+      "id": "adam",
+      "clip": "adam_cheer",
+      "frame": 30,
+      "at": [
+       -0.08,
+       0.02
+      ],
+      "face": 10,
+      "expr": "joy"
+     },
+     {
+      "id": "eve",
+      "clip": "eve_wave",
+      "frame": 30,
+      "at": [
+       0.08,
+       0.02
+      ],
+      "face": -10,
+      "expr": "smile"
+     }
+    ],
+    "note": "2026-12-02: rendered in Blender (tools/story/render_cover.py), daylight: Adam and Eve in the meadow at the S11 marks, sun, clouds, trees and animals behind. render_cover.py hides only set.hiddenAtStart nodes not in `show` and has no hide list: `deep` must be in hiddenAtStart (story.py shows it at t=0) or it covers the meadow on the cover."
+   }
+  }
+ },
+ "strings": {
+  "dg_creation_adam": {
+   "zh": "亚当",
+   "en": "Adam",
+   "fr": "Adam",
+   "de": "Adam",
+   "ja": "アダム",
+   "es": "Adán",
+   "ar": "آدم",
+   "pt": "Adão",
+   "yue": "亞當"
+  },
+  "dg_creation_eve": {
+   "zh": "夏娃",
+   "en": "Eve",
+   "fr": "Ève",
+   "de": "Eva",
+   "ja": "エバ",
+   "es": "Eva",
+   "ar": "حوّاء",
+   "pt": "Eva",
+   "yue": "夏娃"
+  },
+  "dg_creation_god": {
+   "zh": "上帝",
+   "en": "God",
+   "fr": "Dieu",
+   "de": "Gott",
+   "ja": "神さま",
+   "es": "Dios",
+   "ar": "الله",
+   "pt": "Deus",
+   "yue": "上帝"
+  }
+ },
+ "fx": {
+  "note": "In the Beginning: no new C#; existing FxDef ids only (docs/creation/CONTRACT.md §8)",
+  "aliases": {}
+ }
+}

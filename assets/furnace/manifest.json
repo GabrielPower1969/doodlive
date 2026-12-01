@@ -1,0 +1,177 @@
+{
+ "_doc": "This pack's entries in the shared files; tools/story/merge_packs.py merges them (docs/STORY-KIT.md).",
+ "id": "furnace",
+ "registry": {
+  "id": "furnace",
+  "engine": "story",
+  "order": 22,
+  "title_zh": "火窑中的三个朋友",
+  "title_en": "Three Friends in the Fire",
+  "sheets": [
+   "furnace-A4",
+   "furnace-A4-demo"
+  ],
+  "cast": [
+   "gabriel",
+   "shadrach",
+   "meshach",
+   "abednego",
+   "king"
+  ],
+  "paint": {
+   "gabriel": "gabriel_paint.png"
+  },
+  "set": "dura",
+  "version": 1,
+  "status": "beta"
+ },
+ "library": {
+  "id": "furnace",
+  "pinyin": "huǒ yáo zhōng de sān gè péng you",
+  "blurb_zh": "尼布甲尼撒王造了一个好高好高的金像，命令所有人一听见音乐就要下拜。沙得拉、米煞和亚伯尼歌只敬拜上帝，没有跪下。国王很生气，把他们放进烧得很旺的火窑里。可是火里多了第四个人，那是上帝派来的天使！三个朋友走了出来，连一根头发都没有烧焦。国王也赞美上帝！",
+  "blurb_en": "King Nebuchadnezzar builds a gold statue, very, very tall, and orders everyone to bow down when the music plays. Shadrach, Meshach and Abednego worship only God and stay standing. The angry king puts them into a blazing furnace, but in the fire he sees a fourth man: God's angel! The three friends walk out without a single hair singed, and the king praises God.",
+  "minutes": 4,
+  "after": "daniel",
+  "cover": {
+   "render": {
+    "light": "day",
+    "res": [
+     1200,
+     1600
+    ],
+    "frame": 12,
+    "ambient": 0.95,
+    "cam": {
+     "pos": [
+      0.06,
+      0.4,
+      0.06
+     ],
+     "look": [
+      0.13,
+      0.13,
+      -0.72
+     ],
+     "lens": 29
+    },
+    "show": [
+     "blaze"
+    ],
+    "emit": [
+     "fire",
+     "blaze"
+    ],
+    "emitStrength": 2.2,
+    "glows": [
+     [
+      [
+       0.22,
+       0.1,
+       -0.82
+      ],
+      3.0,
+      [
+       1.0,
+       0.62,
+       0.3
+      ]
+     ],
+     [
+      [
+       0.22,
+       0.3,
+       -0.95
+      ],
+      2.0,
+      [
+       1.0,
+       0.7,
+       0.4
+      ]
+     ]
+    ],
+    "cast": [
+     {
+      "id": "shadrach",
+      "clip": "shadrach_amazed",
+      "frame": 30,
+      "at": [
+       0.11,
+       -0.82
+      ],
+      "face": [
+       0.11,
+       -0.4
+      ],
+      "expr": "wow"
+     },
+     {
+      "id": "meshach",
+      "clip": "meshach_praise",
+      "frame": 20,
+      "at": [
+       0.21,
+       -0.78
+      ],
+      "face": [
+       0.21,
+       -0.3
+      ],
+      "expr": "joy"
+     },
+     {
+      "id": "abednego",
+      "clip": "abednego_amazed",
+      "frame": 70,
+      "at": [
+       0.33,
+       -0.83
+      ],
+      "face": [
+       0.3,
+       -0.4
+      ],
+      "expr": "wow"
+     },
+     {
+      "id": "king",
+      "clip": "king_shocked",
+      "frame": 29,
+      "at": [
+       -0.06,
+       -0.58
+      ],
+      "face": [
+       0.4,
+       -0.3
+      ],
+      "expr": "wow"
+     }
+    ],
+    "note": "2026-12-02: rendered in Blender (tools/story/render_cover.py): S07, the three friends unhurt in the blazing furnace, the king (remodelled after the three-views: tall cap, staff) amazed at the door; the angel (fixed paint) is left out"
+   }
+  }
+ },
+ "strings": {
+  "dg_furnace_king": {
+   "zh": "尼布甲尼撒王",
+   "en": "King Nebuchadnezzar"
+  },
+  "dg_furnace_shadrach": {
+   "zh": "沙得拉",
+   "en": "Shadrach"
+  },
+  "dg_furnace_meshach": {
+   "zh": "米煞",
+   "en": "Meshach"
+  },
+  "dg_furnace_abednego": {
+   "zh": "亚伯尼歌",
+   "en": "Abednego"
+  }
+ },
+ "fx": {
+  "note": "Three Friends in the Fire: no new C#; existing FxDef ids only (docs/furnace/CONTRACT.md §8)",
+  "aliases": {}
+ }
+}

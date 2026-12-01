@@ -1,0 +1,3740 @@
+{
+ "version": 1,
+ "generatedBy": "pipeline/fu_characters.py (via nt_characters.py) design (characters, palette, faceDecals, sheet, lines); the \"set\" key is written by pipeline/fu_dura.py",
+ "artHeightUnits": 1.227,
+ "lines": {
+  "outerPx": 4.5,
+  "detailPx": 3.0,
+  "note": "same weights as every story pack; faces come from decals"
+ },
+ "units": "art-width units (1.0 = art rectangle width); Y up; ground y=0; +X viewer's right; +Z toward viewer",
+ "restPose": {
+  "armDegBelowHorizontal": 45.0,
+  "facing": "+Z",
+  "body": "David & Goliath's David (pipeline/dg_build.py), scaled by characters.<id>.k; face to +Z"
+ },
+ "modelling": {
+  "trisMax": {
+   "shadrach": 40000,
+   "meshach": 40000,
+   "abednego": 40000,
+   "king": 40000
+  },
+  "method": "one continuous box-modelled cage per body (skin), clothing as separate shells with thickness (Solidify) and hems, Subdivision Surface level 1 APPLIED before export; props are separate rigid meshes (one bone each)"
+ },
+ "characters": {
+  "shadrach": {
+   "height": 0.3,
+   "sheetX": -0.34,
+   "sheetY": 0.015,
+   "headsTall": null,
+   "proportions": {
+    "height": 0.3,
+    "skullTop": 0.294,
+    "chin": 0.241,
+    "headHalfW": 0.0198,
+    "eyeY": 0.2672,
+    "browY": 0.2722,
+    "noseY": 0.2556,
+    "mouthY": 0.2497,
+    "earY": [
+     0.2575,
+     0.2705
+    ],
+    "neckBase": 0.228,
+    "shoulder": [
+     0.031,
+     0.22
+    ],
+    "upperArm": 0.053,
+    "forearm": 0.043,
+    "hand": 0.031,
+    "chestY": 0.205,
+    "waistY": 0.178,
+    "hip": [
+     0.016,
+     0.153
+    ],
+    "crotch": 0.138,
+    "knee": [
+     0.0185,
+     0.083
+    ],
+    "ankle": [
+     0.018,
+     0.016
+    ],
+    "footLen": 0.044,
+    "shoulderX": 0.031,
+    "shoulderY": 0.22,
+    "hipX": 0.016,
+    "hipY": 0.153,
+    "kneeY": 0.083,
+    "ankleY": 0.016,
+    "headH": 0.053,
+    "faceC": [
+     0.0,
+     0.2675
+    ],
+    "faceR": [
+     0.0198,
+     0.0265
+    ],
+    "headTop": 0.3,
+    "tunicHemY": 0.096,
+    "beltY": [
+     0.171,
+     0.182
+    ]
+   },
+   "depth": {
+    "head": 0.046,
+    "noseTipZ": 0.0235,
+    "chinZ": 0.019,
+    "chest": [
+     -0.013,
+     0.014
+    ],
+    "waist": [
+     -0.01,
+     0.012
+    ],
+    "tunicHem": [
+     -0.022,
+     0.0235
+    ],
+    "upperArm": 0.014,
+    "forearm": 0.012,
+    "thigh": 0.022,
+    "calf": [
+     -0.0095,
+     0.006
+    ],
+    "foot": [
+     -0.01,
+     0.034
+    ],
+    "hairBackZ": -0.0275,
+    "bag": [
+     0.0,
+     0.016
+    ]
+   },
+   "bonesLocal": {
+    "root": {
+     "head": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.03,
+      0.0
+     ],
+     "parent": null
+    },
+    "hips": {
+     "head": [
+      0.0,
+      0.153,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.178,
+      0.0
+     ],
+     "parent": "root"
+    },
+    "spine": {
+     "head": [
+      0.0,
+      0.178,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.205,
+      0.0
+     ],
+     "parent": "hips"
+    },
+    "chest": {
+     "head": [
+      0.0,
+      0.205,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.228,
+      0.0
+     ],
+     "parent": "spine"
+    },
+    "neck": {
+     "head": [
+      0.0,
+      0.228,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.2542,
+      0.0
+     ],
+     "parent": "chest"
+    },
+    "head": {
+     "head": [
+      0.0,
+      0.2542,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.294,
+      0.0
+     ],
+     "parent": "neck"
+    },
+    "jaw": {
+     "head": [
+      0.0,
+      0.2564,
+      -0.0023
+     ],
+     "tail": [
+      0.0,
+      0.2426,
+      0.0184
+     ],
+     "parent": "head"
+    },
+    "shoulderL": {
+     "head": [
+      0.0068,
+      0.2253,
+      0.0
+     ],
+     "tail": [
+      0.031,
+      0.22,
+      0.0
+     ],
+     "parent": "chest"
+    },
+    "upperArmL": {
+     "head": [
+      0.031,
+      0.22,
+      0.0
+     ],
+     "tail": [
+      0.0685,
+      0.1825,
+      0.0
+     ],
+     "parent": "shoulderL"
+    },
+    "forearmL": {
+     "head": [
+      0.0685,
+      0.1825,
+      0.0
+     ],
+     "tail": [
+      0.0989,
+      0.1521,
+      0.0
+     ],
+     "parent": "upperArmL"
+    },
+    "handL": {
+     "head": [
+      0.0989,
+      0.1521,
+      0.0
+     ],
+     "tail": [
+      0.1087,
+      0.1423,
+      0.0
+     ],
+     "parent": "forearmL"
+    },
+    "fingersL": {
+     "head": [
+      0.1087,
+      0.1423,
+      0.0
+     ],
+     "tail": [
+      0.1153,
+      0.1357,
+      0.0
+     ],
+     "parent": "handL"
+    },
+    "fingerTipsL": {
+     "head": [
+      0.1153,
+      0.1357,
+      0.0
+     ],
+     "tail": [
+      0.1208,
+      0.1302,
+      0.0
+     ],
+     "parent": "fingersL"
+    },
+    "thumbL": {
+     "head": [
+      0.1015,
+      0.1495,
+      0.0037
+     ],
+     "tail": [
+      0.1109,
+      0.1401,
+      0.0093
+     ],
+     "parent": "handL"
+    },
+    "thighL": {
+     "head": [
+      0.016,
+      0.153,
+      0.0
+     ],
+     "tail": [
+      0.0185,
+      0.083,
+      0.0
+     ],
+     "parent": "hips"
+    },
+    "shinL": {
+     "head": [
+      0.0185,
+      0.083,
+      0.0
+     ],
+     "tail": [
+      0.018,
+      0.016,
+      0.0
+     ],
+     "parent": "thighL"
+    },
+    "footL": {
+     "head": [
+      0.018,
+      0.016,
+      0.0
+     ],
+     "tail": [
+      0.018,
+      0.004,
+      0.0273
+     ],
+     "parent": "shinL"
+    },
+    "toeL": {
+     "head": [
+      0.018,
+      0.004,
+      0.0273
+     ],
+     "tail": [
+      0.018,
+      0.0032,
+      0.0405
+     ],
+     "parent": "footL"
+    },
+    "shoulderR": {
+     "head": [
+      -0.0068,
+      0.2253,
+      0.0
+     ],
+     "tail": [
+      -0.031,
+      0.22,
+      0.0
+     ],
+     "parent": "chest"
+    },
+    "upperArmR": {
+     "head": [
+      -0.031,
+      0.22,
+      0.0
+     ],
+     "tail": [
+      -0.0685,
+      0.1825,
+      0.0
+     ],
+     "parent": "shoulderR"
+    },
+    "forearmR": {
+     "head": [
+      -0.0685,
+      0.1825,
+      0.0
+     ],
+     "tail": [
+      -0.0989,
+      0.1521,
+      0.0
+     ],
+     "parent": "upperArmR"
+    },
+    "handR": {
+     "head": [
+      -0.0989,
+      0.1521,
+      0.0
+     ],
+     "tail": [
+      -0.1087,
+      0.1423,
+      0.0
+     ],
+     "parent": "forearmR"
+    },
+    "fingersR": {
+     "head": [
+      -0.1087,
+      0.1423,
+      0.0
+     ],
+     "tail": [
+      -0.1153,
+      0.1357,
+      0.0
+     ],
+     "parent": "handR"
+    },
+    "fingerTipsR": {
+     "head": [
+      -0.1153,
+      0.1357,
+      0.0
+     ],
+     "tail": [
+      -0.1208,
+      0.1302,
+      0.0
+     ],
+     "parent": "fingersR"
+    },
+    "thumbR": {
+     "head": [
+      -0.1015,
+      0.1495,
+      0.0037
+     ],
+     "tail": [
+      -0.1109,
+      0.1401,
+      0.0093
+     ],
+     "parent": "handR"
+    },
+    "thighR": {
+     "head": [
+      -0.016,
+      0.153,
+      0.0
+     ],
+     "tail": [
+      -0.0185,
+      0.083,
+      0.0
+     ],
+     "parent": "hips"
+    },
+    "shinR": {
+     "head": [
+      -0.0185,
+      0.083,
+      0.0
+     ],
+     "tail": [
+      -0.018,
+      0.016,
+      0.0
+     ],
+     "parent": "thighR"
+    },
+    "footR": {
+     "head": [
+      -0.018,
+      0.016,
+      0.0
+     ],
+     "tail": [
+      -0.018,
+      0.004,
+      0.0273
+     ],
+     "parent": "shinR"
+    },
+    "toeR": {
+     "head": [
+      -0.018,
+      0.004,
+      0.0273
+     ],
+     "tail": [
+      -0.018,
+      0.0032,
+      0.0405
+     ],
+     "parent": "footR"
+    }
+   },
+   "defaultExpression": "smile",
+   "k": 1.0
+  },
+  "meshach": {
+   "height": 0.306,
+   "sheetX": 0.0,
+   "sheetY": 0.015,
+   "headsTall": null,
+   "proportions": {
+    "height": 0.306,
+    "skullTop": 0.29988,
+    "chin": 0.24582,
+    "headHalfW": 0.020196,
+    "eyeY": 0.272544,
+    "browY": 0.277644,
+    "noseY": 0.260712,
+    "mouthY": 0.254694,
+    "earY": [
+     0.26265,
+     0.27591
+    ],
+    "neckBase": 0.23256,
+    "shoulder": [
+     0.03162,
+     0.2244
+    ],
+    "upperArm": 0.05406,
+    "forearm": 0.04386,
+    "hand": 0.03162,
+    "chestY": 0.2091,
+    "waistY": 0.18156,
+    "hip": [
+     0.01632,
+     0.15606
+    ],
+    "crotch": 0.14076,
+    "knee": [
+     0.01887,
+     0.08466
+    ],
+    "ankle": [
+     0.01836,
+     0.01632
+    ],
+    "footLen": 0.04488,
+    "shoulderX": 0.03162,
+    "shoulderY": 0.2244,
+    "hipX": 0.01632,
+    "hipY": 0.15606,
+    "kneeY": 0.08466,
+    "ankleY": 0.01632,
+    "headH": 0.05406,
+    "faceC": [
+     0.0,
+     0.27285
+    ],
+    "faceR": [
+     0.020196,
+     0.02703
+    ],
+    "headTop": 0.306,
+    "tunicHemY": 0.09792,
+    "beltY": [
+     0.17442,
+     0.18564
+    ]
+   },
+   "depth": {
+    "head": 0.04692,
+    "noseTipZ": 0.02397,
+    "chinZ": 0.01938,
+    "chest": [
+     -0.01326,
+     0.01428
+    ],
+    "waist": [
+     -0.0102,
+     0.01224
+    ],
+    "tunicHem": [
+     -0.02244,
+     0.02397
+    ],
+    "upperArm": 0.01428,
+    "forearm": 0.01224,
+    "thigh": 0.02244,
+    "calf": [
+     -0.00969,
+     0.00612
+    ],
+    "foot": [
+     -0.0102,
+     0.03468
+    ],
+    "hairBackZ": -0.02805,
+    "bag": [
+     0.0,
+     0.01632
+    ]
+   },
+   "bonesLocal": {
+    "root": {
+     "head": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.0306,
+      0.0
+     ],
+     "parent": null
+    },
+    "hips": {
+     "head": [
+      0.0,
+      0.15606,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.18156,
+      0.0
+     ],
+     "parent": "root"
+    },
+    "spine": {
+     "head": [
+      0.0,
+      0.18156,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.2091,
+      0.0
+     ],
+     "parent": "hips"
+    },
+    "chest": {
+     "head": [
+      0.0,
+      0.2091,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.23256,
+      0.0
+     ],
+     "parent": "spine"
+    },
+    "neck": {
+     "head": [
+      0.0,
+      0.23256,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.259284,
+      0.0
+     ],
+     "parent": "chest"
+    },
+    "head": {
+     "head": [
+      0.0,
+      0.259284,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.29988,
+      0.0
+     ],
+     "parent": "neck"
+    },
+    "jaw": {
+     "head": [
+      0.0,
+      0.261528,
+      -0.002346
+     ],
+     "tail": [
+      0.0,
+      0.247452,
+      0.018768
+     ],
+     "parent": "head"
+    },
+    "shoulderL": {
+     "head": [
+      0.006936,
+      0.229806,
+      0.0
+     ],
+     "tail": [
+      0.03162,
+      0.2244,
+      0.0
+     ],
+     "parent": "chest"
+    },
+    "upperArmL": {
+     "head": [
+      0.03162,
+      0.2244,
+      0.0
+     ],
+     "tail": [
+      0.06987,
+      0.18615,
+      0.0
+     ],
+     "parent": "shoulderL"
+    },
+    "forearmL": {
+     "head": [
+      0.06987,
+      0.18615,
+      0.0
+     ],
+     "tail": [
+      0.100878,
+      0.155142,
+      0.0
+     ],
+     "parent": "upperArmL"
+    },
+    "handL": {
+     "head": [
+      0.100878,
+      0.155142,
+      0.0
+     ],
+     "tail": [
+      0.110874,
+      0.145146,
+      0.0
+     ],
+     "parent": "forearmL"
+    },
+    "fingersL": {
+     "head": [
+      0.110874,
+      0.145146,
+      0.0
+     ],
+     "tail": [
+      0.117606,
+      0.138414,
+      0.0
+     ],
+     "parent": "handL"
+    },
+    "fingerTipsL": {
+     "head": [
+      0.117606,
+      0.138414,
+      0.0
+     ],
+     "tail": [
+      0.123216,
+      0.132804,
+      0.0
+     ],
+     "parent": "fingersL"
+    },
+    "thumbL": {
+     "head": [
+      0.10353,
+      0.15249,
+      0.003774
+     ],
+     "tail": [
+      0.113118,
+      0.142902,
+      0.009486
+     ],
+     "parent": "handL"
+    },
+    "thighL": {
+     "head": [
+      0.01632,
+      0.15606,
+      0.0
+     ],
+     "tail": [
+      0.01887,
+      0.08466,
+      0.0
+     ],
+     "parent": "hips"
+    },
+    "shinL": {
+     "head": [
+      0.01887,
+      0.08466,
+      0.0
+     ],
+     "tail": [
+      0.01836,
+      0.01632,
+      0.0
+     ],
+     "parent": "thighL"
+    },
+    "footL": {
+     "head": [
+      0.01836,
+      0.01632,
+      0.0
+     ],
+     "tail": [
+      0.01836,
+      0.00408,
+      0.027846
+     ],
+     "parent": "shinL"
+    },
+    "toeL": {
+     "head": [
+      0.01836,
+      0.00408,
+      0.027846
+     ],
+     "tail": [
+      0.01836,
+      0.003264,
+      0.04131
+     ],
+     "parent": "footL"
+    },
+    "shoulderR": {
+     "head": [
+      -0.006936,
+      0.229806,
+      0.0
+     ],
+     "tail": [
+      -0.03162,
+      0.2244,
+      0.0
+     ],
+     "parent": "chest"
+    },
+    "upperArmR": {
+     "head": [
+      -0.03162,
+      0.2244,
+      0.0
+     ],
+     "tail": [
+      -0.06987,
+      0.18615,
+      0.0
+     ],
+     "parent": "shoulderR"
+    },
+    "forearmR": {
+     "head": [
+      -0.06987,
+      0.18615,
+      0.0
+     ],
+     "tail": [
+      -0.100878,
+      0.155142,
+      0.0
+     ],
+     "parent": "upperArmR"
+    },
+    "handR": {
+     "head": [
+      -0.100878,
+      0.155142,
+      0.0
+     ],
+     "tail": [
+      -0.110874,
+      0.145146,
+      0.0
+     ],
+     "parent": "forearmR"
+    },
+    "fingersR": {
+     "head": [
+      -0.110874,
+      0.145146,
+      0.0
+     ],
+     "tail": [
+      -0.117606,
+      0.138414,
+      0.0
+     ],
+     "parent": "handR"
+    },
+    "fingerTipsR": {
+     "head": [
+      -0.117606,
+      0.138414,
+      0.0
+     ],
+     "tail": [
+      -0.123216,
+      0.132804,
+      0.0
+     ],
+     "parent": "fingersR"
+    },
+    "thumbR": {
+     "head": [
+      -0.10353,
+      0.15249,
+      0.003774
+     ],
+     "tail": [
+      -0.113118,
+      0.142902,
+      0.009486
+     ],
+     "parent": "handR"
+    },
+    "thighR": {
+     "head": [
+      -0.01632,
+      0.15606,
+      0.0
+     ],
+     "tail": [
+      -0.01887,
+      0.08466,
+      0.0
+     ],
+     "parent": "hips"
+    },
+    "shinR": {
+     "head": [
+      -0.01887,
+      0.08466,
+      0.0
+     ],
+     "tail": [
+      -0.01836,
+      0.01632,
+      0.0
+     ],
+     "parent": "thighR"
+    },
+    "footR": {
+     "head": [
+      -0.01836,
+      0.01632,
+      0.0
+     ],
+     "tail": [
+      -0.01836,
+      0.00408,
+      0.027846
+     ],
+     "parent": "shinR"
+    },
+    "toeR": {
+     "head": [
+      -0.01836,
+      0.00408,
+      0.027846
+     ],
+     "tail": [
+      -0.01836,
+      0.003264,
+      0.04131
+     ],
+     "parent": "footR"
+    }
+   },
+   "defaultExpression": "smile",
+   "k": 1.02
+  },
+  "abednego": {
+   "height": 0.294,
+   "sheetX": 0.34,
+   "sheetY": 0.015,
+   "headsTall": null,
+   "proportions": {
+    "height": 0.294,
+    "skullTop": 0.28812,
+    "chin": 0.23618,
+    "headHalfW": 0.019404,
+    "eyeY": 0.261856,
+    "browY": 0.266756,
+    "noseY": 0.250488,
+    "mouthY": 0.244706,
+    "earY": [
+     0.25235,
+     0.26509
+    ],
+    "neckBase": 0.22344,
+    "shoulder": [
+     0.03038,
+     0.2156
+    ],
+    "upperArm": 0.05194,
+    "forearm": 0.04214,
+    "hand": 0.03038,
+    "chestY": 0.2009,
+    "waistY": 0.17444,
+    "hip": [
+     0.01568,
+     0.14994
+    ],
+    "crotch": 0.13524,
+    "knee": [
+     0.01813,
+     0.08134
+    ],
+    "ankle": [
+     0.01764,
+     0.01568
+    ],
+    "footLen": 0.04312,
+    "shoulderX": 0.03038,
+    "shoulderY": 0.2156,
+    "hipX": 0.01568,
+    "hipY": 0.14994,
+    "kneeY": 0.08134,
+    "ankleY": 0.01568,
+    "headH": 0.05194,
+    "faceC": [
+     0.0,
+     0.26215
+    ],
+    "faceR": [
+     0.019404,
+     0.02597
+    ],
+    "headTop": 0.294,
+    "tunicHemY": 0.09408,
+    "beltY": [
+     0.16758,
+     0.17836
+    ]
+   },
+   "depth": {
+    "head": 0.04508,
+    "noseTipZ": 0.02303,
+    "chinZ": 0.01862,
+    "chest": [
+     -0.01274,
+     0.01372
+    ],
+    "waist": [
+     -0.0098,
+     0.01176
+    ],
+    "tunicHem": [
+     -0.02156,
+     0.02303
+    ],
+    "upperArm": 0.01372,
+    "forearm": 0.01176,
+    "thigh": 0.02156,
+    "calf": [
+     -0.00931,
+     0.00588
+    ],
+    "foot": [
+     -0.0098,
+     0.03332
+    ],
+    "hairBackZ": -0.02695,
+    "bag": [
+     0.0,
+     0.01568
+    ]
+   },
+   "bonesLocal": {
+    "root": {
+     "head": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.0294,
+      0.0
+     ],
+     "parent": null
+    },
+    "hips": {
+     "head": [
+      0.0,
+      0.14994,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.17444,
+      0.0
+     ],
+     "parent": "root"
+    },
+    "spine": {
+     "head": [
+      0.0,
+      0.17444,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.2009,
+      0.0
+     ],
+     "parent": "hips"
+    },
+    "chest": {
+     "head": [
+      0.0,
+      0.2009,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.22344,
+      0.0
+     ],
+     "parent": "spine"
+    },
+    "neck": {
+     "head": [
+      0.0,
+      0.22344,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.249116,
+      0.0
+     ],
+     "parent": "chest"
+    },
+    "head": {
+     "head": [
+      0.0,
+      0.249116,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.28812,
+      0.0
+     ],
+     "parent": "neck"
+    },
+    "jaw": {
+     "head": [
+      0.0,
+      0.251272,
+      -0.002254
+     ],
+     "tail": [
+      0.0,
+      0.237748,
+      0.018032
+     ],
+     "parent": "head"
+    },
+    "shoulderL": {
+     "head": [
+      0.006664,
+      0.220794,
+      0.0
+     ],
+     "tail": [
+      0.03038,
+      0.2156,
+      0.0
+     ],
+     "parent": "chest"
+    },
+    "upperArmL": {
+     "head": [
+      0.03038,
+      0.2156,
+      0.0
+     ],
+     "tail": [
+      0.06713,
+      0.17885,
+      0.0
+     ],
+     "parent": "shoulderL"
+    },
+    "forearmL": {
+     "head": [
+      0.06713,
+      0.17885,
+      0.0
+     ],
+     "tail": [
+      0.096922,
+      0.149058,
+      0.0
+     ],
+     "parent": "upperArmL"
+    },
+    "handL": {
+     "head": [
+      0.096922,
+      0.149058,
+      0.0
+     ],
+     "tail": [
+      0.106526,
+      0.139454,
+      0.0
+     ],
+     "parent": "forearmL"
+    },
+    "fingersL": {
+     "head": [
+      0.106526,
+      0.139454,
+      0.0
+     ],
+     "tail": [
+      0.112994,
+      0.132986,
+      0.0
+     ],
+     "parent": "handL"
+    },
+    "fingerTipsL": {
+     "head": [
+      0.112994,
+      0.132986,
+      0.0
+     ],
+     "tail": [
+      0.118384,
+      0.127596,
+      0.0
+     ],
+     "parent": "fingersL"
+    },
+    "thumbL": {
+     "head": [
+      0.09947,
+      0.14651,
+      0.003626
+     ],
+     "tail": [
+      0.108682,
+      0.137298,
+      0.009114
+     ],
+     "parent": "handL"
+    },
+    "thighL": {
+     "head": [
+      0.01568,
+      0.14994,
+      0.0
+     ],
+     "tail": [
+      0.01813,
+      0.08134,
+      0.0
+     ],
+     "parent": "hips"
+    },
+    "shinL": {
+     "head": [
+      0.01813,
+      0.08134,
+      0.0
+     ],
+     "tail": [
+      0.01764,
+      0.01568,
+      0.0
+     ],
+     "parent": "thighL"
+    },
+    "footL": {
+     "head": [
+      0.01764,
+      0.01568,
+      0.0
+     ],
+     "tail": [
+      0.01764,
+      0.00392,
+      0.026754
+     ],
+     "parent": "shinL"
+    },
+    "toeL": {
+     "head": [
+      0.01764,
+      0.00392,
+      0.026754
+     ],
+     "tail": [
+      0.01764,
+      0.003136,
+      0.03969
+     ],
+     "parent": "footL"
+    },
+    "shoulderR": {
+     "head": [
+      -0.006664,
+      0.220794,
+      0.0
+     ],
+     "tail": [
+      -0.03038,
+      0.2156,
+      0.0
+     ],
+     "parent": "chest"
+    },
+    "upperArmR": {
+     "head": [
+      -0.03038,
+      0.2156,
+      0.0
+     ],
+     "tail": [
+      -0.06713,
+      0.17885,
+      0.0
+     ],
+     "parent": "shoulderR"
+    },
+    "forearmR": {
+     "head": [
+      -0.06713,
+      0.17885,
+      0.0
+     ],
+     "tail": [
+      -0.096922,
+      0.149058,
+      0.0
+     ],
+     "parent": "upperArmR"
+    },
+    "handR": {
+     "head": [
+      -0.096922,
+      0.149058,
+      0.0
+     ],
+     "tail": [
+      -0.106526,
+      0.139454,
+      0.0
+     ],
+     "parent": "forearmR"
+    },
+    "fingersR": {
+     "head": [
+      -0.106526,
+      0.139454,
+      0.0
+     ],
+     "tail": [
+      -0.112994,
+      0.132986,
+      0.0
+     ],
+     "parent": "handR"
+    },
+    "fingerTipsR": {
+     "head": [
+      -0.112994,
+      0.132986,
+      0.0
+     ],
+     "tail": [
+      -0.118384,
+      0.127596,
+      0.0
+     ],
+     "parent": "fingersR"
+    },
+    "thumbR": {
+     "head": [
+      -0.09947,
+      0.14651,
+      0.003626
+     ],
+     "tail": [
+      -0.108682,
+      0.137298,
+      0.009114
+     ],
+     "parent": "handR"
+    },
+    "thighR": {
+     "head": [
+      -0.01568,
+      0.14994,
+      0.0
+     ],
+     "tail": [
+      -0.01813,
+      0.08134,
+      0.0
+     ],
+     "parent": "hips"
+    },
+    "shinR": {
+     "head": [
+      -0.01813,
+      0.08134,
+      0.0
+     ],
+     "tail": [
+      -0.01764,
+      0.01568,
+      0.0
+     ],
+     "parent": "thighR"
+    },
+    "footR": {
+     "head": [
+      -0.01764,
+      0.01568,
+      0.0
+     ],
+     "tail": [
+      -0.01764,
+      0.00392,
+      0.026754
+     ],
+     "parent": "shinR"
+    },
+    "toeR": {
+     "head": [
+      -0.01764,
+      0.00392,
+      0.026754
+     ],
+     "tail": [
+      -0.01764,
+      0.003136,
+      0.03969
+     ],
+     "parent": "footR"
+    }
+   },
+   "defaultExpression": "smile",
+   "k": 0.98
+  },
+  "king": {
+   "height": 0.324,
+   "sheetX": 0.29,
+   "sheetY": 0.385,
+   "headsTall": null,
+   "proportions": {
+    "height": 0.324,
+    "skullTop": 0.31752,
+    "chin": 0.26028,
+    "headHalfW": 0.021384,
+    "eyeY": 0.288576,
+    "browY": 0.293976,
+    "noseY": 0.276048,
+    "mouthY": 0.269676,
+    "earY": [
+     0.2781,
+     0.29214
+    ],
+    "neckBase": 0.24624,
+    "shoulder": [
+     0.03348,
+     0.2376
+    ],
+    "upperArm": 0.05724,
+    "forearm": 0.04644,
+    "hand": 0.03348,
+    "chestY": 0.2214,
+    "waistY": 0.19224,
+    "hip": [
+     0.01728,
+     0.16524
+    ],
+    "crotch": 0.14904,
+    "knee": [
+     0.01998,
+     0.08964
+    ],
+    "ankle": [
+     0.01944,
+     0.01728
+    ],
+    "footLen": 0.04752,
+    "shoulderX": 0.03348,
+    "shoulderY": 0.2376,
+    "hipX": 0.01728,
+    "hipY": 0.16524,
+    "kneeY": 0.08964,
+    "ankleY": 0.01728,
+    "headH": 0.05724,
+    "faceC": [
+     0.0,
+     0.2889
+    ],
+    "faceR": [
+     0.021384,
+     0.02862
+    ],
+    "headTop": 0.324,
+    "tunicHemY": 0.10368,
+    "beltY": [
+     0.18468,
+     0.19656
+    ]
+   },
+   "depth": {
+    "head": 0.04968,
+    "noseTipZ": 0.02538,
+    "chinZ": 0.02052,
+    "chest": [
+     -0.01404,
+     0.01512
+    ],
+    "waist": [
+     -0.0108,
+     0.01296
+    ],
+    "tunicHem": [
+     -0.02376,
+     0.02538
+    ],
+    "upperArm": 0.01512,
+    "forearm": 0.01296,
+    "thigh": 0.02376,
+    "calf": [
+     -0.01026,
+     0.00648
+    ],
+    "foot": [
+     -0.0108,
+     0.03672
+    ],
+    "hairBackZ": -0.0297,
+    "bag": [
+     0.0,
+     0.01728
+    ]
+   },
+   "bonesLocal": {
+    "root": {
+     "head": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.0324,
+      0.0
+     ],
+     "parent": null
+    },
+    "hips": {
+     "head": [
+      0.0,
+      0.16524,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.19224,
+      0.0
+     ],
+     "parent": "root"
+    },
+    "spine": {
+     "head": [
+      0.0,
+      0.19224,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.2214,
+      0.0
+     ],
+     "parent": "hips"
+    },
+    "chest": {
+     "head": [
+      0.0,
+      0.2214,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.24624,
+      0.0
+     ],
+     "parent": "spine"
+    },
+    "neck": {
+     "head": [
+      0.0,
+      0.24624,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.274536,
+      0.0
+     ],
+     "parent": "chest"
+    },
+    "head": {
+     "head": [
+      0.0,
+      0.274536,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      0.31752,
+      0.0
+     ],
+     "parent": "neck"
+    },
+    "jaw": {
+     "head": [
+      0.0,
+      0.276912,
+      -0.002484
+     ],
+     "tail": [
+      0.0,
+      0.262008,
+      0.019872
+     ],
+     "parent": "head"
+    },
+    "shoulderL": {
+     "head": [
+      0.007344,
+      0.243324,
+      0.0
+     ],
+     "tail": [
+      0.03348,
+      0.2376,
+      0.0
+     ],
+     "parent": "chest"
+    },
+    "upperArmL": {
+     "head": [
+      0.03348,
+      0.2376,
+      0.0
+     ],
+     "tail": [
+      0.07398,
+      0.1971,
+      0.0
+     ],
+     "parent": "shoulderL"
+    },
+    "forearmL": {
+     "head": [
+      0.07398,
+      0.1971,
+      0.0
+     ],
+     "tail": [
+      0.106812,
+      0.164268,
+      0.0
+     ],
+     "parent": "upperArmL"
+    },
+    "handL": {
+     "head": [
+      0.106812,
+      0.164268,
+      0.0
+     ],
+     "tail": [
+      0.117396,
+      0.153684,
+      0.0
+     ],
+     "parent": "forearmL"
+    },
+    "fingersL": {
+     "head": [
+      0.117396,
+      0.153684,
+      0.0
+     ],
+     "tail": [
+      0.124524,
+      0.146556,
+      0.0
+     ],
+     "parent": "handL"
+    },
+    "fingerTipsL": {
+     "head": [
+      0.124524,
+      0.146556,
+      0.0
+     ],
+     "tail": [
+      0.130464,
+      0.140616,
+      0.0
+     ],
+     "parent": "fingersL"
+    },
+    "thumbL": {
+     "head": [
+      0.10962,
+      0.16146,
+      0.003996
+     ],
+     "tail": [
+      0.119772,
+      0.151308,
+      0.010044
+     ],
+     "parent": "handL"
+    },
+    "thighL": {
+     "head": [
+      0.01728,
+      0.16524,
+      0.0
+     ],
+     "tail": [
+      0.01998,
+      0.08964,
+      0.0
+     ],
+     "parent": "hips"
+    },
+    "shinL": {
+     "head": [
+      0.01998,
+      0.08964,
+      0.0
+     ],
+     "tail": [
+      0.01944,
+      0.01728,
+      0.0
+     ],
+     "parent": "thighL"
+    },
+    "footL": {
+     "head": [
+      0.01944,
+      0.01728,
+      0.0
+     ],
+     "tail": [
+      0.01944,
+      0.00432,
+      0.029484
+     ],
+     "parent": "shinL"
+    },
+    "toeL": {
+     "head": [
+      0.01944,
+      0.00432,
+      0.029484
+     ],
+     "tail": [
+      0.01944,
+      0.003456,
+      0.04374
+     ],
+     "parent": "footL"
+    },
+    "shoulderR": {
+     "head": [
+      -0.007344,
+      0.243324,
+      0.0
+     ],
+     "tail": [
+      -0.03348,
+      0.2376,
+      0.0
+     ],
+     "parent": "chest"
+    },
+    "upperArmR": {
+     "head": [
+      -0.03348,
+      0.2376,
+      0.0
+     ],
+     "tail": [
+      -0.07398,
+      0.1971,
+      0.0
+     ],
+     "parent": "shoulderR"
+    },
+    "forearmR": {
+     "head": [
+      -0.07398,
+      0.1971,
+      0.0
+     ],
+     "tail": [
+      -0.106812,
+      0.164268,
+      0.0
+     ],
+     "parent": "upperArmR"
+    },
+    "handR": {
+     "head": [
+      -0.106812,
+      0.164268,
+      0.0
+     ],
+     "tail": [
+      -0.117396,
+      0.153684,
+      0.0
+     ],
+     "parent": "forearmR"
+    },
+    "fingersR": {
+     "head": [
+      -0.117396,
+      0.153684,
+      0.0
+     ],
+     "tail": [
+      -0.122688,
+      0.148392,
+      -0.002052
+     ],
+     "parent": "handR"
+    },
+    "fingerTipsR": {
+     "head": [
+      -0.122688,
+      0.148392,
+      -0.002052
+     ],
+     "tail": [
+      -0.121716,
+      0.149364,
+      -0.007344
+     ],
+     "parent": "fingersR"
+    },
+    "thumbR": {
+     "head": [
+      -0.10962,
+      0.16146,
+      0.003996
+     ],
+     "tail": [
+      -0.119772,
+      0.151308,
+      0.006048
+     ],
+     "parent": "handR"
+    },
+    "thighR": {
+     "head": [
+      -0.01728,
+      0.16524,
+      0.0
+     ],
+     "tail": [
+      -0.01998,
+      0.08964,
+      0.0
+     ],
+     "parent": "hips"
+    },
+    "shinR": {
+     "head": [
+      -0.01998,
+      0.08964,
+      0.0
+     ],
+     "tail": [
+      -0.01944,
+      0.01728,
+      0.0
+     ],
+     "parent": "thighR"
+    },
+    "footR": {
+     "head": [
+      -0.01944,
+      0.01728,
+      0.0
+     ],
+     "tail": [
+      -0.01944,
+      0.00432,
+      0.029484
+     ],
+     "parent": "shinR"
+    },
+    "toeR": {
+     "head": [
+      -0.01944,
+      0.00432,
+      0.029484
+     ],
+     "tail": [
+      -0.01944,
+      0.003456,
+      0.04374
+     ],
+     "parent": "footR"
+    },
+    "staff": {
+     "head": [
+      -0.11556,
+      0.1512,
+      0.00162
+     ],
+     "tail": [
+      -0.11556,
+      0.1836,
+      0.00162
+     ],
+     "parent": "handR"
+    }
+   },
+   "defaultExpression": "proud",
+   "k": 1.08
+  }
+ },
+ "palette": {
+  "shadrach": {
+   "skin": "#D9A07A",
+   "hair": "#2A201C",
+   "tunic": "#4A9BE0",
+   "band": "#E04A3C",
+   "sash": "#F1E3C4"
+  },
+  "meshach": {
+   "skin": "#C98F66",
+   "tunic": "#4E9A4E",
+   "headcloth": "#F1E6CC",
+   "band": "#7A5236"
+  },
+  "abednego": {
+   "skin": "#E2AA84",
+   "hair": "#5A3A24",
+   "tunic": "#8A5FC8",
+   "cap": "#F2C14C",
+   "sash": "#D8403A"
+  },
+  "king": {
+   "skin": "#D9A07A",
+   "hair": "#2A1E1A",
+   "robe": "#B8323A",
+   "shawl": "#2F4FB0",
+   "gold": "#E8B84A",
+   "cap": "#F1E6C8"
+  }
+ },
+ "faceDecals": {
+  "shadrach": {
+   "rectLocal": [
+    -0.0175,
+    0.2425,
+    0.0175,
+    0.2775
+   ],
+   "px": 512,
+   "files": {
+    "smile": "docs/furnace/design/faces/shadrach_smile.png",
+    "talk": "docs/furnace/design/faces/shadrach_talk.png",
+    "brave": "docs/furnace/design/faces/shadrach_brave.png",
+    "wow": "docs/furnace/design/faces/shadrach_wow.png",
+    "joy": "docs/furnace/design/faces/shadrach_joy.png"
+   },
+   "clipExpression": {
+    "idle": "smile",
+    "walk": "smile",
+    "talk": "talk",
+    "stand_firm": "brave",
+    "point_up": "talk",
+    "shake_head": "talk",
+    "amazed": "wow",
+    "praise": "joy",
+    "cheer": "joy",
+    "wave": "smile",
+    "sniff": "joy"
+   },
+   "default": "smile"
+  },
+  "meshach": {
+   "rectLocal": [
+    -0.01785,
+    0.24735,
+    0.01785,
+    0.28305
+   ],
+   "px": 512,
+   "files": {
+    "smile": "docs/furnace/design/faces/meshach_smile.png",
+    "talk": "docs/furnace/design/faces/meshach_talk.png",
+    "brave": "docs/furnace/design/faces/meshach_brave.png",
+    "wow": "docs/furnace/design/faces/meshach_wow.png",
+    "joy": "docs/furnace/design/faces/meshach_joy.png"
+   },
+   "clipExpression": {
+    "idle": "smile",
+    "walk": "smile",
+    "talk": "talk",
+    "stand_firm": "brave",
+    "point_up": "talk",
+    "shake_head": "talk",
+    "amazed": "wow",
+    "praise": "joy",
+    "cheer": "joy",
+    "wave": "smile",
+    "sniff": "joy"
+   },
+   "default": "smile"
+  },
+  "abednego": {
+   "rectLocal": [
+    -0.01715,
+    0.23765,
+    0.01715,
+    0.27195
+   ],
+   "px": 512,
+   "files": {
+    "smile": "docs/furnace/design/faces/abednego_smile.png",
+    "talk": "docs/furnace/design/faces/abednego_talk.png",
+    "brave": "docs/furnace/design/faces/abednego_brave.png",
+    "wow": "docs/furnace/design/faces/abednego_wow.png",
+    "joy": "docs/furnace/design/faces/abednego_joy.png"
+   },
+   "clipExpression": {
+    "idle": "smile",
+    "walk": "smile",
+    "talk": "talk",
+    "stand_firm": "brave",
+    "point_up": "talk",
+    "shake_head": "talk",
+    "amazed": "wow",
+    "praise": "joy",
+    "cheer": "joy",
+    "wave": "smile",
+    "sniff": "joy"
+   },
+   "default": "smile"
+  },
+  "king": {
+   "rectLocal": [
+    -0.0189,
+    0.2619,
+    0.0189,
+    0.2997
+   ],
+   "px": 512,
+   "files": {
+    "proud": "docs/furnace/design/faces/king_proud.png",
+    "talk": "docs/furnace/design/faces/king_talk.png",
+    "angry": "docs/furnace/design/faces/king_angry.png",
+    "wow": "docs/furnace/design/faces/king_wow.png",
+    "kind": "docs/furnace/design/faces/king_kind.png",
+    "joy": "docs/furnace/design/faces/king_joy.png"
+   },
+   "clipExpression": {
+    "idle": "proud",
+    "walk": "proud",
+    "talk": "talk",
+    "proud": "proud",
+    "point": "talk",
+    "angry": "angry",
+    "shocked": "wow",
+    "call": "talk",
+    "praise": "joy",
+    "cheer": "joy",
+    "wave": "kind"
+   },
+   "default": "proud"
+  }
+ },
+ "sheet": {
+  "page": [
+   1240,
+   1754
+  ],
+  "dpi": 150,
+  "art": [
+   120,
+   283,
+   1000,
+   1227
+  ],
+  "markers": [
+   [
+    62,
+    225
+   ],
+   [
+    1178,
+    225
+   ],
+   [
+    1178,
+    1568
+   ],
+   [
+    62,
+    1568
+   ]
+  ],
+  "markerSize": 64,
+  "title": {
+   "hanzi": "火窑中的三个朋友",
+   "pinyin": "huǒ yáo zhōng de sān gè péng you",
+   "english": "Three Friends in the Fire",
+   "box": 70,
+   "gap": 40,
+   "cy": 106,
+   "label": "DoodLive · 涂上颜色，再用手机扫一扫",
+   "note": "box/gap/cy picked 2026-12-02 with tools/story/sheet_furnace.py title-search (worst title-band NCC against every other sheet; quality bar < 0.6)"
+  },
+  "footer": {
+   "rect": [
+    210,
+    1604,
+    820,
+    110
+   ],
+   "lines": [
+    "四个黑方块要完整拍进画面 · 不要涂到黑方块上",
+    "但以理书 3 · Daniel 3"
+   ],
+   "note": "centred on the page (x 620); line 1 at rect y + 40, line 2 at y + 76"
+  },
+  "edgeRule": "all ink except the four markers (fixed by the template) >= 6 mm (35.4 px) from every page edge; title cy keeps the pinyin >= 6 mm from the top"
+ },
+ "set": {
+  "generatedBy": "pipeline/fu_dura.py",
+  "doc": "docs/furnace/SET.md",
+  "contract": "docs/furnace/CONTRACT.md §6",
+  "root": "dura",
+  "units": "art-width units; glTF (x, h, z): page = XZ plane at h 0, +z toward the viewer, z 0 = art rect bottom",
+  "nodes": {
+   "ground": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "wall": [
+    0.0,
+    0.0,
+    -1.415
+   ],
+   "statue": [
+    -0.34,
+    0.3,
+    -1.06
+   ],
+   "furnace": [
+    0.22,
+    0.0,
+    -0.8
+   ],
+   "fire": [
+    0.22,
+    0.0,
+    -0.8
+   ],
+   "blaze": [
+    0.22,
+    0.0,
+    -0.8
+   ],
+   "dais": [
+    -0.42,
+    0.0,
+    -0.3
+   ],
+   "palms": [
+    -0.56,
+    0.0,
+    -0.8
+   ],
+   "crowd": [
+    -0.37,
+    0.0,
+    -0.62
+   ],
+   "tufts": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "field": [
+    0.0,
+    0.0,
+    -0.4
+   ],
+   "dura": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "footprints": {
+   "page": [
+    -0.62,
+    0.62,
+    -1.51,
+    0.244
+   ],
+   "wall": {
+    "z": [
+     -1.45,
+     -1.38
+    ],
+    "h": 0.15,
+    "gate": [
+     -0.14,
+     0.14,
+     0.26
+    ]
+   },
+   "statue": {
+    "centre": [
+     -0.34,
+     -1.06
+    ],
+    "plinth": 0.18,
+    "top": 0.54
+   },
+   "furnace": {
+    "outer": [
+     -0.04,
+     0.48,
+     -1.04,
+     -0.62
+    ],
+    "inner": [
+     0.0,
+     0.44,
+     -1.0,
+     -0.66
+    ],
+    "pillars": [
+     [
+      -0.04,
+      0.03
+     ],
+     [
+      0.41,
+      0.48
+     ]
+    ],
+    "door": [
+     0.03,
+     0.41
+    ],
+    "chimneyTop": 0.48
+   },
+   "dais": {
+    "centre": [
+     -0.42,
+     -0.3
+    ],
+    "top": 0.03
+   },
+   "palms": [
+    [
+     -0.56,
+     -0.8
+    ],
+    [
+     0.56,
+     -0.38
+    ],
+    [
+     0.55,
+     -1.22
+    ]
+   ],
+   "crowd": [
+    [
+     -0.52,
+     -0.64
+    ],
+    [
+     -0.42,
+     -0.68
+    ],
+    [
+     -0.32,
+     -0.66
+    ],
+    [
+     -0.22,
+     -0.7
+    ],
+    [
+     -0.47,
+     -0.54
+    ],
+    [
+     -0.37,
+     -0.56
+    ],
+    [
+     -0.27,
+     -0.55
+    ]
+   ]
+  },
+  "ground": {
+   "rect": [
+    -0.62,
+    0.62,
+    -1.51,
+    0.244
+   ],
+   "y": 0.0005,
+   "relief": "<= 0.006, sand only, 0 within 0.06 of every mark, path, road and footprint (full at 0.16)",
+   "zones": {
+    "sand": {
+     "swatch": "plain.sand",
+     "pageBox": [
+      -0.62,
+      0.62,
+      -1.51,
+      0.244
+     ]
+    },
+    "road": {
+     "swatch": "plain.road",
+     "pageBox": [
+      -0.1737,
+      0.0799,
+      -1.4117,
+      0.244
+     ],
+     "centreline": [
+      [
+       0.0,
+       -1.4
+      ],
+      [
+       -0.06,
+       -1.15
+      ],
+      [
+       -0.12,
+       -0.9
+      ],
+      [
+       -0.11,
+       -0.66
+      ],
+      [
+       -0.05,
+       -0.4
+      ],
+      [
+       0.0,
+       -0.15
+      ],
+      [
+       0.03,
+       0.26
+      ]
+     ],
+     "width": 0.1
+    }
+   },
+   "swatchRects": {
+    "plain.road": {
+     "uv": [
+      0.3805,
+      0.88223,
+      0.4835,
+      0.95232
+     ],
+     "px": [
+      500,
+      341,
+      603,
+      427
+     ]
+    },
+    "plain.sand": {
+     "uv": [
+      0.1685,
+      0.89935,
+      0.3275,
+      0.94825
+     ],
+     "px": [
+      288,
+      346,
+      447,
+      406
+     ]
+    }
+   },
+   "mapping": "per vertex: (s, t) = ((x - box.x0) / (box.x1 - box.x0), (box.z1 - z) / (box.z1 - box.z0)); uv = rect.uv0 + (s, t) * (rect.uv1 - rect.uv0); every rect is >= 7 px from any printed line"
+  },
+  "animations": {
+   "fire_flicker": {
+    "node": "fire",
+    "mesh": "fireFlame",
+    "length": 2.0,
+    "fps": 24,
+    "loop": true
+   },
+   "blaze_roar": {
+    "node": "blaze",
+    "mesh": "blazeFlame",
+    "length": 2.0,
+    "fps": 24,
+    "loop": true
+   }
+  },
+  "hiddenAtStart": [
+   "crowd",
+   "blaze"
+  ],
+  "propAnchors": {},
+  "uvRule": {
+   "linear": "a = A.P, b = B.P: u = a / scale + sheetX + 0.5, v = (b / scale + sheetY) / 1.227",
+   "drawingModel": "P = the vertex, or its place in the drawing for remapped pieces (outer wall segments = the drawn stubs, every palm = the one palm of the palm drawing)",
+   "edgeOn": "faces with |n . D| < 0.22, and faces whose centre lands on another region of their own drawing, take one clean texel of their own region",
+   "namedTexels": "no-raster bits (crowd, blaze, tufts) take one texel of a named (drawing, region)",
+   "zones": "ground zones: affine map of the page into one clean swatch rectangle (see ground)"
+  },
+  "drawings": {
+   "statue": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 1.45,
+    "cx": -0.375,
+    "y0": 0.4,
+    "decorOnly": [
+     "gold",
+     "plinth"
+    ],
+    "members": [
+     "statue"
+    ],
+    "sheetX": -0.14052,
+    "sheetY": 0.4,
+    "bboxSheet": [
+     -0.4371,
+     0.4,
+     -0.3129,
+     0.7724
+    ]
+   },
+   "furnace": {
+    "A": [
+     1,
+     0,
+     -0.0
+    ],
+    "B": [
+     0,
+     1,
+     -0.3
+    ],
+    "D": [
+     0.0,
+     0.3,
+     1
+    ],
+    "scale": 1.5,
+    "cx": -0.07,
+    "y0": 0.4,
+    "decorOnly": [
+     "brick",
+     "coal",
+     "flame"
+    ],
+    "members": [
+     "furnace",
+     "fireFlame"
+    ],
+    "sheetX": -0.21667,
+    "sheetY": 0.276,
+    "bboxSheet": [
+     -0.246,
+     0.4,
+     0.106,
+     0.808
+    ]
+   },
+   "wall": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 2.0,
+    "cx": -0.24,
+    "y0": 0.865,
+    "decorOnly": [
+     "wall",
+     "gate",
+     "door"
+    ],
+    "members": [
+     "wall"
+    ],
+    "sheetX": -0.24,
+    "sheetY": 0.865,
+    "bboxSheet": [
+     -0.39,
+     0.865,
+     -0.09,
+     1.006
+    ]
+   },
+   "palm": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 1.5,
+    "cx": 0.118,
+    "y0": 0.865,
+    "decorOnly": [
+     "palmTrunk",
+     "palmLeaf"
+    ],
+    "members": [
+     "palms"
+    ],
+    "sheetX": 0.10733,
+    "sheetY": 0.86799,
+    "bboxSheet": [
+     0.0161,
+     0.865,
+     0.2199,
+     1.118
+    ]
+   },
+   "dais": {
+    "A": [
+     1,
+     0,
+     -0.0
+    ],
+    "B": [
+     0,
+     1,
+     -0.35
+    ],
+    "D": [
+     0.0,
+     0.35,
+     1
+    ],
+    "scale": 1.1,
+    "cx": 0.35,
+    "y0": 0.79,
+    "decorOnly": [
+     "throne"
+    ],
+    "members": [
+     "dais"
+    ],
+    "sheetX": 0.73182,
+    "sheetY": 0.72636,
+    "bboxSheet": [
+     0.2409,
+     0.79,
+     0.4591,
+     1.0502
+    ]
+   },
+   "plain": {
+    "A": [
+     1,
+     0,
+     0
+    ],
+    "B": [
+     0,
+     1,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     1
+    ],
+    "scale": 1.0,
+    "cx": -0.215,
+    "y0": 1.045,
+    "decorOnly": [
+     "road"
+    ],
+    "members": [],
+    "sheetX": -0.2125,
+    "sheetY": 1.045,
+    "bboxSheet": [
+     -0.4225,
+     1.045,
+     -0.0075,
+     1.183
+    ]
+   }
+  },
+  "pieces": [
+   {
+    "id": "ground",
+    "meshes": [
+     "ground"
+    ],
+    "drawing": null,
+    "frontUV": null,
+    "namedTexels": null,
+    "zones": {
+     "sand": [
+      "plain",
+      "sand"
+     ],
+     "road": [
+      "plain",
+      "road"
+     ]
+    },
+    "regions": [
+     "road",
+     "sand"
+    ],
+    "heightMax": 0.0052,
+    "tris": 11872
+   },
+   {
+    "id": "wall",
+    "meshes": [
+     "wall"
+    ],
+    "drawing": "wall",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 2.0,
+     "sheetX": -0.24,
+     "sheetY": 0.865
+    },
+    "namedTexels": null,
+    "zones": null,
+    "regions": [
+     "door",
+     "gate",
+     "wall"
+    ],
+    "heightMax": 0.282,
+    "tris": 1299
+   },
+   {
+    "id": "statue",
+    "meshes": [
+     "statue"
+    ],
+    "drawing": "statue",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 1.45,
+     "sheetX": -0.14052,
+     "sheetY": 0.4
+    },
+    "namedTexels": null,
+    "zones": null,
+    "regions": [
+     "gold",
+     "plinth"
+    ],
+    "heightMax": 0.54,
+    "tris": 1098
+   },
+   {
+    "id": "furnace",
+    "meshes": [
+     "furnace"
+    ],
+    "drawing": "furnace",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.3
+     ],
+     "D": [
+      0.0,
+      0.3,
+      1
+     ],
+     "scale": 1.5,
+     "sheetX": -0.21667,
+     "sheetY": 0.276
+    },
+    "namedTexels": {
+     "brickTop": [
+      "furnace",
+      "brick"
+     ]
+    },
+    "zones": null,
+    "regions": [
+     "brick",
+     "brickTop",
+     "coal"
+    ],
+    "heightMax": 0.48,
+    "tris": 2212
+   },
+   {
+    "id": "fire",
+    "meshes": [
+     "fireFlame"
+    ],
+    "drawing": "furnace",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.3
+     ],
+     "D": [
+      0.0,
+      0.3,
+      1
+     ],
+     "scale": 1.5,
+     "sheetX": -0.21667,
+     "sheetY": 0.276
+    },
+    "namedTexels": null,
+    "zones": null,
+    "regions": [
+     "flame"
+    ],
+    "heightMax": 0.146,
+    "tris": 1200
+   },
+   {
+    "id": "blaze",
+    "meshes": [
+     "blazeFlame"
+    ],
+    "drawing": null,
+    "frontUV": null,
+    "namedTexels": {
+     "flame": [
+      "furnace",
+      "flame"
+     ]
+    },
+    "zones": null,
+    "regions": [
+     "flame"
+    ],
+    "heightMax": 0.64,
+    "tris": 1400
+   },
+   {
+    "id": "dais",
+    "meshes": [
+     "dais"
+    ],
+    "drawing": "dais",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      -0.0
+     ],
+     "B": [
+      0,
+      1,
+      -0.35
+     ],
+     "D": [
+      0.0,
+      0.35,
+      1
+     ],
+     "scale": 1.1,
+     "sheetX": 0.73182,
+     "sheetY": 0.72636
+    },
+    "namedTexels": null,
+    "zones": null,
+    "regions": [
+     "cushion",
+     "dais",
+     "throne"
+    ],
+    "heightMax": 0.219,
+    "tris": 280
+   },
+   {
+    "id": "palms",
+    "meshes": [
+     "palms"
+    ],
+    "drawing": "palm",
+    "frontUV": {
+     "A": [
+      1,
+      0,
+      0
+     ],
+     "B": [
+      0,
+      1,
+      0
+     ],
+     "D": [
+      0,
+      0,
+      1
+     ],
+     "scale": 1.5,
+     "sheetX": 0.10733,
+     "sheetY": 0.86799
+    },
+    "namedTexels": null,
+    "zones": null,
+    "regions": [
+     "palmLeaf",
+     "palmTrunk"
+    ],
+    "heightMax": 0.375,
+    "tris": 408
+   },
+   {
+    "id": "crowd",
+    "meshes": [
+     "crowd"
+    ],
+    "drawing": null,
+    "frontUV": null,
+    "namedTexels": {
+     "robeBlue": [
+      "wall",
+      "gate"
+     ],
+     "robeGreen": [
+      "palm",
+      "palmLeaf"
+     ],
+     "robeRed": [
+      "dais",
+      "cushion"
+     ],
+     "robeBrick": [
+      "furnace",
+      "brick"
+     ],
+     "hairCrowd": [
+      "palm",
+      "palmTrunk"
+     ],
+     "handCrowd": [
+      "plain",
+      "sand"
+     ]
+    },
+    "zones": null,
+    "regions": [
+     "hairCrowd",
+     "handCrowd",
+     "robeBlue",
+     "robeBrick",
+     "robeGreen",
+     "robeRed"
+    ],
+    "heightMax": 0.0629,
+    "tris": 4200
+   },
+   {
+    "id": "tufts",
+    "meshes": [
+     "tufts"
+    ],
+    "drawing": null,
+    "frontUV": null,
+    "namedTexels": {
+     "dry": [
+      "plain",
+      "tuft"
+     ],
+     "blade": [
+      "palm",
+      "palmLeaf"
+     ],
+     "stone": [
+      "plain",
+      "stone"
+     ],
+     "flower": [
+      "dais",
+      "cushion"
+     ],
+     "bloom": [
+      "statue",
+      "gold"
+     ]
+    },
+    "zones": null,
+    "regions": [
+     "blade",
+     "bloom",
+     "dry",
+     "flower",
+     "stone"
+    ],
+    "heightMax": 0.017,
+    "tris": 8374
+   }
+  ],
+  "constUV": [
+   {
+    "node": "blazeFlame/flame",
+    "uv": [
+     0.4085,
+     0.3965
+    ],
+    "region": "flame"
+   },
+   {
+    "node": "furnace/brickTop",
+    "uv": [
+     0.4295,
+     0.57661
+    ],
+    "region": "brick"
+   },
+   {
+    "node": "crowd/robeBlue",
+    "uv": [
+     0.3095,
+     0.79503
+    ],
+    "region": "gate"
+   },
+   {
+    "node": "crowd/robeGreen",
+    "uv": [
+     0.6335,
+     0.90098
+    ],
+    "region": "palmLeaf"
+   },
+   {
+    "node": "crowd/robeRed",
+    "uv": [
+     0.8505,
+     0.79584
+    ],
+    "region": "cushion"
+   },
+   {
+    "node": "crowd/robeBrick",
+    "uv": [
+     0.4295,
+     0.57661
+    ],
+    "region": "brick"
+   },
+   {
+    "node": "crowd/hairCrowd",
+    "uv": [
+     0.6085,
+     0.72412
+    ],
+    "region": "palmTrunk"
+   },
+   {
+    "node": "crowd/handCrowd",
+    "uv": [
+     0.2315,
+     0.90913
+    ],
+    "region": "sand"
+   },
+   {
+    "node": "tufts/dry",
+    "uv": [
+     0.1345,
+     0.87001
+    ],
+    "region": "tuft"
+   },
+   {
+    "node": "tufts/blade",
+    "uv": [
+     0.6335,
+     0.90098
+    ],
+    "region": "palmLeaf"
+   },
+   {
+    "node": "tufts/stone",
+    "uv": [
+     0.2975,
+     0.87327
+    ],
+    "region": "stone"
+   },
+   {
+    "node": "tufts/flower",
+    "uv": [
+     0.8505,
+     0.79584
+    ],
+    "region": "cushion"
+   },
+   {
+    "node": "tufts/bloom",
+    "uv": [
+     0.1245,
+     0.5163
+    ],
+    "region": "gold"
+   },
+   {
+    "node": "ground/sand@c",
+    "uv": [
+     0.248,
+     0.9238
+    ],
+    "region": "sand"
+   },
+   {
+    "node": "ground/sand@00",
+    "uv": [
+     0.1685,
+     0.89935
+    ],
+    "region": "sand"
+   },
+   {
+    "node": "ground/sand@11",
+    "uv": [
+     0.3275,
+     0.94825
+    ],
+    "region": "sand"
+   },
+   {
+    "node": "ground/sand@01",
+    "uv": [
+     0.1685,
+     0.94825
+    ],
+    "region": "sand"
+   },
+   {
+    "node": "ground/sand@10",
+    "uv": [
+     0.3275,
+     0.89935
+    ],
+    "region": "sand"
+   },
+   {
+    "node": "ground/road@c",
+    "uv": [
+     0.432,
+     0.91728
+    ],
+    "region": "road"
+   },
+   {
+    "node": "ground/road@00",
+    "uv": [
+     0.3805,
+     0.88223
+    ],
+    "region": "road"
+   },
+   {
+    "node": "ground/road@11",
+    "uv": [
+     0.4835,
+     0.95232
+    ],
+    "region": "road"
+   },
+   {
+    "node": "ground/road@01",
+    "uv": [
+     0.3805,
+     0.95232
+    ],
+    "region": "road"
+   },
+   {
+    "node": "ground/road@10",
+    "uv": [
+     0.4835,
+     0.88223
+    ],
+    "region": "road"
+   }
+  ],
+  "regionCellsMm": {
+   "statue:plinth": 6.3,
+   "statue:gold": 9.1,
+   "furnace:brick": 9.4,
+   "furnace:coal": 8.0,
+   "furnace:flame": 3.0,
+   "wall:wall": 3.3,
+   "wall:gate": 6.0,
+   "wall:door": 7.0,
+   "palm:palmTrunk": 2.6,
+   "palm:palmLeaf": 2.6,
+   "dais:dais": 5.0,
+   "dais:throne": 6.7,
+   "dais:cushion": 11.4,
+   "plain:sand": 13.8,
+   "plain:road": 16.2,
+   "plain:stone": 5.0,
+   "plain:tuft": 3.3
+  },
+  "clearance": {
+   "hard": "OK",
+   "nearest": {
+    "note": "[low zone (y+0.012..0.17), overhead (y+0.17..head top)] nearest plan distance (needs >= 0.05 / 0.035)",
+    "mark KING_WALK_IN": [
+     0.383,
+     0.558
+    ],
+    "mark KING_DAIS": [
+     0.204,
+     0.424
+    ],
+    "mark SH": [
+     0.18,
+     0.239
+    ],
+    "mark ME": [
+     0.3,
+     0.306
+    ],
+    "mark AB": [
+     0.27,
+     0.27
+    ],
+    "mark DOOR_SH": [
+     0.12,
+     0.12
+    ],
+    "mark DOOR_ME": [
+     0.201,
+     0.201
+    ],
+    "mark DOOR_AB": [
+     0.12,
+     0.12
+    ],
+    "mark IN_SH": [
+     0.06,
+     0.075
+    ],
+    "mark IN_ME": [
+     0.142,
+     0.157
+    ],
+    "mark IN_AB": [
+     0.059,
+     0.073
+    ],
+    "mark IN_GA": [
+     0.067,
+     0.079
+    ],
+    "mark IN2_SH": [
+     0.068,
+     0.075
+    ],
+    "mark IN2_ME": [
+     0.127,
+     0.136
+    ],
+    "mark IN2_AB": [
+     0.078,
+     0.092
+    ],
+    "mark KING_DOOR": [
+     0.117,
+     0.117
+    ],
+    "mark KING_LOOK": [
+     0.196,
+     0.196
+    ],
+    "mark OUT_SH": [
+     0.232,
+     0.232
+    ],
+    "mark OUT_ME": [
+     0.316,
+     0.316
+    ],
+    "mark OUT_AB": [
+     0.227,
+     0.232
+    ],
+    "mark END_SH": [
+     0.134,
+     0.303
+    ],
+    "mark END_ME": [
+     0.269,
+     0.42
+    ],
+    "mark END_AB": [
+     0.385,
+     0.478
+    ],
+    "mark END_K": [
+     0.364,
+     0.26
+    ],
+    "walk S01 king KING_WALK_IN>KING_DAIS": [
+     0.201,
+     0.424
+    ],
+    "walk S02-09 shadrach SH>DOOR_SH": [
+     0.109,
+     0.109
+    ],
+    "walk S02-09 shadrach DOOR_SH>IN_SH": [
+     0.059,
+     0.075
+    ],
+    "walk S02-09 shadrach IN_SH>IN2_SH": [
+     0.06,
+     0.075
+    ],
+    "walk S02-09 shadrach IN2_SH>OUT_SH": [
+     0.068,
+     0.075
+    ],
+    "walk S02-09 meshach ME>DOOR_ME": [
+     0.187,
+     0.187
+    ],
+    "walk S02-09 meshach DOOR_ME>IN_ME": [
+     0.142,
+     0.157
+    ],
+    "walk S02-09 meshach IN_ME>IN2_ME": [
+     0.127,
+     0.136
+    ],
+    "walk S02-09 meshach IN2_ME>OUT_ME": [
+     0.127,
+     0.136
+    ],
+    "walk S02-09 abednego AB>DOOR_AB": [
+     0.12,
+     0.12
+    ],
+    "walk S02-09 abednego DOOR_AB>IN_AB": [
+     0.059,
+     0.073
+    ],
+    "walk S02-09 abednego IN_AB>IN2_AB": [
+     0.059,
+     0.073
+    ],
+    "walk S02-09 abednego IN2_AB>OUT_AB": [
+     0.071,
+     0.08
+    ],
+    "walk S09 king KING_DOOR>KING_LOOK": [
+     0.117,
+     0.117
+    ]
+   },
+   "exempt": {
+    "KING_DAIS": [
+     "dais"
+    ],
+    "KING_WALK_IN": [
+     "dais"
+    ]
+   },
+   "marks": {
+    "KING_WALK_IN": [
+     -0.3,
+     -0.12,
+     0.0,
+     "king"
+    ],
+    "KING_DAIS": [
+     -0.42,
+     -0.3,
+     0.03,
+     "king"
+    ],
+    "SH": [
+     -0.12,
+     -0.36,
+     0.0,
+     "shadrach"
+    ],
+    "ME": [
+     0.0,
+     -0.31,
+     0.0,
+     "meshach"
+    ],
+    "AB": [
+     0.12,
+     -0.36,
+     0.0,
+     "abednego"
+    ],
+    "DOOR_SH": [
+     0.14,
+     -0.56,
+     0.0,
+     "shadrach"
+    ],
+    "DOOR_ME": [
+     0.22,
+     -0.54,
+     0.0,
+     "meshach"
+    ],
+    "DOOR_AB": [
+     0.3,
+     -0.56,
+     0.0,
+     "abednego"
+    ],
+    "IN_SH": [
+     0.1,
+     -0.8,
+     0.0,
+     "shadrach"
+    ],
+    "IN_ME": [
+     0.18,
+     -0.74,
+     0.0,
+     "meshach"
+    ],
+    "IN_AB": [
+     0.34,
+     -0.78,
+     0.0,
+     "abednego"
+    ],
+    "IN_GA": [
+     0.26,
+     -0.88,
+     0.0,
+     "gabriel"
+    ],
+    "IN2_SH": [
+     0.11,
+     -0.88,
+     0.0,
+     "shadrach"
+    ],
+    "IN2_ME": [
+     0.17,
+     -0.82,
+     0.0,
+     "meshach"
+    ],
+    "IN2_AB": [
+     0.33,
+     -0.86,
+     0.0,
+     "abednego"
+    ],
+    "KING_DOOR": [
+     -0.06,
+     -0.5,
+     0.0,
+     "king"
+    ],
+    "KING_LOOK": [
+     -0.04,
+     -0.42,
+     0.0,
+     "king"
+    ],
+    "OUT_SH": [
+     0.12,
+     -0.4,
+     0.0,
+     "shadrach"
+    ],
+    "OUT_ME": [
+     0.22,
+     -0.36,
+     0.0,
+     "meshach"
+    ],
+    "OUT_AB": [
+     0.32,
+     -0.4,
+     0.0,
+     "abednego"
+    ],
+    "END_SH": [
+     -0.18,
+     -0.14,
+     0.0,
+     "shadrach"
+    ],
+    "END_ME": [
+     -0.05,
+     -0.1,
+     0.0,
+     "meshach"
+    ],
+    "END_AB": [
+     0.08,
+     -0.14,
+     0.0,
+     "abednego"
+    ],
+    "END_K": [
+     0.24,
+     -0.18,
+     0.0,
+     "king"
+    ]
+   },
+   "paths": [
+    [
+     "S01 king",
+     [
+      "KING_WALK_IN",
+      "KING_DAIS"
+     ]
+    ],
+    [
+     "S02-09 shadrach",
+     [
+      "SH",
+      "DOOR_SH",
+      "IN_SH",
+      "IN2_SH",
+      "OUT_SH"
+     ]
+    ],
+    [
+     "S02-09 meshach",
+     [
+      "ME",
+      "DOOR_ME",
+      "IN_ME",
+      "IN2_ME",
+      "OUT_ME"
+     ]
+    ],
+    [
+     "S02-09 abednego",
+     [
+      "AB",
+      "DOOR_AB",
+      "IN_AB",
+      "IN2_AB",
+      "OUT_AB"
+     ]
+    ],
+    [
+     "S09 king",
+     [
+      "KING_DOOR",
+      "KING_LOOK"
+     ]
+    ]
+   ]
+  },
+  "sheetLayout": {
+   "characters": {
+    "shadrach": {
+     "sheetX": -0.34,
+     "sheetY": 0.015,
+     "height": 0.3,
+     "box": [
+      -0.485,
+      0.0,
+      -0.17,
+      0.35
+     ]
+    },
+    "meshach": {
+     "sheetX": 0.0,
+     "sheetY": 0.015,
+     "height": 0.306,
+     "box": [
+      -0.17,
+      0.0,
+      0.17,
+      0.35
+     ]
+    },
+    "abednego": {
+     "sheetX": 0.34,
+     "sheetY": 0.015,
+     "height": 0.294,
+     "box": [
+      0.17,
+      0.0,
+      0.485,
+      0.35
+     ]
+    },
+    "king": {
+     "sheetX": 0.29,
+     "sheetY": 0.385,
+     "height": 0.324,
+     "box": [
+      0.16,
+      0.38,
+      0.42,
+      0.75
+     ]
+    }
+   },
+   "charactersFrom": "the lead's boxes (CONTRACT §2)",
+   "charactersMeasured": {
+    "shadrach": {
+     "sheetX": -0.34,
+     "sheetY": 0.015,
+     "height": 0.3,
+     "box": [
+      -0.4605,
+      0.015,
+      -0.2195,
+      0.316
+     ]
+    },
+    "meshach": {
+     "sheetX": 0.0,
+     "sheetY": 0.015,
+     "height": 0.306,
+     "box": [
+      -0.123,
+      0.015,
+      0.123,
+      0.321
+     ]
+    },
+    "abednego": {
+     "sheetX": 0.34,
+     "sheetY": 0.015,
+     "height": 0.294,
+     "box": [
+      0.222,
+      0.015,
+      0.458,
+      0.3135
+     ]
+    },
+    "king": {
+     "sheetX": 0.29,
+     "sheetY": 0.385,
+     "height": 0.324,
+     "box": [
+      0.16,
+      0.385,
+      0.42,
+      0.7155
+     ]
+    }
+   },
+   "drawings": {
+    "statue": [
+     -0.4371,
+     0.4,
+     -0.3129,
+     0.7724
+    ],
+    "furnace": [
+     -0.246,
+     0.4,
+     0.106,
+     0.808
+    ],
+    "wall": [
+     -0.39,
+     0.865,
+     -0.09,
+     1.006
+    ],
+    "palm": [
+     0.0161,
+     0.865,
+     0.2199,
+     1.118
+    ],
+    "dais": [
+     0.2409,
+     0.79,
+     0.4591,
+     1.0502
+    ],
+    "plain": [
+     -0.4225,
+     1.045,
+     -0.0075,
+     1.183
+    ]
+   }
+  },
+  "demoColours": {
+   "wall": "#D8B07A",
+   "gate": "#2E5FA8",
+   "door": "#6B4A2E",
+   "gold": "#E8B84A",
+   "plinth": "#C9B48A",
+   "brick": "#B5653A",
+   "coal": "#D9452B",
+   "flame": "#F59A2F",
+   "dais": "#E6D6B4",
+   "throne": "#D9A63A",
+   "cushion": "#B8423A",
+   "palmLeaf": "#4F8A3C",
+   "palmTrunk": "#8A6A44",
+   "sand": "#E2C48A",
+   "road": "#CDB892",
+   "stone": "#9C8A72",
+   "tuft": "#C9A85A"
+  },
+  "unpaintedHex": "#D9C9A0",
+  "tris": 32343,
+  "budget": 80000
+ }
+}
