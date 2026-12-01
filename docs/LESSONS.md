@@ -539,7 +539,7 @@ Mark how sure we are: **confirmed** (reproduced/fixed here) or **suspected** (li
   front projection; zoom the audit render on the edge, the 380 px audit tile hides a 2 px band.
 
 
-## 2026-12-02 — L60 · iPhone app closed under the owner's hands: `devicectl … launch --console` ends by killing the app
+## 2026-12-02 — L62 · iPhone app closed under the owner's hands: `devicectl … launch --console` ends by killing the app
 - **Symptom:** a watcher launched the app on the iPhone 15 Pro Max with
   `timeout 90 xcrun devicectl device process launch --console …` to read the `DoodLive build` line; 90 s later the
   console showed `App terminated due to signal 15` and the app was gone from the phone.
