@@ -505,3 +505,6 @@ Mark how sure we are: **confirmed** (reproduced/fixed here) or **suspected** (li
 - **Fix:** `adb -s <serial> shell pkill -f com.genymobile.scrcpy.Server`, then record again.
 - **Prevention:** after killing a stuck recording, kill the phone-side server too; a recording that writes no file
   within ~10 s is stuck, not slow.
+- **Not solved:** it came back twice more that night, always on the SECOND recording in a row (job after paul), once
+  even after the pkill; a single recording after a pause always worked. Suspected, not proven: the playback-audio
+  capture of the previous session is not released at once on this Samsung (Android 16).
