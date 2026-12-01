@@ -29,3 +29,40 @@ Timeline after re-timing from real durations: **286.6 s** (38 lines, 12 shots; w
 - zh pl_34: 部百流 (bù bǎi liú) and zh pl_27: 马耳他 (mǎ ěr tā).
 - zh pl_08 / en pl_08: skipper's laugh is the written one, not extra; zh pl_25 扑通 is the splash sound.
 - Same person across lines: paul (05 07 15 16 20 26 33 35 38), julius (04 09 18 24), skipper (08 11 17 22), publius (28 30 32 34): only 1-2 takes, drift possible.
+
+## fr de ja es pt (`voice_i18n.py`, 2026-12-02)
+
+Run: `.venv-voice/bin/python -u tools/story/voice_i18n.py --stories nativity,paul,job --langs fr,de,ja,es,pt` (default
+`--takes 3`; local Qwen3-TTS VoiceDesign, nothing leaves the machine, no edge-tts). Text from `assets/paul/i18n.json`.
+Each role is its English design from `cast_paul.json` (accent words stripped) plus "a native <language> speaker"; the
+narrator is the shared i18n storyteller of `voice_i18n.json` (not `vivian`). No overrides. Nothing keeps the four men's
+pitches apart here (the zh/en cast pins pitch windows; VoiceDesign from text cannot). 38/38 lines in each language.
+Git keeps the MP3s and `report-/sources-<lang>.json`; the WAVs are git-ignored (`tools/story/voice_wavs.sh` after a
+clone). The next APK build picks them up (`DGSetup` copies every `audio/voice/<lang>`).
+
+Checks `[A · report-<lang>.json, scratch loudness pass, 2026-12-02]`:
+- Mean transcript error fr 2.2 %, de 2.0 %, es 1.2 %, pt 3.9 %, ja 24.7 % (ja is a character rate, noisy: the text is
+  mostly kana and whisper writes kanji). Flagged by the script: pt pl_21 pl_25, only because whisper writes "276"
+  for "duzentas e setenta e seis".
+- Loudness -16.5 to -15.8 LUFS, true peak <= -1.5 dBTP.
+- Re-taken because the transcript missed a word (extra seeds 3-9, kept the first take whose transcript has it;
+  `sources-<lang>.json` records the take): ja pl_05 (ローマ was どうま), pl_19 (十四日目 was 十四ないめ, plus a trailing
+  "あっあっ"), pl_24 (岸 / 板に). pt pl_25: the script had kept take 1 ("Dezentas e setente … se perda") because the digits
+  cost takes 0 and 2 more; take 0 ("Todos … 276 pessoas e ninguém se perdeu") is kept now.
+  `voice_i18n.py --force` would bring back the script's own choice for these lines.
+
+## Listen first, fr de ja es pt (nobody has listened yet)
+
+- **ja pl_23** 大波で (おおなみ): 5 takes, never heard right (胴渡部 / ダイラミ / たいまみ), so the voice may read だいなみ.
+  **ja pl_25** 岸に: 5 takes heard 歌詞 / 串 / クシ. If wrong, write the word in kana in `i18n.json` (the subtitle changes too)
+  and re-take.
+- ja names and words: pl_01 パウロ (heard パオロ), pl_13 いのりました (heard 乗りました), pl_07 大さわぎ, pl_28 火のそば (heard 歯),
+  pl_36 島 (heard ティマ).
+- pt pl_19 "comia" (heard "caminha"), pl_32 "Ele está" (heard "Eu está"), pl_34 Públio (heard "Pudlio"), pl_09 "zarpar".
+- Sounds whisper cannot check: the skipper's laugh in pl_08 and the wind (Ouuuh / Huuu / Fuuu) in pl_10, all languages.
+- **Cut short in the app.** `DGDirector.Say` stops the voice when the next line starts, and the timeline is timed on zh/en.
+  Speech past the next line's start (D: from the code and clip lengths, not heard on a phone): ja 19 lines (worst pl_05
+  4.4 s, pl_23 2.8 s, pl_19 2.7 s, pl_37 2.5 s, pl_14 / pl_15 2.1 s), pt 11 (**pl_08 5.4 s**, pl_20 2.6 s, pl_10 1.7 s),
+  de 10 (pl_08 3.2 s, pl_04 1.5 s), es 6 (pl_09 1.8 s), fr 3 (pl_24 1.3 s). Older packs have the same (peter ja 17 lines).
+- Same person across lines and the four men apart: paul (05 07 15 16 20 26 33 35 38), julius (04 09 18 24), skipper
+  (08 11 17 22), publius (28 30 32 34); gabriel (14) once. Each line is designed again from the description.

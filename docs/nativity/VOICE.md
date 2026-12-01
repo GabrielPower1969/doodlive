@@ -48,3 +48,37 @@ the four re-takes about 8 min.
   shepherd came out higher than the zh one (en joseph 168-309 Hz), which may be a pitch-tracker artefact or a real
   voice drift: listen to en nt_12 / 15 / 17 / 20 together.
 - `en nt_20`: "Immanuel" spelling vs how it is spoken; `en nt_31` true peak 0.1 dB over.
+
+## fr de ja es pt (`voice_i18n.py`, 2026-12-02)
+
+Run: `.venv-voice/bin/python -u tools/story/voice_i18n.py --stories nativity,paul,job --langs fr,de,ja,es,pt` (default
+`--takes 3`; local Qwen3-TTS VoiceDesign, nothing leaves the machine, no edge-tts). Text from `assets/nativity/i18n.json`.
+Each role is its English design from `cast_nativity.json` (accent words stripped) plus "a native <language> speaker";
+the narrator is the shared i18n storyteller of `voice_i18n.json` (not `vivian`), as in every other pack. No overrides.
+35/35 lines in each language. Git keeps the MP3s and `report-/sources-<lang>.json`; the WAVs are git-ignored
+(`tools/story/voice_wavs.sh` after a clone). The next APK build picks them up (`DGSetup` copies every `audio/voice/<lang>`).
+
+Checks `[A · report-<lang>.json, scratch loudness pass, 2026-12-02]`:
+- Mean transcript error fr 2.6 %, de 1.3 %, es 1.8 %, pt 4.5 %, ja 17.8 % (ja is a character rate, noisy: the text is
+  mostly kana and whisper writes kanji). Flagged by the script: fr nt_05, pt nt_20 nt_23, all spelling of a stammer,
+  the name Emanuel or an interjection.
+- Loudness -16.5 to -15.8 LUFS; true peak <= -1.5 dBTP except **es nt_11 (-1.2)**, left as is.
+- Re-taken because the transcript missed a word (extra seeds 3-9, kept the first take whose transcript has that word;
+  `sources-ja.json` records the take): ja nt_17 (馬小屋 was heard 雨小屋), nt_22 (子羊 was こいつじ), nt_29 (天使 was
+  剣士), nt_33 (黄金 was 拝金). `voice_i18n.py --force` would bring back the best of takes 0-2 for these lines.
+
+## Listen first, fr de ja es pt (nobody has listened yet)
+
+- **ja nt_33**: 没薬 (もつやく). Whisper never heard it in 5 takes (没り / 没利 / 没吊り). If the voice says it wrong, write
+  もつやく in the ja text of `i18n.json` (the subtitle changes too) and re-take the line.
+- ja nt_18 産みました (heard 編みました), nt_17 / nt_22 / nt_29 (re-taken, above).
+- pt nt_04 "Olá, Maria" (heard "Olha lá"), nt_25 "um bebê … manjedoura" ("um" missing, "manjadora"), nt_34 "melhor" (heard
+  "maior").
+- Stammers and sounds: fr nt_05 "Qui… qui es-tu ?", es nt_22 "Chis…" is a shush (heard "Cheese"), nt_23 shepherd's
+  "Oh là là" / "Wow" lines run about 2x the English length in fr and ja.
+- **Cut short in the app.** `DGDirector.Say` stops the voice when the next line starts, and the timeline is timed on zh/en.
+  Speech past the next line's start (D: from the code and clip lengths, not heard on a phone): ja 18 lines (worst nt_34
+  3.1 s, nt_24 2.3 s, nt_16 1.5 s, nt_12 / nt_14 1.4 s), pt 11 (nt_28 2.4 s, nt_22 1.3 s, nt_17 1.2 s), es 4 (nt_24 2.2 s),
+  de 5 (nt_09 1.6 s, nt_06 1.5 s), fr 6 (nt_01 1.4 s, nt_23 1.0 s). Older packs have the same (peter ja 17 lines).
+- Same person across lines: VoiceDesign has no fixed speaker, each line is designed again from the description. Check
+  mary (nt_05 07 09 19 34), joseph (12 15 17 20), shepherd (22 23 28 29), gabriel (04 06 08 11 24 25 27) in each language.
