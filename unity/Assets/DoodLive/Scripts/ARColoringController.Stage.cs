@@ -334,7 +334,11 @@ namespace DoodLive
         float weakFor;
 
         // ---------------- film <-> AR (grown-ups panel) ----------------
-        bool PreferFilm { get => PlayerPrefs.GetInt("demoFilm", 0) == 1; set { PlayerPrefs.SetInt("demoFilm", value ? 1 : 0); PlayerPrefs.Save(); } }
+        // Every book plays in AR (owner 2026-12-01: 「都用 AR 的」). The film is only the fallback when the phone has no AR or
+        // no camera permission. The QA scripts' `--es film 1` still works for one launch; nothing is remembered (the
+        // old remembered "demoFilm" choice left phones stuck in film mode after a QA recording).
+        bool filmOnce;
+        bool PreferFilm { get => filmOnce; set => filmOnce = value; }
 
         void SwitchToFilm()
         {

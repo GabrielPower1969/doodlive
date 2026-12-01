@@ -21,7 +21,9 @@ namespace DoodLive.Platform
         public bool Granted => Application.HasUserAuthorization(UserAuthorization.WebCam);
         public IEnumerator Request(Action<bool> done)
         {
-            if (!Granted) yield return Application.RequestUserAuthorization(UserAuthorization.WebCam);
+            // Unity compiles the camera-permission code into the iOS player only when a script uses WebCamTexture
+            // (UNITY_USES_WEBCAM); without this line the request below did nothing and no prompt ever appeared.
+            if (!Granted) { var _ = WebCamTexture.devices; yield return Application.RequestUserAuthorization(UserAuthorization.WebCam); }
             done?.Invoke(Granted);
         }
 

@@ -13,7 +13,7 @@ namespace DoodLive
         {
             { "zh", new Dictionary<string, string>
             {
-                { "appTitle", "DoodLive · 涂色天使 AR" },
+                { "appTitle", "OneStoryAlive · 涂色天使 AR" },
                 { "tagline", "给天使涂上颜色，用手机一扫——她会活过来" },
                 { "scan", "扫一扫" },
                 { "scanLong", "开始扫描涂色纸" },
@@ -205,7 +205,7 @@ namespace DoodLive
             } },
             { "en", new Dictionary<string, string>
             {
-                { "appTitle", "DoodLive · Colour-in Angel AR" },
+                { "appTitle", "OneStoryAlive · Colour-in Angel AR" },
                 { "tagline", "Colour the angel, scan it with your phone — and she comes to life" },
                 { "scan", "Scan" },
                 { "scanLong", "Scan my colouring sheet" },
@@ -397,7 +397,7 @@ namespace DoodLive
             } },
             { "fr", new Dictionary<string, string>
             {
-                { "appTitle", "DoodLive · Ange AR à colorier" },
+                { "appTitle", "OneStoryAlive · Ange AR à colorier" },
                 { "tagline", "Colorie l'ange, scanne-le avec ton téléphone — et il prend vie" },
                 { "scan", "Scanner" },
                 { "scanLong", "Scanner mon coloriage" },
@@ -589,7 +589,7 @@ namespace DoodLive
             } },
             { "de", new Dictionary<string, string>
             {
-                { "appTitle", "DoodLive · Ausmal-Engel AR" },
+                { "appTitle", "OneStoryAlive · Ausmal-Engel AR" },
                 { "tagline", "Mal den Engel aus, scann ihn mit dem Handy – und er wird lebendig" },
                 { "scan", "Scannen" },
                 { "scanLong", "Mein Malblatt scannen" },
@@ -781,7 +781,7 @@ namespace DoodLive
             } },
             { "ja", new Dictionary<string, string>
             {
-                { "appTitle", "DoodLive · ぬりえ天使 AR" },
+                { "appTitle", "OneStoryAlive · ぬりえ天使 AR" },
                 { "tagline", "天使に色をぬって、スマホでスキャン — 天使が動きだすよ" },
                 { "scan", "スキャン" },
                 { "scanLong", "ぬりえをスキャンする" },
@@ -973,7 +973,7 @@ namespace DoodLive
             } },
             { "es", new Dictionary<string, string>
             {
-                { "appTitle", "DoodLive · Ángel para colorear AR" },
+                { "appTitle", "OneStoryAlive · Ángel para colorear AR" },
                 { "tagline", "Colorea al ángel, escanéalo con el teléfono — y cobra vida" },
                 { "scan", "Escanear" },
                 { "scanLong", "Escanear mi hoja para colorear" },
@@ -1165,7 +1165,7 @@ namespace DoodLive
             } },
             { "ar", new Dictionary<string, string>
             {
-                { "appTitle", "DoodLive · ملاك التلوين AR" },
+                { "appTitle", "OneStoryAlive · ملاك التلوين AR" },
                 { "tagline", "لوّن الملاك، وامسحه بهاتفك — فيصير حيا!" },
                 { "scan", "امسح" },
                 { "scanLong", "امسح ورقة التلوين" },
@@ -1357,7 +1357,7 @@ namespace DoodLive
             } },
             { "pt", new Dictionary<string, string>
             {
-                { "appTitle", "DoodLive · Anjo de Colorir em RA" },
+                { "appTitle", "OneStoryAlive · Anjo de Colorir em RA" },
                 { "tagline", "Pinte o anjo, escaneie com o celular — e ele ganha vida" },
                 { "scan", "Escanear" },
                 { "scanLong", "Escanear meu desenho" },
@@ -1549,7 +1549,7 @@ namespace DoodLive
             } },
             { "yue", new Dictionary<string, string>
             {
-                { "appTitle", "DoodLive · 填色天使 AR" },
+                { "appTitle", "OneStoryAlive · 填色天使 AR" },
                 { "tagline", "幫天使填上顏色，用手機掃一掃——佢會活過嚟" },
                 { "scan", "掃一掃" },
                 { "scanLong", "開始掃描填色紙" },

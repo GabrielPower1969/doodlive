@@ -44,6 +44,8 @@ namespace DoodLive
             var json = Resources.Load<TextAsset>("sheet_signatures");
             if (json) sigs = SheetIdentifier.Parse(json.text);
             else Debug.LogError("SheetFinder: Resources/sheet_signatures.json missing (tools/make_sheet_signatures.py)");
+            // every Android phone tested hands the camera copy over the right way up: no probing there (it costs a second detection)
+            if (Application.platform == RuntimePlatform.Android && CameraFrame.Switches == 0) read.Known = true;
         }
 
         /// <summary>Forget the current sheet (rescan).</summary>
@@ -76,31 +78,40 @@ namespace DoodLive
             float k = Mathf.Max(1f, Mathf.Min(W, H) / (float)ShortSide);
             int sw = Mathf.RoundToInt(W / k), sh = Mathf.RoundToInt(H / k);
             Grab(ref small, ref smallTex, ref smallLum, sw, sh);
-            var cands = MarkerDetector.DetectTop(smallLum, sw, sh, 6, 0.5, yDown: false);
-            if (cands.Count == 0) return;
-
-            // known sheet: follow it with the best candidate whose corners sit near the last ones (no full-res read)
-            if (Current != null && Current.ScreenMarkers != null)
+            if (CameraFrame.Report(lastBlank)) read.Reset();   // a new way of copying may come out the other way up
+            SheetMatch best = null; int nc;
+            if (!read.Known)
+            {   // this device's way up is not settled yet: read both (Vision/SheetReader.cs)
+                bool was = read.FlipY;
+                best = SheetReader.Probe(smallLum, sw, sh, () => { Grab(ref fullRt, ref fullTex, ref fullLum, W, H); return fullLum; }, W, H, k, sigs, read);
+                if (read.FlipY != was) Debug.Log($"DoodLive finder: the camera copy is upside down on this device, flipY={read.FlipY}");
+                nc = best != null ? 1 : 0;
+            }
+            else
             {
-                foreach (var c in cands)
+                var cands = MarkerDetector.DetectTop(smallLum, sw, sh, 6, 0.5, yDown: false);
+                nc = cands.Count;
+                // known sheet: follow it with the best candidate whose corners sit near the last ones (no full-res read)
+                if (Current != null && Current.ScreenMarkers != null)
                 {
-                    var pts = Order(c.Points, k, Current.ScreenMarkers);
-                    if (pts != null) { Track(pts, Current.Name); return; }
+                    foreach (var c in cands)
+                    {
+                        var pts = Order(c.Points, k, Current.ScreenMarkers);
+                        if (pts != null) { Track(pts, Current.Name); return; }
+                    }
+                }
+                if (nc > 0)
+                {   // new sheet: identify on a full-resolution frame. The buffers are kept between reads: a new 10 MB
+                    // texture + array every 0.15 s means GC pauses on mid-range phones
+                    Grab(ref fullRt, ref fullTex, ref fullLum, W, H);
+                    best = SheetReader.Best(fullLum, W, H, cands, k, sigs);
                 }
             }
-
-            // new sheet: identify on a full-resolution frame
-            // full-res buffers are kept between reads: a new 10 MB texture + array every 0.15 s means GC pauses on mid-range phones
-            Grab(ref fullRt, ref fullTex, ref fullLum, W, H);
-            var full = fullLum;
-            SheetMatch best = null;
-            foreach (var c in cands)
-            {
-                var p = new P2[4];
-                for (int i = 0; i < 4; i++) p[i] = new P2((c.Points[i].X + 0.5) * k - 0.5, (c.Points[i].Y + 0.5) * k - 0.5);
-                p = MarkerDetector.Refine(full, W, H, p, c.MarkerPx * k * 0.9);
-                var m = SheetIdentifier.Identify(full, W, H, p, sigs, yDown: false);
-                if (m != null && (best == null || m.Ncc > best.Ncc)) best = m;
+            if (Time.unscaledTime > nextNote)
+            {   // a record of what the reader saw (DebugDump.cs): one line and one small frame every 3 s
+                nextNote = Time.unscaledTime + 3f;
+                Debug.Log($"DoodLive finder: {W}x{H} {Screen.orientation} copy method {CameraFrame.Method} blank={lastBlank} lum {lastMin}-{lastMax} candidates {nc} best {(best == null ? "none" : $"{best.Sheet.Name} ncc {best.Ncc:0.00}")} flipY={read.FlipY} settled={read.Known}");
+                DebugDump.Gray("finder-small", smallLum, sw, sh);
             }
             if (best == null) { pendingName = null; return; }
             // a new sheet must be read the same way on two identifications in a row: one frame in ~300 misreads the
@@ -117,6 +128,7 @@ namespace DoodLive
             Track(sp, best.Sheet.Name);
         }
 
+        float nextNote;
         string pendingName;   // first read of a new sheet, waiting for a second matching read
 
         // Match a candidate (small-frame points) to the last known screen corners; null if it is not the same sheet.
@@ -211,17 +223,26 @@ namespace DoodLive
             if (!rt || rt.width != w || rt.height != h)
             {
                 if (rt) { rt.Release(); Destroy(rt); }
-                rt = new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+                // with a depth buffer: the ARKit background shader writes SV_Depth, and Metal wants somewhere to put it
+                rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             }
             if (!tex || tex.width != w || tex.height != h) { if (tex) Destroy(tex); tex = new Texture2D(w, h, TextureFormat.RGBA32, false); }
-            Graphics.Blit(null, rt, cameraBackground.material);
+            CameraFrame.Into(rt, cameraBackground, arCamera);
             var prev = RenderTexture.active; RenderTexture.active = rt;
             tex.ReadPixels(new Rect(0, 0, w, h), 0, 0, false);
             RenderTexture.active = prev;
             var px = tex.GetRawTextureData<Color32>();                 // no managed copy (GetPixels32 allocated w*h*4 bytes)
             if (lum == null || lum.Length != w * h) lum = new byte[w * h];
-            for (int i = 0; i < lum.Length; i++) { var c = px[i]; lum[i] = (byte)((c.r * 77 + c.g * 150 + c.b * 29) >> 8); }
+            int lo = 255, hi = 0;
+            for (int i = 0; i < lum.Length; i++) { var c = px[i]; byte v = (byte)((c.r * 77 + c.g * 150 + c.b * 29) >> 8); lum[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
+            lastMin = lo; lastMax = hi; lastBlank = hi - lo < 12;       // one flat colour: no picture came through
+            if (read.FlipY) SheetReader.FlipRows(lum, w, h);
         }
+
+        /// <summary>Which way up this device's camera copy arrives (Vision/SheetReader.cs).</summary>
+        public static readonly ReadState read = new ReadState();
+        public static bool FlipY => read.FlipY;
+        bool lastBlank; int lastMin, lastMax;
 
         void OnDestroy()
         {

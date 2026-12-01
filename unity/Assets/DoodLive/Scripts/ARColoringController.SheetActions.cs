@@ -55,7 +55,7 @@ namespace DoodLive
         {
             var parts = (b.id ?? "sheet").Split('-');
             for (int i = 0; i < parts.Length; i++) if (parts[i].Length > 0) parts[i] = char.ToUpperInvariant(parts[i][0]) + parts[i].Substring(1);
-            string name = $"DoodLive-{b.zh}-{string.Join("-", parts)}-{SheetKindNames[colored ? 1 : 0]}.pdf";
+            string name = $"OneStoryAlive-{b.zh}-{string.Join("-", parts)}-{SheetKindNames[colored ? 1 : 0]}.pdf";
             foreach (var c in Path.GetInvalidFileNameChars()) name = name.Replace(c, '_');
             return name;
         }
@@ -126,7 +126,7 @@ namespace DoodLive
         void SheetAction(string action, LibBook b, string file)
         {
             bool colored = file != SheetPdfFor(b.id);   // the coloured sample was chosen
-            string name = SheetFileName(b, colored), title = "DoodLive – " + BookTitle(b) + (colored ? " · " + L10n.T("sheetColored") : "");
+            string name = SheetFileName(b, colored), title = "OneStoryAlive – " + BookTitle(b) + (colored ? " · " + L10n.T("sheetColored") : "");
             // the system's own save / share / print screens (Platform/: Android DoodLiveShare.java, iOS DoodLivePlatform.mm)
             string r = Platform.Native.Sheets.Run(action, "sheets/" + file, name, action == "print" ? title : L10n.Raw("sheetShareTitle"));
             Debug.Log($"DoodLive sheet {action} {b.id}: {r}");

@@ -13,6 +13,8 @@ class Program
     static int Main(string[] args)
     {
         string dir = args[0];
+        if (args.Length > 1 && args[1] == "reader") return Suites.Reader(dir);   // which way up the camera copy is
+        if (args.Length > 1 && args[1] == "page") return Suites.Page(dir);       // the colours a scan returns
         if (args.Length > 2 && args[2] == "gt") { GtCheck(dir, args[1]); return 0; }
         if (args.Length > 1) { MarkerDetector.Trace = Console.WriteLine; Debug(dir, args[1]); return 0; }
         string root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../"));
@@ -122,7 +124,7 @@ class Program
         Console.WriteLine(r == null ? "none" : $"best score {r.Score:0.00} pts {string.Join(" ", r.Points)}");
     }
 
-    static (byte[], int, int) ReadPgm(string path)
+    public static (byte[], int, int) ReadPgm(string path)
     {
         var b = File.ReadAllBytes(path); int i = 0, f = 0; var v = new int[3];
         // "P5 W H 255\n"
@@ -138,7 +140,7 @@ class Program
         return (lum, v[0], v[1]);
     }
 
-    static (byte[], int, int, double) Downscale(byte[] lum, int w, int h, int shortSide)
+    public static (byte[], int, int, double) Downscale(byte[] lum, int w, int h, int shortSide)
     {
         int f = Math.Max(1, (int)Math.Round((double)Math.Min(w, h) / shortSide));
         if (f == 1) return (lum, w, h, 1); int sw = w / f, sh = h / f; var o = new byte[sw * sh];

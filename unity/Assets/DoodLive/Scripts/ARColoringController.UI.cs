@@ -1,4 +1,5 @@
-// Paper & Crayon UI (docs/DESIGN-DIRECTION.md, Figma "DoodLive · Paper & Crayon redesign"), drawn with IMGUI.
+// Old-book UI (owner 2026-12-01: OneStoryAlive, the ourtodays 古书 look: parchment, navy leather, gilt, serif), drawn
+// with IMGUI. Until then: Paper & Crayon (docs/DESIGN-DIRECTION.md); the layout and the token names are still its.
 // Same screens and rules as web/: the angel is the button, one chip for a new sheet, everything for grown-ups behind
 // a 2 s hold on the lock. Colours come from DesignTokens (tools/gen_tokens.py), fonts and icons from Resources/.
 using System.Collections.Generic;
@@ -16,7 +17,7 @@ namespace DoodLive
         GUIStyle txtLoc, txtSmallLoc;   // the current language's own face (docs/I18N.md): ZCOOL, Noto Sans JP, Noto Sans Arabic or Fredoka
         bool langPickerOpen; float langPickerT; string stylesLang;
         GUIStyle boxPaper, boxShade, boxSun, boxInk, boxOk, boxLeaf, boxDeep;
-        Texture2D white, dot, disc, ring;
+        Texture2D white, dot, disc, ring, parchment, leather;
         readonly Dictionary<string, Texture2D> icons = new Dictionary<string, Texture2D>();
         Font fUi, fZh, fDisplay, fJa, fAr, fHk;
         float u, lip, gateHeld; bool gateJustOpened;   // the finger that opened the gate must not also close it on release
@@ -92,6 +93,22 @@ namespace DoodLive
             }
             t.Apply(); return t;
         }
+        // an old-book panel: ink edge, the fill, then a gilt hairline set in from the edge (the double rule of a bound page)
+        static readonly Color GiltLo = new Color32(0x8A, 0x64, 0x20, 0xFF), GiltHi = new Color32(0xF7, 0xE4, 0xA4, 0xFF), Leather = new Color32(0x0D, 0x21, 0x30, 0xFF);
+        static Texture2D TomeRect(int size, int radius, Color fill, Color stroke, float strokeW, Color rule)
+        {
+            var t = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            float r = radius, half = size / 2f, inset = strokeW + 3.2f, ruleW = 1.3f;
+            for (int y = 0; y < size; y++) for (int x = 0; x < size; x++)
+            {
+                float px = Mathf.Abs(x + 0.5f - half) - (half - r), py = Mathf.Abs(y + 0.5f - half) - (half - r);
+                float d = Mathf.Sqrt(Mathf.Max(px, 0) * Mathf.Max(px, 0) + Mathf.Max(py, 0) * Mathf.Max(py, 0)) + Mathf.Min(Mathf.Max(px, py), 0) - r;
+                float inside = Mathf.Clamp01(0.5f - d), inner = Mathf.Clamp01(0.5f - (d + strokeW));
+                float line = Mathf.Clamp01(1 - Mathf.Abs(d + inset) / ruleW);
+                var c = Color.Lerp(stroke, Color.Lerp(fill, rule, line * 0.85f), inner); c.a *= inside; t.SetPixel(x, y, c);
+            }
+            t.Apply(); return t;
+        }
         static GUIStyle Box(Texture2D t, int border) { var s = new GUIStyle { border = new RectOffset(border, border, border, border) }; s.normal.background = t; return s; }
         GUIStyle Text(Font f, float size, Color c, TextAnchor a = TextAnchor.MiddleCenter, bool wrap = true)
         { var s = new GUIStyle(GUI.skin.label) { font = f, fontSize = Mathf.RoundToInt(size), alignment = a, wordWrap = wrap, clipping = TextClipping.Overflow }; s.normal.textColor = c; return s; }
@@ -100,25 +117,28 @@ namespace DoodLive
         void InitStyles()
         {
             u = Mathf.Min(Screen.width, Screen.height) / 12.5f; lip = Mathf.Max(3, u * 0.12f);
-            fUi = Resources.Load<Font>("Fonts/Fredoka-SemiBold"); fZh = Resources.Load<Font>("Fonts/ZCOOLKuaiLe-Regular"); fDisplay = Resources.Load<Font>("Fonts/Grandstander-Black");
+            fUi = Resources.Load<Font>("Fonts/EBGaramond-SemiBold"); fZh = Resources.Load<Font>("Fonts/LXGWWenKai-Medium"); fDisplay = Resources.Load<Font>("Fonts/Cinzel-Bold");   // static weights (tools/make_fonts.py): Unity draws a variable font at its thinnest and fakes bold
             fJa = Resources.Load<Font>("Fonts/NotoSansJP-Bold"); fAr = Resources.Load<Font>("Fonts/NotoSansArabic-Bold"); fHk = Resources.Load<Font>("Fonts/NotoSansHK-Bold");   // Cantonese: Traditional + HKSCS characters (ZCOOL KuaiLe is Simplified only)
             stylesLang = L10n.Lang; libStyles.Clear();
+            PrewarmFonts();
             float fs = u * 0.52f, stroke = 3.5f;
             white = Texture2D.whiteTexture;
-            boxPaper = Box(RoundRect(64, 24, DesignTokens.Paper, DesignTokens.Ink, stroke), 28);
-            boxShade = Box(RoundRect(64, 24, DesignTokens.PaperShade, DesignTokens.Ink, 2.5f), 28);
-            boxSun = Box(RoundRect(64, 24, DesignTokens.Sun, DesignTokens.Ink, stroke), 28);
-            boxOk = Box(RoundRect(64, 24, DesignTokens.Ok, DesignTokens.Ink, stroke), 28);
-            boxLeaf = Box(RoundRect(64, 24, DesignTokens.Leaf, DesignTokens.Ink, 2.5f), 28);
-            boxDeep = Box(RoundRect(64, 24, DesignTokens.PaperDeep, DesignTokens.Ink, 2.5f), 28);
-            boxInk = Box(RoundRect(64, 24, DesignTokens.Ink, DesignTokens.Ink, 0), 28);
+            boxPaper = Box(TomeRect(64, 12, DesignTokens.Paper, DesignTokens.Ink, 2.6f, GiltLo), 28);
+            boxShade = Box(TomeRect(64, 12, DesignTokens.PaperShade, DesignTokens.Ink, 2.2f, GiltLo), 28);
+            boxSun = Box(TomeRect(64, 12, DesignTokens.Sun, DesignTokens.Ink, 2.6f, GiltHi), 28);
+            boxOk = Box(TomeRect(64, 12, DesignTokens.Ok, DesignTokens.Ink, 2.6f, GiltHi), 28);
+            boxLeaf = Box(TomeRect(64, 12, DesignTokens.Leaf, DesignTokens.Ink, 2.2f, GiltHi), 28);
+            boxDeep = Box(TomeRect(64, 12, DesignTokens.PaperDeep, DesignTokens.Ink, 2.2f, GiltLo), 28);
+            boxInk = Box(RoundRect(64, 12, DesignTokens.Ink, DesignTokens.Ink, 0), 28);
+            parchment = Resources.Load<Texture2D>("UI/tome-parchment"); leather = Resources.Load<Texture2D>("UI/tome-leather");
+            if (parchment) parchment.wrapMode = TextureWrapMode.Repeat; if (leather) leather.wrapMode = TextureWrapMode.Repeat;
             disc = RoundRect(128, 64, Color.white, Color.white, 0);          // tinted circles (chips, dots, stamp)
             dot = RoundRect(32, 16, Color.white, Color.white, 0);
             ring = RoundRect(128, 64, new Color(1, 1, 1, 0), Color.white, 9);
             txtUi = Text(fUi, fs, DesignTokens.Ink); txtZh = Text(fZh, fs * 1.05f, DesignTokens.Ink);
             txtSmall = Text(fUi, fs * 0.72f, DesignTokens.InkSoft); txtSmallZh = Text(fZh, fs * 0.78f, DesignTokens.InkSoft);
-            txtLogo = Text(fDisplay, u * 1.25f, DesignTokens.Ink, TextAnchor.MiddleCenter, false);
-            txtTitle = Text(fDisplay, fs * 1.05f, DesignTokens.Ink, TextAnchor.MiddleLeft, false);
+            txtLogo = Text(fDisplay, u * 0.86f, GiltHi, TextAnchor.MiddleLeft, false);
+            txtTitle = Text(fDisplay, fs * 0.95f, DesignTokens.Ink, TextAnchor.MiddleLeft, false);
             txtTag = Text(TagFont(L10n.Lang), fs * 0.8f, DesignTokens.Ink);
             var fl = FontOf(L10n.Lang); float k = fl == fZh ? 1.05f : fl == fUi ? 1f : 0.92f;
             txtLoc = Text(fl, fs * k, DesignTokens.Ink); txtSmallLoc = Text(fl, fs * (fl == fZh ? 0.78f : 0.72f), DesignTokens.InkSoft);
@@ -126,6 +146,16 @@ namespace DoodLive
             fpStyle = Text(null, u * 0.26f, new Color(1, 1, 1, 0.5f), TextAnchor.LowerRight, false);
         }
         // the face of each language: Chinese ZCOOL KuaiLe, Japanese Noto Sans JP, Arabic Noto Sans Arabic, Latin Fredoka
+        // Put the shelf's words into the font atlases now: a dynamic font draws a glyph the first time it is shown,
+        // and that was a hitch each time a new row of titles scrolled into view.
+        void PrewarmFonts()
+        {
+            if (books == null) LoadLibrary();
+            var zh = new System.Text.StringBuilder("今天想读哪个故事？扫一扫我的画书架接着读再读一遍第幕约分钟0123456789/·."); var en = new System.Text.StringBuilder("Which story shall we read today? Scan my colouring Bookshelf Keep reading Read again Part of about min 0123456789/·.");
+            foreach (var b in books) { Cover(b.id); zh.Append(b.zh).Append(b.blurbZh); en.Append(b.en).Append(b.blurbEn); if (b.shots != null) foreach (var sh in b.shots) { zh.Append(sh.zh); en.Append(sh.en); } }
+            foreach (float k in new[] { 0.9f, 0.62f, 0.52f, 0.5f, 0.38f, 0.36f, 0.34f, 0.3f }) if (fZh) fZh.RequestCharactersInTexture(zh.ToString(), Mathf.RoundToInt(u * k));
+            foreach (float k in new[] { 0.5f, 0.4f, 0.39f, 0.38f, 0.36f, 0.34f, 0.32f, 0.28f }) if (fUi) fUi.RequestCharactersInTexture(en.ToString(), Mathf.RoundToInt(u * k));
+        }
         Font FontOf(string lang) { switch (L10n.Script(lang)) { case "han": return fZh; case "hant": return fHk ? fHk : fZh; case "kana": return fJa ? fJa : fUi; case "arabic": return fAr ? fAr : fUi; default: return fUi; } }
         // buttons: Chinese and English keep ZCOOL KuaiLe (its Latin is playful); French, German, Spanish and Portuguese need
         // accents ZCOOL does not have, so they use Fredoka
@@ -203,26 +233,23 @@ namespace DoodLive
             }
             GUI.color = c;
         }
+        // a texture tiled at a fixed size on screen (parchment page, leather cover); a flat colour when it is missing
+        void Tiled(Texture2D t, Rect r, float tile, Color fallback)
+        {
+            if (!t) { Tinted(white, r, fallback); return; }
+            GUI.DrawTextureWithTexCoords(r, t, new Rect(r.x / tile, -r.y / (tile * t.height / t.width), r.width / tile, r.height / (tile * t.height / t.width)));
+        }
+        // the name, gilt on the leather cover: one line, shrunk to fit, a dark copy underneath as the stamp's shadow
+        public const string AppName = "OneStoryAlive";
         void Logo(Rect r)
         {
-            string word = "DoodLive";
-            Color[] cols = { DesignTokens.Red, DesignTokens.Orange, DesignTokens.Sun, DesignTokens.Leaf, DesignTokens.Sky, DesignTokens.Grape, DesignTokens.Pink, DesignTokens.Red };
-            float[] rot = { -6, 4, -3, 5, -4, 6, -5, 3 };
-            float total = 0; var widths = new float[word.Length];
-            for (int i = 0; i < word.Length; i++) { widths[i] = txtLogo.CalcSize(new GUIContent(word[i].ToString())).x * 0.92f; total += widths[i]; }
-            float x = r.center.x - total / 2, o = Mathf.Max(2, u * 0.06f);
-            var m = GUI.matrix; var c0 = txtLogo.normal.textColor;
-            for (int i = 0; i < word.Length; i++)
-            {
-                var lr = new Rect(x, r.y, widths[i] / 0.92f, r.height); var piv = lr.center;
-                GUIUtility.RotateAroundPivot(rot[i], piv);
-                txtLogo.normal.textColor = DesignTokens.Ink;   // outline + lip: ink copies behind
-                for (int k = 0; k < 8; k++) { float ang = k * Mathf.PI / 4; GUI.Label(new Rect(lr.x + Mathf.Cos(ang) * o, lr.y + Mathf.Sin(ang) * o, lr.width, lr.height), word[i].ToString(), txtLogo); }
-                GUI.Label(new Rect(lr.x, lr.y + o * 2.6f, lr.width, lr.height), word[i].ToString(), txtLogo);
-                txtLogo.normal.textColor = cols[i]; GUI.Label(lr, word[i].ToString(), txtLogo);
-                GUI.matrix = m; x += widths[i];
-            }
-            txtLogo.normal.textColor = c0;
+            int size0 = txtLogo.fontSize; var c0 = txtLogo.normal.textColor;
+            float wd = txtLogo.CalcSize(new GUIContent(AppName)).x;
+            if (wd > r.width) txtLogo.fontSize = Mathf.FloorToInt(size0 * r.width / wd);
+            float o = Mathf.Max(1.5f, u * 0.04f);
+            txtLogo.normal.textColor = new Color(0, 0, 0, 0.6f * GUI.color.a); GUI.Label(new Rect(r.x, r.y + o, r.width, r.height), AppName, txtLogo);
+            txtLogo.normal.textColor = c0; GUI.Label(r, AppName, txtLogo);
+            txtLogo.fontSize = size0;
         }
 
         // =====================================================================================================
@@ -263,6 +290,16 @@ namespace DoodLive
             // -- 01 Home: the library (ARColoringController.Library.cs; docs/LIBRARY.md)
             float homeA = Fade("home", state == State.Home, 4f);
             if (homeA > 0) LibraryGUI(w, h, top, bottom, edge, chip, land, homeA);
+
+            // -- a way out of the camera (owner 2026-12-01, on the iPhone: "用户不知道怎么返回"; Android has the system
+            //    back key, iOS has nothing): a back chip, top left, in every scan state
+            float backA = Fade("scanBack", scanning, 4f);
+            if (backA > 0)
+            {
+                GUI.color = new Color(1, 1, 1, backA);
+                if (Chip(new Rect(Screen.safeArea.xMin + edge, top + edge, chip, chip), Icon("back"), DesignTokens.Paper, 0.5f) && backA > 0.6f) { Cue(cueClick); Go(State.Home); }
+                GUI.color = Color.white;
+            }
 
             // -- 02/03 Scan: crayon corners, coach phone, ✓ stamp + shutter ring when found
             float scanA = Fade("scan", state == State.ScanSearch || state == State.ScanLocked, 4f);
@@ -588,7 +625,7 @@ namespace DoodLive
             var extras = new List<(string, System.Action)>();
             if (rawPx != null) extras.Add((L10n.T(showLines ? "linesOn" : "linesOff"), () => { showLines = !showLines; ApplyPage(); }));
             if (arReady && stageRoot && state >= State.LiveIdle) extras.Add((L10n.T("bringBack"), () => { moreOpen = false; BringBack(); }));
-            if (showMode && arReady && state >= State.LiveIdle) extras.Add((L10n.T("watchFilm"), () => { moreOpen = false; SwitchToFilm(); }));
+            // (no "watch as a film" entry: every book plays in AR, owner 2026-12-01)
             if (showMode && !arReady && !arUnsupported && state >= State.LiveIdle) extras.Add((L10n.T("watchAR"), () => { moreOpen = false; SwitchToAr(); }));
             float ph = u * 1.1f + row * 5 + extras.Count * (row * 0.95f) + u * 1.6f;
             ph = Mathf.Min(ph, Screen.height - y - edge);

@@ -100,6 +100,58 @@ namespace DoodLive.EditorTools
 
         public static void SetupAndBuild() { Setup(); Build(); }
 
+        public const string XcodePath = "Builds/ios";
+
+        /// <summary>Export the Xcode project to unity/Builds/ios (scripts/build-ios.sh then signs, builds and installs).</summary>
+        [MenuItem("DoodLive/Export iOS Xcode project")]
+        public static void BuildIos()
+        {
+            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS)
+                EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.iOS, BuildTarget.iOS);
+            string fp = System.Environment.GetEnvironmentVariable("DOODLIVE_FINGERPRINT");
+            if (string.IsNullOrEmpty(fp)) fp = "local." + System.DateTime.UtcNow.ToString("yyyyMMdd-HHmm");
+            PlayerSettings.bundleVersion = "0.1.0";
+            PlayerSettings.iOS.buildNumber = ((int)(System.DateTime.UtcNow - new System.DateTime(2026, 1, 1)).TotalMinutes).ToString();
+            Directory.CreateDirectory($"{Root}/Resources");
+            File.WriteAllText($"{Root}/Resources/build_fingerprint.txt", fp);
+            AssetDatabase.ImportAsset($"{Root}/Resources/build_fingerprint.txt", ImportAssetOptions.ForceUpdate);
+            // tell the ARKit build processor its loader is on (see SetupXR): it decides whether libUnityARKit.a is copied
+            var check = System.Type.GetType("UnityEditor.XR.ARKit.LoaderEnabledCheck, Unity.XR.ARKit.Editor");
+            check?.GetMethod("UpdateARKitDefines", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public)?.Invoke(null, null);
+            if (check == null) Debug.LogWarning("DoodLive iOS: ARKit LoaderEnabledCheck not found");
+            // ARKit refuses a reference image without a physical size; ARCore runs without one, and Android stays as tested,
+            // so the size is switched on for this export only (in memory: the asset on disk is not saved).
+            var refs = AssetDatabase.LoadAssetAtPath<XRReferenceImageLibrary>($"{Root}/Tracking/ReferenceImages.asset");
+            for (int i = 0; refs && i < refs.count; i++) refs.SetSpecifySize(i, true);
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = new[] { $"{Root}/Scenes/DoodLive.unity" },
+                locationPathName = XcodePath,
+                target = BuildTarget.iOS,
+                options = BuildOptions.None,
+            });
+            for (int i = 0; refs && i < refs.count; i++) refs.SetSpecifySize(i, false);
+            if (report.summary.result == UnityEditor.Build.Reporting.BuildResult.Succeeded)
+            {
+                // ProMotion iPhones cap an app at 60 Hz unless its Info.plist opts in (the shelf asks for the screen's own rate)
+                // Unity writes the key itself, as false (measured on the iPhone 15 Pro Max: the shelf ran at 59.6 with a target of 120)
+                string plist = $"{XcodePath}/Info.plist", pl = File.ReadAllText(plist);
+                string on = System.Text.RegularExpressions.Regex.Replace(pl, @"(<key>CADisableMinimumFrameDurationOnPhone</key>\s*)<false\s*/>", "$1<true/>");
+                if (!on.Contains("CADisableMinimumFrameDurationOnPhone")) on = on.Insert(on.LastIndexOf("</dict>"), "\t<key>CADisableMinimumFrameDurationOnPhone</key>\n\t<true/>\n");
+                if (on != pl) File.WriteAllText(plist, on);
+                bool arkit = Directory.GetFiles(XcodePath, "libUnityARKit.a", SearchOption.AllDirectories).Length > 0;
+                bool cam = File.ReadAllText($"{XcodePath}/Classes/Preprocessor.h").Contains("#define UNITY_USES_WEBCAM 1");
+                if (!arkit || !cam)
+                {
+                    Debug.LogError($"DoodLive iOS export is not an AR build: libUnityARKit.a {(arkit ? "ok" : "MISSING")}, camera permission code {(cam ? "ok" : "OFF")}");
+                    if (Application.isBatchMode) EditorApplication.Exit(1);
+                    return;
+                }
+            }
+            Debug.Log($"DoodLive iOS export: {report.summary.result}, {report.summary.totalErrors} errors -> {XcodePath} ({fp})");
+            if (Application.isBatchMode && report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) EditorApplication.Exit(1);
+        }
+
         // ---------------- inputs from the web prototype (single source of truth) ----------------
         static void CopyInputs()
         {
@@ -469,6 +521,19 @@ namespace DoodLive.EditorTools
             XRPackageMetadataStore.AssignLoader(general.Manager, "UnityEngine.XR.ARCore.ARCoreLoader", BuildTargetGroup.Android);
             EditorUtility.SetDirty(perTarget);
 
+            // iOS (owner 2026-12-01: verify on the iPhone): ARKit loader, AR required, camera text
+            if (!perTarget.HasSettingsForBuildTarget(BuildTargetGroup.iOS)) perTarget.CreateDefaultSettingsForBuildTarget(BuildTargetGroup.iOS);
+            if (!perTarget.HasManagerSettingsForBuildTarget(BuildTargetGroup.iOS)) perTarget.CreateDefaultManagerSettingsForBuildTarget(BuildTargetGroup.iOS);
+            var ios = perTarget.SettingsForBuildTarget(BuildTargetGroup.iOS);
+            ios.InitManagerOnStart = true;
+            XRPackageMetadataStore.AssignLoader(ios.Manager, "UnityEngine.XR.ARKit.ARKitLoader", BuildTargetGroup.iOS);
+            EditorUtility.SetDirty(perTarget);
+            // The ARKit package adds this define itself only in an interactive Editor. In batch mode it never does, and
+            // without it the export has no libUnityARKit.a: the app runs with no AR at all (iPhone, 2026-12-01).
+            var iosTarget = UnityEditor.Build.NamedBuildTarget.iOS;
+            var defs = new List<string>(PlayerSettings.GetScriptingDefineSymbols(iosTarget).Split(new[] { ';' }, System.StringSplitOptions.RemoveEmptyEntries));
+            if (!defs.Contains("UNITY_XR_ARKIT_LOADER_ENABLED")) { defs.Add("UNITY_XR_ARKIT_LOADER_ENABLED"); PlayerSettings.SetScriptingDefineSymbols(iosTarget, string.Join(";", defs)); }
+
             var arcore = ARCoreSettings.GetOrCreateSettings();
             arcore.requirement = ARCoreSettings.Requirement.Required;  // AR-only app: Play Store lists it for ARCore phones
             arcore.depth = ARCoreSettings.Requirement.Optional;
@@ -479,8 +544,15 @@ namespace DoodLive.EditorTools
         static void SetupPlayer()
         {
             PlayerSettings.companyName = "One More Thing";
-            PlayerSettings.productName = "DoodLive";
+            PlayerSettings.productName = "OneStoryAlive";   // owner 2026-12-01; the bundle id stays today.onemorething.doodlive until the store listing
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "today.onemorething.doodlive");
+            PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.iOS, "today.onemorething.doodlive");
+            PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
+            PlayerSettings.iOS.targetOSVersionString = "15.0";
+            PlayerSettings.iOS.cameraUsageDescription = "DoodLive uses the camera to see your colouring page and put the story on your table. Nothing leaves the phone.";
+            PlayerSettings.iOS.appleEnableAutomaticSigning = true;
+            var team = System.Environment.GetEnvironmentVariable("DOODLIVE_TEAM_ID");
+            if (!string.IsNullOrEmpty(team)) PlayerSettings.iOS.appleDeveloperTeamID = team;
             PlayerSettings.bundleVersion = "0.1.0";
             PlayerSettings.Android.bundleVersionCode = 1;
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);

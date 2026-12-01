@@ -39,6 +39,44 @@ namespace DoodLive
             return h;
         }
 
+        /// <summary>
+        /// The whole "camera frame -> page texture" step of a scan: find the 4 markers near where they are expected
+        /// (also in the frame turned upside down: some devices hand the copy over that way, and then `frame` is turned
+        /// in place), warp the art rectangle to an N x N texture and white-balance it. Null when the 4 points do not
+        /// make a page. `refined` false = no marker was found and the expected points were used as they are.
+        /// Pure, so tests/vision checks the colours it returns.
+        /// </summary>
+        public static Color32[] ReadPage(Color32[] frame, int W, int H, Vector2[] expected, Vector2[] tplMarkers, Rect art, int N,
+                                         out bool refined, out bool flipped, out Vector2[] used)
+        {
+            flipped = false;
+            float markerPx = Vector2.Distance(expected[0], expected[1]) / Mathf.Max(1, tplMarkers[1].x - tplMarkers[0].x) * 64;
+            float radius = Mathf.Max(16, markerPx * 1.5f);
+            var pts = RefineMarkers(frame, W, H, expected, radius);
+            if (pts == null)
+            {
+                var fl = new Vector2[4];
+                for (int i = 0; i < 4; i++) fl[i] = new Vector2(expected[i].x, H - 1 - expected[i].y);
+                var f = RefineMarkers(frame, W, H, fl, radius);
+                if (f != null) { for (int i = 0; i < 4; i++) f[i].y = H - 1 - f[i].y; FlipRows(frame, W, H); pts = f; flipped = true; }
+            }
+            refined = pts != null; used = pts ?? expected;
+            var Hm = Homography(tplMarkers, used);
+            if (Hm == null) return null;
+            var px = WarpArt(frame, W, H, Hm, art, N);
+            WhiteBalance(px);
+            return px;
+        }
+
+        public static void FlipRows(Color32[] px, int W, int H)
+        {
+            var row = new Color32[W];
+            for (int y = 0; y < H / 2; y++)
+            {
+                System.Array.Copy(px, y * W, row, 0, W); System.Array.Copy(px, (H - 1 - y) * W, px, y * W, W); System.Array.Copy(row, 0, px, (H - 1 - y) * W, W);
+            }
+        }
+
         public static Vector2 Apply(double[] H, double x, double y)
         {
             double w = H[6] * x + H[7] * y + H[8];
@@ -99,7 +137,9 @@ namespace DoodLive
                 if (bx0 == 0 || by0 == 0 || bx1 == w - 1 || by1 == h - 1) continue; // cut by the window
                 int bw = bx1 - bx0 + 1, bh = by1 - by0 + 1;
                 float fill = (float)a / (bw * bh), asp = (float)bw / bh;
-                if (fill < 0.6f || asp < 0.5f || asp > 2f) continue;
+                // 0.45: a square marker turned 45 degrees fills only half of its bounding box (0.6 dropped every sheet held
+                // at an angle: tests/vision "page", 2026-12-01)
+                if (fill < 0.45f || asp < 0.5f || asp > 2f) continue;
                 float score = a * fill;
                 if (score > bestScore) { bestScore = score; best = new Vector2(x0 + (float)(sx / a), y0 + (float)(sy / a)); }
             }

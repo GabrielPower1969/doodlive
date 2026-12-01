@@ -10,6 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 200
 R = random.Random(int(sys.argv[3]) if len(sys.argv) > 3 else 7)
+COLOUR = len(sys.argv) > 4 and sys.argv[4] == "colour"   # also <n>.ppm (the colour frame) and <n>.art.ppm (what the art should read as)
 MARK = [(62, 225), (1178, 225), (1178, 1568), (62, 1568)]
 T = "unity/Assets/DoodLive/Tracking/"
 SHEETS = [("doodlive-angel-A4", T + "doodlive-angel-A4.png"), ("fiery-p1", T + "fiery-p1.png"), ("fiery-p2", T + "fiery-p2.png"),
@@ -85,6 +86,12 @@ for n in range(N):
         mask = Image.new("L", (1240, 1754), 255).transform((W, H), Image.PERSPECTIVE, coeffs(corners, dst), Image.BILINEAR)
         bg.paste(warped, (0, 0), mask)
         entry["sheet"] = name; entry["markers"] = [proj(x, y) for x, y in MARK]
+        if COLOUR:
+            art = sheet.crop((120, 283, 1120, 1510)).resize((64, 64), Image.BOX)
+            (OUT / f"{n}.art.ppm").write_bytes(b"P6 64 64 255\n" + art.tobytes())
+    if COLOUR:
+        c = np.asarray(bg.filter(ImageFilter.GaussianBlur(0.6)), float) * R.uniform(0.8, 1.0) + np.random.default_rng(n).normal(0, 3, (H, W, 3))
+        (OUT / f"{n}.ppm").write_bytes(f"P6 {W} {H} 255\n".encode() + c.clip(0, 255).astype(np.uint8).tobytes())
     g = bg.convert("L")
     # lighting gradient, blur, noise
     grad = np.linspace(R.uniform(0.6, 1.0), R.uniform(0.6, 1.0), W)[None, :] * np.linspace(R.uniform(0.7, 1.0), R.uniform(0.7, 1.0), H)[:, None]

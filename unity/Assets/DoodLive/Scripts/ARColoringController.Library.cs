@@ -21,11 +21,14 @@ namespace DoodLive
         float libScroll, libScrollMax, libPressY, libPressScroll, libVel; bool libDragged, libPressing;
         int startShot;                        // the shot the next story start jumps to (0: the beginning)
         readonly Dictionary<string, Texture2D> covers = new Dictionary<string, Texture2D>();
-        readonly Dictionary<string, GUIStyle> libStyles = new Dictionary<string, GUIStyle>();
+        readonly Dictionary<(string, int, int, TextAnchor, bool), GUIStyle> libStyles = new Dictionary<(string, int, int, TextAnchor, bool), GUIStyle>();
         GUIStyle frameBox;   // 9-slice rounded rect: crisp corners at any size
 
-        static readonly Color Wood = new Color32(0xB9, 0x80, 0x4E, 0xFF), WoodDark = new Color32(0x8A, 0x5A, 0x3B, 0xFF),
-                              Mat = new Color32(0xFF, 0xF8, 0xE8, 0xFF);
+        // gilt picture frames since the old-book look (2026-12-01); the names are from the wooden ones
+        static readonly Color Wood = new Color32(0xC9, 0xA1, 0x4A, 0xFF), WoodDark = new Color32(0x8A, 0x64, 0x20, 0xFF),
+                              Mat = new Color32(0xFB, 0xF5, 0xE4, 0xFF);
+        // words standing on the leather (the shelf is the book's cover since 2026-12-01: dark ground, light words)
+        static readonly Color OnLeather = new Color32(0xFB, 0xF3, 0xDE, 0xFF), OnLeatherSoft = new Color32(0xE8, 0xC9, 0x7A, 0xFF);
 
         void LoadLibrary()
         {
@@ -121,7 +124,7 @@ namespace DoodLive
         GUIStyle LSL(string lang, float size, Color c, TextAnchor a = TextAnchor.MiddleLeft, bool display = false)
         {
             if (lang == "ar" && a == TextAnchor.MiddleLeft) a = TextAnchor.MiddleRight;   // right to left
-            string k = $"{lang}{size:0.0}{c}{a}{display}";
+            Color32 c32 = c; var k = (lang, Mathf.RoundToInt(size * 4), c32.r << 24 | c32.g << 16 | c32.b << 8 | c32.a, a, display);   // no string built per label per frame (it was the shelf's main garbage)
             if (!libStyles.TryGetValue(k, out var s)) libStyles[k] = s = Text(display && L10n.Script(lang) == "latin" ? fDisplay : FontOf(lang), size, c, a, true);
             return s;
         }
@@ -133,7 +136,7 @@ namespace DoodLive
             if (frameBox == null) frameBox = Box(RoundRect(64, 14, Color.white, Color.white, 0), 20);
             var m = GUI.matrix; if (tilt != 0) GUIUtility.RotateAroundPivot(tilt, r.center);
             float b = Mathf.Max(4, r.width * 0.045f);
-            FrameBox(new Rect(r.x + u * 0.08f, r.y + u * 0.14f, r.width, r.height), DesignTokens.Ink, 0.18f);   // shadow
+            FrameBox(new Rect(r.x + u * 0.08f, r.y + u * 0.14f, r.width, r.height), Color.black, 0.45f);   // shadow
             FrameBox(r, WoodDark, 1);
             FrameBox(new Rect(r.x + b * 0.4f, r.y + b * 0.4f, r.width - b * 0.8f, r.height - b * 0.8f), Wood, 1);
             var mat = new Rect(r.x + b, r.y + b, r.width - 2 * b, r.height - 2 * b);
@@ -180,7 +183,9 @@ namespace DoodLive
         {
             if (books == null) LoadLibrary();
             GUI.color = new Color(1, 1, 1, alpha);
-            Tinted(white, new Rect(0, 0, w, h), DesignTokens.Paper);
+            bool page = libOpen != null && Book(libOpen) != null;   // an open book: a parchment page; the shelf: the leather cover
+            if (page) Tiled(parchment, new Rect(0, 0, w, h), Mathf.Min(w, h) * 0.9f, DesignTokens.Paper);
+            else Tiled(leather, new Rect(0, 0, w, h), Mathf.Min(w, h) * 0.8f, Leather);
             if (libOpen != null && Book(libOpen) is LibBook ob) BookPage(ob, w, h, top, bottom, edge, chip, land);
             else Shelf(w, h, top, bottom, edge, chip, land);
             SheetNoteGUI(w, h, bottom);   // saved / hold-hint note (ARColoringController.SheetActions.cs)
@@ -200,7 +205,10 @@ namespace DoodLive
             float pad = u * 0.55f, x0 = pad, x1 = w - pad;
             float y = top + edge;
             // header: logo + language switch (the lock chip is drawn by the chips block, top right)
-            Logo(new Rect(x0 - u * 0.3f, y - u * 0.05f, u * 4.6f, chip));
+            // the cover: a leather band under the status bar with a gilt rule; the name is stamped on it
+            float bandH = y + chip + u * 0.22f, chipsX = w - edge - chip - u * 0.3f - u * 2.6f - (HowtoSeen ? u * 0.25f + chip * 0.8f : 0);
+            Tinted(white, new Rect(0, bandH, w, Mathf.Max(2, u * 0.05f)), Wood); Tinted(white, new Rect(0, bandH + Mathf.Max(2, u * 0.05f), w, 1), WoodDark);
+            Logo(new Rect(x0, y, chipsX - x0 - u * 0.3f, chip));
             LangChip(new Rect(w - edge - chip - u * 0.3f - u * 2.6f, y + chip * 0.1f, u * 2.6f, chip * 0.8f));
             if (HowtoSeen) HowtoChip(new Rect(w - edge - chip - u * 0.3f - u * 2.6f - u * 0.25f - chip * 0.8f, y + chip * 0.1f, chip * 0.8f, chip * 0.8f));   // "?" = how to play
             y += chip + u * 0.35f;
@@ -213,10 +221,10 @@ namespace DoodLive
             // greeting, both languages
             if (Pair)
             {
-                GUI.Label(new Rect(x0, cy, x1 - x0, u * 0.8f), "今天想读哪个故事？", LS(true, u * 0.62f, DesignTokens.Ink));
-                GUI.Label(new Rect(x0, cy + u * 0.72f, x1 - x0, u * 0.6f), "Which story shall we read today?", LS(false, u * 0.4f, DesignTokens.InkSoft));
+                GUI.Label(new Rect(x0, cy, x1 - x0, u * 0.8f), "今天想读哪个故事？", LS(true, u * 0.62f, OnLeather));
+                GUI.Label(new Rect(x0, cy + u * 0.72f, x1 - x0, u * 0.6f), "Which story shall we read today?", LS(false, u * 0.4f, OnLeatherSoft));
             }
-            else GUI.Label(new Rect(x0, cy + u * 0.2f, x1 - x0, u * 0.9f), L10n.T("libGreeting"), LSC(u * 0.55f, DesignTokens.Ink));
+            else GUI.Label(new Rect(x0, cy + u * 0.2f, x1 - x0, u * 0.9f), L10n.T("libGreeting"), LSC(u * 0.55f, OnLeather));
             cy += u * 1.6f;
 
             // how to play (first run only; afterwards the "?" chip): ARColoringController.Howto.cs
@@ -250,7 +258,7 @@ namespace DoodLive
             }
 
             // the bookshelf
-            BiKey(new Rect(x0, cy, x1 - x0, u * 0.7f), "libShelf", u * 0.5f, DesignTokens.Ink);
+            BiKey(new Rect(x0, cy, x1 - x0, u * 0.7f), "libShelf", u * 0.5f, OnLeatherSoft);
             cy += u * 0.95f;
             int cols = land ? 4 : 2; float gap = u * 0.55f, bw = (x1 - x0 - gap * (cols - 1)) / cols;
             if (land) bw = Mathf.Min(bw, view.height * 0.62f * 3f / 4f);   // landscape: a whole row of covers in view
@@ -259,7 +267,7 @@ namespace DoodLive
             {
                 float py = cy + r0 * (bh + u * 2.2f) + bh;
                 var plank = new Rect(x0 - u * 0.3f, py - u * 0.12f, x1 - x0 + u * 0.6f, u * 0.3f);
-                Tinted(white, new Rect(plank.x, plank.yMax, plank.width, u * 0.12f), DesignTokens.Ink, 0.12f);
+                Tinted(white, new Rect(plank.x, plank.yMax, plank.width, u * 0.12f), Color.black, 0.4f);
                 Tinted(white, plank, Wood); Tinted(white, new Rect(plank.x, plank.y, plank.width, u * 0.07f), Mat, 0.45f);
             }
             for (int i = 0; i < books.Length; i++)
@@ -267,6 +275,7 @@ namespace DoodLive
                 var b = books[i]; int c = i % cols, r = i / cols;
                 float bx = gx + c * (bw + gap), by = cy + r * (bh + u * 2.2f);
                 var cover = new Rect(bx, by, bw, bh);
+                if (by > view.height + u || by + bh + u * 2.2f < -u) continue;   // off the screen: not drawn
                 FramedCover(new Rect(cover.x, cover.y - u * 0.15f, cover.width, cover.height), b.id, (i % 2 == 0 ? -1f : 1f));
                 // mark: new / finished / reading
                 float bs = u * 1.05f;
@@ -274,10 +283,10 @@ namespace DoodLive
                 else if (Done(b.id)) { Chip(new Rect(cover.xMax - bs * 0.8f, cover.y - bs * 0.3f, bs, bs), Icon("check"), DesignTokens.Ok, 0.55f, false); }
                 if (Pair)
                 {
-                    GUI.Label(new Rect(bx, by + bh + u * 0.2f, bw, u * 0.7f), b.zh, LS(true, u * 0.52f, DesignTokens.Ink, TextAnchor.MiddleCenter));
-                    GUI.Label(new Rect(bx, by + bh + u * 0.82f, bw, u * 0.5f), b.en, LS(false, u * 0.36f, DesignTokens.InkSoft, TextAnchor.MiddleCenter));
+                    GUI.Label(new Rect(bx, by + bh + u * 0.2f, bw, u * 0.7f), b.zh, LS(true, u * 0.52f, OnLeather, TextAnchor.MiddleCenter));
+                    GUI.Label(new Rect(bx, by + bh + u * 0.82f, bw, u * 0.5f), b.en, LS(false, u * 0.36f, OnLeatherSoft, TextAnchor.MiddleCenter));
                 }
-                else GUI.Label(new Rect(bx - u * 0.2f, by + bh + u * 0.15f, bw + u * 0.4f, u * 1.2f), BookTitle(b), LSC(u * 0.4f, DesignTokens.Ink, TextAnchor.MiddleCenter));
+                else GUI.Label(new Rect(bx - u * 0.2f, by + bh + u * 0.15f, bw + u * 0.4f, u * 1.2f), BookTitle(b), LSC(u * 0.4f, OnLeather, TextAnchor.MiddleCenter));
                 int n = b.shots != null ? b.shots.Length : 0, s = ShotOf(b.id);
                 if (n > 0 && Opened(b.id) && s > 0) Bar(new Rect(bx + bw * 0.2f, by + bh + u * 1.42f, bw * 0.6f, u * 0.18f), (s + 0.5f) / n, DesignTokens.Leaf);
                 if (Tap(GUI.Button(new Rect(bx, by, bw, bh + u * 1.4f), GUIContent.none, GUIStyle.none))) { Cue(cueClick); libOpen = b.id; }
@@ -288,8 +297,8 @@ namespace DoodLive
             libScrollMax = Mathf.Max(0, cy + libScroll - view.height + u * 0.4f);
 
             // always-in-reach scan button, on a paper strip so the shelf scrolls under it
-            Tinted(white, new Rect(0, h - footer + u * 0.2f, w, footer), DesignTokens.Paper);
-            Tinted(white, new Rect(0, h - footer + u * 0.2f, w, 2), DesignTokens.Ink, 0.12f);
+            Tiled(leather, new Rect(0, h - footer + u * 0.2f, w, footer), Mathf.Min(w, h) * 0.8f, Leather);
+            Tinted(white, new Rect(0, h - footer + u * 0.2f, w, Mathf.Max(2, u * 0.05f)), Wood);
             var sb = new Rect(x0, h - bottom - scanH - u * 0.45f, x1 - x0, scanH);
             if (Tap(PaperButton(sb, "", boxSun, txtTag))) { Cue(cueClick); startShot = 0; Go(State.Permission); }
             float ic = scanH * 0.62f; GUI.DrawTexture(new Rect(sb.x + u * 0.5f, sb.y + (scanH - ic) / 2, ic, ic), Icon("camera"), ScaleMode.ScaleToFit);
@@ -299,7 +308,7 @@ namespace DoodLive
                 GUI.Label(new Rect(sb.x + u * 0.5f + ic + u * 0.3f, sb.y + scanH * 0.5f, sb.width - ic - u, scanH * 0.42f), "Scan my colouring", LS(false, u * 0.36f, DesignTokens.Ink));
             }
             else GUI.Label(new Rect(sb.x + u * 0.5f + ic + u * 0.3f, sb.y, sb.width - ic - u, scanH), L10n.T("libScan"), LSC(u * 0.48f, DesignTokens.Ink));
-            if (statusKey == "noPerm" || statusKey == "noAR") GUI.Label(new Rect(u, sb.y - u * 1.1f, w - 2 * u, u), L10n.T(statusKey), T(false));
+            if (statusKey == "noPerm" || statusKey == "noAR") GUI.Label(new Rect(u, sb.y - u * 1.1f, w - 2 * u, u), L10n.T(statusKey), LSC(u * 0.4f, OnLeather, TextAnchor.MiddleCenter));
         }
 
         void BookPage(LibBook b, float w, float h, float top, float bottom, float edge, float chip, bool land)

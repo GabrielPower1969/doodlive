@@ -6,20 +6,20 @@ namespace DoodLive
     /// <summary>Paper & Crayon tokens, same values as web/tokens.css.</summary>
     public static class DesignTokens
     {
-        public static readonly Color Paper = new Color32(251, 245, 230, 255);
-        public static readonly Color PaperShade = new Color32(241, 230, 204, 255);
-        public static readonly Color PaperDeep = new Color32(228, 211, 174, 255);
-        public static readonly Color Ink = new Color32(43, 33, 24, 255);
-        public static readonly Color InkSoft = new Color32(107, 91, 74, 255);
-        public static readonly Color Red = new Color32(232, 85, 61, 255);
-        public static readonly Color Orange = new Color32(245, 154, 47, 255);
-        public static readonly Color Sun = new Color32(255, 201, 60, 255);
-        public static readonly Color Leaf = new Color32(77, 179, 122, 255);
-        public static readonly Color Sky = new Color32(75, 163, 227, 255);
-        public static readonly Color Pink = new Color32(244, 154, 193, 255);
-        public static readonly Color Grape = new Color32(138, 111, 209, 255);
-        public static readonly Color Gold = new Color32(227, 176, 75, 255);
-        public static readonly Color Ok = new Color32(63, 179, 107, 255);
+        public static readonly Color Paper = new Color32(251, 243, 222, 255);
+        public static readonly Color PaperShade = new Color32(242, 227, 189, 255);
+        public static readonly Color PaperDeep = new Color32(228, 201, 140, 255);
+        public static readonly Color Ink = new Color32(14, 26, 51, 255);
+        public static readonly Color InkSoft = new Color32(94, 60, 18, 255);
+        public static readonly Color Red = new Color32(179, 54, 30, 255);
+        public static readonly Color Orange = new Color32(210, 119, 31, 255);
+        public static readonly Color Sun = new Color32(232, 181, 62, 255);
+        public static readonly Color Leaf = new Color32(46, 125, 79, 255);
+        public static readonly Color Sky = new Color32(31, 78, 154, 255);
+        public static readonly Color Pink = new Color32(199, 110, 134, 255);
+        public static readonly Color Grape = new Color32(94, 60, 155, 255);
+        public static readonly Color Gold = new Color32(232, 181, 62, 255);
+        public static readonly Color Ok = new Color32(46, 125, 79, 255);
         public const float Stroke = 3f;
         public const float Lip = 5f;
         public const float LipPressed = 2f;

@@ -100,6 +100,19 @@ namespace DoodLive
         void Start()
         {
             Debug.Log($"DoodLive build {Fingerprint}");          // scripts/install-apk.sh greps this line
+            // Unity's phone default is 30 fps: measured 30.2 on the A53 with the main thread at 18 % (2026-12-01), which the
+            // owner felt as "卡". Films run at 60; during AR, ARFoundation matches the camera's rate on its own.
+            // The shelf scrolls at the screen's own rate (120 on a ProMotion iPhone or a Pixel 8; owner 2026-12-01: 滑动掉帧,
+            // 不是最高刷新率); stories and AR stay at 60 (heat, battery), see Update.
+            QualitySettings.vSyncCount = 0; Application.targetFrameRate = 60;
+            screenHz = Mathf.Clamp(Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value), 60, 120);
+            useGUILayout = false;   // every control is placed by hand: without this Unity runs all of OnGUI a second time per frame for a layout it never uses
+            gameObject.AddComponent<FrameStats>();
+            // iPhone only: the fix reads the gravity sensor in portrait-natural axes, which a landscape-natural tablet does not use
+            if (Application.platform == RuntimePlatform.IPhonePlayer) arCamera.gameObject.AddComponent<CameraRollFix>().session = session;
+            // iPhone: ARKit needs each reference image's printed size and trusts it, so a sheet printed smaller than A4
+            // landed far away, huge and turned (owner's test, 2026-12-01). The corner markers measure the sheet instead.
+            if (Application.platform == RuntimePlatform.IPhonePlayer) { noImages = true; if (trackedImages) trackedImages.enabled = false; }
             tpl = Template.Load();
             pageTex = new Texture2D(TexSize, TexSize, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, name = "ScannedPage" };
             holder = new GameObject("AngelHolder").transform;
@@ -122,6 +135,7 @@ namespace DoodLive
             // QA: `--es lang fr` starts in that language (screenshots of every language without tapping the picker)
             var argLang = Platform.Native.Args.Get("lang"); if (!string.IsNullOrEmpty(argLang)) L10n.Lang = argLang;
             // QA / demo videos: `--es film 1` plays shelf books as a film (no camera), `--es film 0` back to AR on the table
+            PlayerPrefs.DeleteKey("demoFilm");   // the remembered film choice of older builds
             var argFilm = Platform.Native.Args.Get("film"); if (!string.IsNullOrEmpty(argFilm)) PreferFilm = argFilm == "1" || argFilm == "true";
             Debug.Log($"DoodLive platform {Platform.Native.Name}, language {L10n.Lang}");
             if (!string.IsNullOrEmpty(autoDemo)) StartCoroutine(AutoDemo(autoDemo));
@@ -191,6 +205,7 @@ namespace DoodLive
         // A sheet seen now: the markers first (their title-band read tells the sheets apart), else ARCore image tracking.
         // ARCore matches the whole page, and every sheet shares the same frame and corner markers, so a coloured page
         // was read as the most detailed reference (the coloured Gabriel sample) - LESSONS 2026-11-18.
+        int screenHz = 60;
         SheetTarget imageSheet;
         bool noImages;   // diagnostics flag: image tracking stays off
         SheetTarget Sheet()
@@ -209,6 +224,9 @@ namespace DoodLive
         void Update()
         {
             float dt = Time.deltaTime; stateT += dt;
+            int hz = state == State.Home && !howtoOpen && !(session && session.enabled) ? screenHz : 60;
+            if (Application.targetFrameRate != hz) Application.targetFrameRate = hz;
+            FrameStats.Tag = state.ToString();
             TickAudio(dt);
             if (dgMode && active != null)
             {   // the play holds while the app is away, the sheet is lost or the grown-ups panel is open
@@ -297,8 +315,8 @@ namespace DoodLive
             capturing = true;
             yield return new WaitForEndOfFrame();
             int W = Screen.width, H = Screen.height;
-            var rt = RenderTexture.GetTemporary(W, H, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-            Graphics.Blit(null, rt, cameraBackground.material);
+            var rt = RenderTexture.GetTemporary(W, H, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);   // depth: the ARKit shader writes SV_Depth
+            CameraFrame.Into(rt, cameraBackground, arCamera);
             var frameTex = new Texture2D(W, H, TextureFormat.RGBA32, false);
             var prev = RenderTexture.active; RenderTexture.active = rt;
             frameTex.ReadPixels(new Rect(0, 0, W, H), 0, 0, false);
@@ -308,23 +326,12 @@ namespace DoodLive
             var expected = new Vector2[4];
             if (sheet.ScreenMarkers != null) System.Array.Copy(sheet.ScreenMarkers, expected, 4);   // marker path: measured, way up known
             else for (int i = 0; i < 4; i++) { var s = arCamera.WorldToScreenPoint(sheet.transform.TransformPoint(PageToLocal(sheet, tpl.markers[i]))); expected[i] = new Vector2(s.x, s.y); }
-            float markerPx = Vector2.Distance(expected[0], expected[1]) / Mathf.Max(1, tpl.markers[1].x - tpl.markers[0].x) * 64;
-            float radius = Mathf.Max(16, markerPx * 1.5f);
-            var pts = PageWarp.RefineMarkers(frame, W, H, expected, radius);
-            if (pts == null)
-            {
-                var flipped = new Vector2[4];
-                for (int i = 0; i < 4; i++) flipped[i] = new Vector2(expected[i].x, H - 1 - expected[i].y);
-                var f = PageWarp.RefineMarkers(frame, W, H, flipped, radius);
-                if (f != null) { for (int i = 0; i < 4; i++) f[i].y = H - 1 - f[i].y; FlipRows(frame, W, H); pts = f; }
-            }
-            bool refined = pts != null; if (!refined) pts = expected;
-            Debug.Log($"DoodLive capture {W}x{H} markers refined={refined}");
-            var Hm = PageWarp.Homography(tpl.markers, pts);
-            if (Hm == null) { capturing = false; lockedFor = 0; Go(State.ScanSearch); yield break; }
-            rawPx = PageWarp.WarpArt(frame, W, H, Hm, tpl.art, TexSize);
-            PageWarp.WhiteBalance(rawPx);
+            DebugDump.Image("capture-frame", frame, W, H);
+            rawPx = PageWarp.ReadPage(frame, W, H, expected, tpl.markers, tpl.art, TexSize, out bool refined, out bool flipped, out var pts);
+            Debug.Log($"DoodLive capture {W}x{H} {Screen.orientation} path={(sheet.Image ? "image" : "markers")} size={sheet.size} copy method {CameraFrame.Method} refined={refined} flipped={flipped} finderFlipY={SheetFinder.FlipY} expected={expected[0]} {expected[1]} {expected[2]} {expected[3]} used={pts[0]} {pts[1]} {pts[2]} {pts[3]}");
+            if (rawPx == null) { capturing = false; lockedFor = 0; Go(State.ScanSearch); yield break; }
             cleanPx = PageWarp.EraseLines(rawPx, TexSize, TexSize);
+            DebugDump.Image("capture-page", rawPx, TexSize, TexSize);
             active = PlayerForSheet(sheet.Name);
             dgMode = active != null;
             Debug.Log($"DoodLive sheet '{sheet.Name}' ({(sheet.Image ? "image" : "markers")}) -> {(dgMode ? active.StoryId : "angel")}");
@@ -334,15 +341,6 @@ namespace DoodLive
             capturing = false;
             statusKey = "recognised";
             Go(State.Reveal);
-        }
-
-        static void FlipRows(Color32[] px, int W, int H)
-        {
-            var row = new Color32[W];
-            for (int y = 0; y < H / 2; y++)
-            {
-                System.Array.Copy(px, y * W, row, 0, W); System.Array.Copy(px, (H - 1 - y) * W, px, y * W, W); System.Array.Copy(row, 0, px, (H - 1 - y) * W, W);
-            }
         }
 
         Vector3 PageToLocal(SheetTarget sheet, Vector2 px)
