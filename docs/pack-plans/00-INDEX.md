@@ -13,6 +13,7 @@ Production plans for new story packs, written so that a cheaper model can execut
 | The King Who Serves (`lastsupper`) | `docs/lastsupper/` | stages 1-6 done 2026-11-18 (check.py 0 FAIL); stage 7 device next, see PLAN.md |
 | He Is Risen! (`risen`) | `docs/risen/` | stages 1-6 done 2026-11-18 (check.py 0 FAIL); stage 7 device next, see PLAN.md |
 | Saul Sees the Light! (`saul`) | `docs/saul/` | stage 1 done 2026-11-18 (story, design, contract; 13 shots, 42 lines, 243 s estimate); waiting for Gate 1 |
+| The First Christmas (`nativity`) | `docs/nativity/` | stages 1-7 done 2026-12-02 overnight: David-body cast, whole-page ground, check.py 0 FAIL, demo on the A53; Gates 1-2 decided by the lead, owner to countersign |
 
 ## Files in this folder (shared by every pack)
 

@@ -202,6 +202,12 @@ namespace DoodLive
                 { "dg_zacchaeus", "撒该" },
                 { "dg_zacchaeus_seller1", "卖饼的大叔" },
                 { "dg_zacchaeus_seller2", "种田的大叔" },
+                { "dg_nativity_gabriel", "天使" },
+                { "dg_mary", "马利亚" },
+                { "dg_nativity_joseph", "约瑟" },
+                { "dg_shepherd", "牧羊人" },
+                { "dg_magus", "东方博士" },
+                { "dg_baby", "婴孩耶稣" },
             } },
             { "en", new Dictionary<string, string>
             {
@@ -394,6 +400,12 @@ namespace DoodLive
                 { "dg_zacchaeus", "Zacchaeus" },
                 { "dg_zacchaeus_seller1", "The baker" },
                 { "dg_zacchaeus_seller2", "The farmer" },
+                { "dg_nativity_gabriel", "The angel" },
+                { "dg_mary", "Mary" },
+                { "dg_nativity_joseph", "Joseph" },
+                { "dg_shepherd", "The shepherd" },
+                { "dg_magus", "The wise man" },
+                { "dg_baby", "Baby Jesus" },
             } },
             { "fr", new Dictionary<string, string>
             {
@@ -586,6 +598,12 @@ namespace DoodLive
                 { "dg_zacchaeus", "Zachée" },
                 { "dg_zacchaeus_seller1", "Le boulanger" },
                 { "dg_zacchaeus_seller2", "Le fermier" },
+                { "dg_nativity_gabriel", "The angel" },
+                { "dg_mary", "Mary" },
+                { "dg_nativity_joseph", "Joseph" },
+                { "dg_shepherd", "The shepherd" },
+                { "dg_magus", "The wise man" },
+                { "dg_baby", "Baby Jesus" },
             } },
             { "de", new Dictionary<string, string>
             {
@@ -778,6 +796,12 @@ namespace DoodLive
                 { "dg_zacchaeus", "Zachäus" },
                 { "dg_zacchaeus_seller1", "Der Bäcker" },
                 { "dg_zacchaeus_seller2", "Der Bauer" },
+                { "dg_nativity_gabriel", "The angel" },
+                { "dg_mary", "Mary" },
+                { "dg_nativity_joseph", "Joseph" },
+                { "dg_shepherd", "The shepherd" },
+                { "dg_magus", "The wise man" },
+                { "dg_baby", "Baby Jesus" },
             } },
             { "ja", new Dictionary<string, string>
             {
@@ -970,6 +994,12 @@ namespace DoodLive
                 { "dg_zacchaeus", "ザアカイ" },
                 { "dg_zacchaeus_seller1", "パン屋さん" },
                 { "dg_zacchaeus_seller2", "農家のおじさん" },
+                { "dg_nativity_gabriel", "The angel" },
+                { "dg_mary", "Mary" },
+                { "dg_nativity_joseph", "Joseph" },
+                { "dg_shepherd", "The shepherd" },
+                { "dg_magus", "The wise man" },
+                { "dg_baby", "Baby Jesus" },
             } },
             { "es", new Dictionary<string, string>
             {
@@ -1162,6 +1192,12 @@ namespace DoodLive
                 { "dg_zacchaeus", "Zaqueo" },
                 { "dg_zacchaeus_seller1", "El panadero" },
                 { "dg_zacchaeus_seller2", "El granjero" },
+                { "dg_nativity_gabriel", "The angel" },
+                { "dg_mary", "Mary" },
+                { "dg_nativity_joseph", "Joseph" },
+                { "dg_shepherd", "The shepherd" },
+                { "dg_magus", "The wise man" },
+                { "dg_baby", "Baby Jesus" },
             } },
             { "ar", new Dictionary<string, string>
             {
@@ -1354,6 +1390,12 @@ namespace DoodLive
                 { "dg_zacchaeus", "زكا" },
                 { "dg_zacchaeus_seller1", "الخبّاز" },
                 { "dg_zacchaeus_seller2", "المزارع" },
+                { "dg_nativity_gabriel", "The angel" },
+                { "dg_mary", "Mary" },
+                { "dg_nativity_joseph", "Joseph" },
+                { "dg_shepherd", "The shepherd" },
+                { "dg_magus", "The wise man" },
+                { "dg_baby", "Baby Jesus" },
             } },
             { "pt", new Dictionary<string, string>
             {
@@ -1546,6 +1588,12 @@ namespace DoodLive
                 { "dg_zacchaeus", "Zaqueu" },
                 { "dg_zacchaeus_seller1", "O padeiro" },
                 { "dg_zacchaeus_seller2", "O agricultor" },
+                { "dg_nativity_gabriel", "The angel" },
+                { "dg_mary", "Mary" },
+                { "dg_nativity_joseph", "Joseph" },
+                { "dg_shepherd", "The shepherd" },
+                { "dg_magus", "The wise man" },
+                { "dg_baby", "Baby Jesus" },
             } },
             { "yue", new Dictionary<string, string>
             {
@@ -1738,6 +1786,12 @@ namespace DoodLive
                 { "dg_zacchaeus", "撒該" },
                 { "dg_zacchaeus_seller1", "賣餅嘅阿叔" },
                 { "dg_zacchaeus_seller2", "耕田嘅阿叔" },
+                { "dg_nativity_gabriel", "天使" },
+                { "dg_mary", "马利亚" },
+                { "dg_nativity_joseph", "约瑟" },
+                { "dg_shepherd", "牧羊人" },
+                { "dg_magus", "东方博士" },
+                { "dg_baby", "婴孩耶稣" },
             } },
         };
         public static readonly string[] Langs = { "zh", "en", "fr", "de", "ja", "es", "ar", "pt", "yue" };

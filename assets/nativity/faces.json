@@ -1,0 +1,77 @@
+{
+ "_doc": "Face decal per clip (docs/nativity/CONTRACT.md §4; pipeline/nt_characters.py CLIP_EXPRESSION). Integration-owned; read by tools/story/pack.py. StorySetup loads docs/nativity/design/faces/<cast id>_<face>.png. gabriel = pack #0's faces.",
+ "gabriel": {
+  "default": "smile",
+  "clips": {
+   "idle": "smile",
+   "hover": "calm",
+   "fly_down": "calm",
+   "fold_wings": "smile",
+   "walk": "smile",
+   "kneel_down": "kind",
+   "kneel_talk": "talk",
+   "stand_up": "smile",
+   "talk": "talk",
+   "point_up": "joy",
+   "raise_trumpet": "announce",
+   "blow_trumpet": "blow",
+   "spread_wings": "joy",
+   "bless": "kind",
+   "wave": "wink",
+   "fly_up": "joy"
+  }
+ },
+ "mary": {
+  "default": "smile",
+  "clips": {
+   "idle": "smile",
+   "walk": "smile",
+   "talk": "talk",
+   "surprised": "surprised",
+   "accept": "humble",
+   "kneel": "love",
+   "kneel_talk": "talk"
+  }
+ },
+ "joseph": {
+  "default": "kind",
+  "clips": {
+   "idle": "kind",
+   "walk": "kind",
+   "talk": "talk",
+   "sleep": "sleep",
+   "wake": "wow",
+   "point": "smile",
+   "wave": "smile"
+  }
+ },
+ "shepherd": {
+  "default": "smile",
+  "clips": {
+   "idle": "smile",
+   "sit": "smile",
+   "cower": "wow",
+   "talk": "talk",
+   "run": "joy",
+   "kneel": "joy",
+   "cheer": "joy"
+  }
+ },
+ "magus": {
+  "default": "kind",
+  "clips": {
+   "idle": "kind",
+   "walk": "kind",
+   "point": "wonder",
+   "kneel_give": "kind"
+  }
+ },
+ "baby": {
+  "default": "sleep",
+  "clips": {
+   "idle": "sleep",
+   "sleep": "sleep",
+   "wiggle": "awake"
+  }
+ }
+}

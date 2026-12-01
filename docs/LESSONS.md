@@ -470,3 +470,29 @@ Mark how sure we are: **confirmed** (reproduced/fixed here) or **suspected** (li
   done (L51 said this already; nobody rendered the back *after* the eraser). A new palette may use dark hair again.
 - **Not checked:** a real photographed colouring with black crayon; crayon that crosses a line may now leave a
   short piece of the line.
+
+## 2026-12-02 — L55 · Narrow printed parts turned black or white after the line eraser (nativity)
+- **Symptom:** the look audit of the first David-body story pack: Joseph's cream headcloth rendered dark brown front and
+  back, open fingertips white, the shepherd's staff black, the wise man's crown black, sandal straps striped.
+- **Cause:** parts that are only a few pixels wide on the print (a headcloth strip beside the face, fingers, a 5 px
+  staff, a crown band) are all outline: the two printed lines merge, the merged ink is ≥ 7 px wide, so `LineMask`
+  (L54) keeps it as a painted dark fill; thinner bits are erased to the brightest neighbour (paper white). The front
+  projection then shows that, and `one_sided_uvs` anchors chosen before `lineart.png` existed can land on it too.
+- **Fix:** `pipeline/nt_characters.py` flat-part pass: listed parts take ONE texel of their region, the deepest pixel
+  of the region in the ID render (≥ 9 px at 2x from any edge), else of a named fallback region (the region then prints
+  as a detail line of the fallback); build twice, and again after the sheet (one_sided_uvs reads lineart.png).
+- **Prevention:** run the look audit (`tools/audit/`) with the line-erased demo texture before calling a character
+  done; a part narrower than ~2 printed lines + 2 px of paint must be flat or anchored.
+
+## 2026-12-02 — L56 · `face="stable"` turned actors to the page origin
+- **Cause:** a bare name that equals the set's root (`tl.set`) resolves to the root node, which sits at the page
+  origin, not at the building. **Fix:** face a named piece (`shed`, `manger`). **Prevention:** never use the set id as
+  a face / camera target.
+
+## 2026-12-02 — L57 · Two TTS models + Blender + Unity on the 16 GB Mac: swap 22 GB, disk down to 3.7 GB
+- **Symptom:** free space fell ~0.2 GB/min during the nativity night; the first voice run stalled for 22 min.
+- **Cause:** two Qwen3-TTS processes (this pack and another session, 8 GB + 6 GB) plus Blender and a Unity build; the
+  swap files live on the same APFS container as the data.
+- **Fix:** Tier A browser / npm caches cleared (logged), voices re-run with 1 take per line.
+- **Prevention:** one TTS job at a time across sessions; `sysctl vm.swapusage` and `df -h` before a Unity build; keep
+  ≥ 6 GB free. Recording two demos in a row with `record-demo.sh` overwrites the first (same file name): rename first.

@@ -1,0 +1,76 @@
+{
+ "_doc": "This pack's entries in the shared files; tools/story/merge_packs.py merges them (docs/STORY-KIT.md).",
+ "id": "nativity",
+ "registry": {
+  "id": "nativity",
+  "engine": "story",
+  "order": 18,
+  "title_zh": "耶稣降生",
+  "title_en": "The First Christmas",
+  "sheets": [
+   "nativity-A4",
+   "nativity-A4-demo"
+  ],
+  "cast": [
+   "gabriel",
+   "mary",
+   "joseph",
+   "shepherd",
+   "magus",
+   "baby"
+  ],
+  "paint": {
+   "gabriel": "gabriel_paint.png"
+  },
+  "set": "stable",
+  "version": 1,
+  "status": "beta"
+ },
+ "library": {
+  "id": "nativity",
+  "pinyin": "yē sū jiàng shēng",
+  "blurb_zh": "上帝派天使告诉马利亚，她要生一个男孩，起名叫耶稣。在伯利恒的马棚里，耶稣降生了，躺在马槽里。天使向牧羊人报喜，东方的博士跟着星星来，献上礼物。这就是第一个圣诞节！",
+  "blurb_en": "God sends an angel to tell Mary she will have a baby boy named Jesus. In a stable in Bethlehem Jesus is born and laid in a manger. Angels bring the good news to shepherds, and wise men follow a star with their gifts. This is the very first Christmas!",
+  "minutes": 4,
+  "after": "gabriel",
+  "cover": {
+   "video": "demo-nativity-zh-film-b6b1c29c-dirty.20261201-1215.mp4",
+   "t": 223.5,
+   "box": [
+    520,
+    1000,
+    1200
+   ]
+  }
+ },
+ "strings": {
+  "dg_nativity_gabriel": {
+   "zh": "天使",
+   "en": "The angel"
+  },
+  "dg_mary": {
+   "zh": "马利亚",
+   "en": "Mary"
+  },
+  "dg_nativity_joseph": {
+   "zh": "约瑟",
+   "en": "Joseph"
+  },
+  "dg_shepherd": {
+   "zh": "牧羊人",
+   "en": "The shepherd"
+  },
+  "dg_magus": {
+   "zh": "东方博士",
+   "en": "The wise man"
+  },
+  "dg_baby": {
+   "zh": "婴孩耶稣",
+   "en": "Baby Jesus"
+  }
+ },
+ "fx": {
+  "note": "The First Christmas: no new C#; existing FxDef ids only (docs/nativity/CONTRACT.md §8)",
+  "aliases": {}
+ }
+}

@@ -1,0 +1,972 @@
+{
+ "note": "regions.png pixel value = id (0 = paper), same pixels as lineart.png. Cast: rest pose, front orthographic (UV0 front projection at characters.<id>.sheetX/sheetY). char 'set': drawings of the set (design.json set.drawings; 'part' = drawing, 'nodes' = the set nodes that sample it). Parts with detailOf are printed as detail lines and take that region's colour (anchorUV).",
+ "ids": [
+  {
+   "id": 1,
+   "char": "mary",
+   "part": "face",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#ECB892"
+  },
+  {
+   "id": 2,
+   "char": "mary",
+   "part": "earR",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#ECB892"
+  },
+  {
+   "id": 3,
+   "char": "mary",
+   "part": "earL",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#ECB892"
+  },
+  {
+   "id": 4,
+   "char": "mary",
+   "part": "armL",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#ECB892"
+  },
+  {
+   "id": 5,
+   "char": "mary",
+   "part": "armL",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#ECB892"
+  },
+  {
+   "id": 6,
+   "char": "mary",
+   "part": "legL",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#ECB892"
+  },
+  {
+   "id": 7,
+   "char": "mary",
+   "part": "armR",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#ECB892"
+  },
+  {
+   "id": 8,
+   "char": "mary",
+   "part": "armR",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#ECB892"
+  },
+  {
+   "id": 9,
+   "char": "mary",
+   "part": "legR",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#ECB892"
+  },
+  {
+   "id": 10,
+   "char": "mary",
+   "part": "hair",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#6B4226"
+  },
+  {
+   "id": 11,
+   "char": "mary",
+   "part": "dress",
+   "piece": 0,
+   "region": "dress",
+   "hex": "#D98A7E"
+  },
+  {
+   "id": 12,
+   "char": "mary",
+   "part": "dress",
+   "piece": 1,
+   "region": "dress",
+   "hex": "#D98A7E"
+  },
+  {
+   "id": 13,
+   "char": "mary",
+   "part": "sash",
+   "piece": 0,
+   "region": "sash",
+   "hex": "#F2DFA6"
+  },
+  {
+   "id": 14,
+   "char": "mary",
+   "part": "veilCap",
+   "piece": 0,
+   "region": "veil",
+   "hex": "#4F7FC1"
+  },
+  {
+   "id": 15,
+   "char": "mary",
+   "part": "sandalL",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#A8693A"
+  },
+  {
+   "id": 16,
+   "char": "mary",
+   "part": "sandalStrapsL",
+   "piece": 1,
+   "region": "sandals",
+   "hex": "#A8693A"
+  },
+  {
+   "id": 17,
+   "char": "mary",
+   "part": "sandalR",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#A8693A"
+  },
+  {
+   "id": 18,
+   "char": "mary",
+   "part": "sandalStrapsR",
+   "piece": 1,
+   "region": "sandals",
+   "hex": "#A8693A"
+  },
+  {
+   "id": 19,
+   "char": "joseph",
+   "part": "face",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 20,
+   "char": "joseph",
+   "part": "earR",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 21,
+   "char": "joseph",
+   "part": "earL",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 22,
+   "char": "joseph",
+   "part": "armL",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 23,
+   "char": "joseph",
+   "part": "armL",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 24,
+   "char": "joseph",
+   "part": "legL",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 25,
+   "char": "joseph",
+   "part": "armR",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 26,
+   "char": "joseph",
+   "part": "armR",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 27,
+   "char": "joseph",
+   "part": "legR",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#D9A07A"
+  },
+  {
+   "id": 28,
+   "char": "joseph",
+   "part": "robe",
+   "piece": 0,
+   "region": "robe",
+   "hex": "#8C6A48"
+  },
+  {
+   "id": 29,
+   "char": "joseph",
+   "part": "robe",
+   "piece": 1,
+   "region": "robe",
+   "hex": "#8C6A48"
+  },
+  {
+   "id": 30,
+   "char": "joseph",
+   "part": "belt",
+   "piece": 0,
+   "region": "belt",
+   "hex": "#5E7A4A"
+  },
+  {
+   "id": 31,
+   "char": "joseph",
+   "part": "beard",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#4A3222"
+  },
+  {
+   "id": 32,
+   "char": "joseph",
+   "part": "beard",
+   "piece": 1,
+   "region": "hair",
+   "hex": "#4A3222"
+  },
+  {
+   "id": 33,
+   "char": "joseph",
+   "part": "headcloth",
+   "piece": 0,
+   "region": "headcloth",
+   "hex": "#EADFC8"
+  },
+  {
+   "id": 34,
+   "char": "joseph",
+   "part": "band",
+   "piece": 0,
+   "region": "band",
+   "hex": "#7A5236"
+  },
+  {
+   "id": 35,
+   "char": "joseph",
+   "part": "sandalL",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 36,
+   "char": "joseph",
+   "part": "sandalStrapsL",
+   "piece": 1,
+   "region": "sandals",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 37,
+   "char": "joseph",
+   "part": "sandalR",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 38,
+   "char": "joseph",
+   "part": "sandalStrapsR",
+   "piece": 1,
+   "region": "sandals",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 39,
+   "char": "shepherd",
+   "part": "face",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#C98F66"
+  },
+  {
+   "id": 40,
+   "char": "shepherd",
+   "part": "earR",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#C98F66"
+  },
+  {
+   "id": 41,
+   "char": "shepherd",
+   "part": "earL",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#C98F66"
+  },
+  {
+   "id": 42,
+   "char": "shepherd",
+   "part": "armL",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#C98F66"
+  },
+  {
+   "id": 43,
+   "char": "shepherd",
+   "part": "armL",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#C98F66"
+  },
+  {
+   "id": 44,
+   "char": "shepherd",
+   "part": "legL",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#C98F66"
+  },
+  {
+   "id": 45,
+   "char": "shepherd",
+   "part": "armR",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#C98F66"
+  },
+  {
+   "id": 46,
+   "char": "shepherd",
+   "part": "armR",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#C98F66"
+  },
+  {
+   "id": 47,
+   "char": "shepherd",
+   "part": "legR",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#C98F66"
+  },
+  {
+   "id": 48,
+   "char": "shepherd",
+   "part": "tunic",
+   "piece": 0,
+   "region": "tunic",
+   "hex": "#6E8FA6"
+  },
+  {
+   "id": 49,
+   "char": "shepherd",
+   "part": "tunic",
+   "piece": 1,
+   "region": "tunic",
+   "hex": "#6E8FA6"
+  },
+  {
+   "id": 50,
+   "char": "shepherd",
+   "part": "vest",
+   "piece": 0,
+   "region": "vest",
+   "hex": "#F1E8D4"
+  },
+  {
+   "id": 51,
+   "char": "shepherd",
+   "part": "belt",
+   "piece": 0,
+   "region": "belt",
+   "hex": "#7A5236"
+  },
+  {
+   "id": 52,
+   "char": "shepherd",
+   "part": "beard",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#6A5A4C"
+  },
+  {
+   "id": 53,
+   "char": "shepherd",
+   "part": "beard",
+   "piece": 1,
+   "region": "hair",
+   "hex": "#6A5A4C"
+  },
+  {
+   "id": 54,
+   "char": "shepherd",
+   "part": "headcloth",
+   "piece": 0,
+   "region": "headcloth",
+   "hex": "#C9A15A"
+  },
+  {
+   "id": 55,
+   "char": "shepherd",
+   "part": "band",
+   "piece": 0,
+   "region": "band",
+   "hex": "#A0503C"
+  },
+  {
+   "id": 56,
+   "char": "shepherd",
+   "part": "sandalL",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 57,
+   "char": "shepherd",
+   "part": "sandalStrapsL",
+   "piece": 1,
+   "region": "sandals",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 58,
+   "char": "shepherd",
+   "part": "sandalR",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 59,
+   "char": "shepherd",
+   "part": "sandalStrapsR",
+   "piece": 1,
+   "region": "sandals",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 60,
+   "char": "shepherd",
+   "part": "staff",
+   "piece": 0,
+   "region": "staff",
+   "hex": "#9C7A52"
+  },
+  {
+   "id": 61,
+   "char": "magus",
+   "part": "face",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#A8704C"
+  },
+  {
+   "id": 62,
+   "char": "magus",
+   "part": "earR",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#A8704C"
+  },
+  {
+   "id": 63,
+   "char": "magus",
+   "part": "earL",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#A8704C"
+  },
+  {
+   "id": 64,
+   "char": "magus",
+   "part": "armL",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#A8704C"
+  },
+  {
+   "id": 65,
+   "char": "magus",
+   "part": "armL",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#A8704C"
+  },
+  {
+   "id": 66,
+   "char": "magus",
+   "part": "legL",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#A8704C"
+  },
+  {
+   "id": 67,
+   "char": "magus",
+   "part": "armR",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#A8704C"
+  },
+  {
+   "id": 68,
+   "char": "magus",
+   "part": "armR",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#A8704C"
+  },
+  {
+   "id": 69,
+   "char": "magus",
+   "part": "legR",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#A8704C"
+  },
+  {
+   "id": 70,
+   "char": "magus",
+   "part": "robe",
+   "piece": 0,
+   "region": "robe",
+   "hex": "#2E7D7A"
+  },
+  {
+   "id": 71,
+   "char": "magus",
+   "part": "robe",
+   "piece": 1,
+   "region": "robe",
+   "hex": "#2E7D7A"
+  },
+  {
+   "id": 72,
+   "char": "magus",
+   "part": "hemTrim",
+   "piece": 0,
+   "region": "trim",
+   "hex": "#E6B93A"
+  },
+  {
+   "id": 73,
+   "char": "magus",
+   "part": "hemTrim",
+   "piece": 1,
+   "region": "trim",
+   "hex": "#E6B93A"
+  },
+  {
+   "id": 74,
+   "char": "magus",
+   "part": "beard",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#E9E5DC"
+  },
+  {
+   "id": 75,
+   "char": "magus",
+   "part": "beard",
+   "piece": 1,
+   "region": "hair",
+   "hex": "#E9E5DC"
+  },
+  {
+   "id": 76,
+   "char": "magus",
+   "part": "turban",
+   "piece": 0,
+   "region": "turban",
+   "hex": "#7A4FA0"
+  },
+  {
+   "id": 77,
+   "char": "magus",
+   "part": "crown",
+   "piece": 0,
+   "region": "crown",
+   "hex": "#E6B93A"
+  },
+  {
+   "id": 78,
+   "char": "magus",
+   "part": "sandalL",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 79,
+   "char": "magus",
+   "part": "sandalStrapsL",
+   "piece": 1,
+   "region": "sandals",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 80,
+   "char": "magus",
+   "part": "sandalR",
+   "piece": 0,
+   "region": "sandals",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 81,
+   "char": "magus",
+   "part": "sandalStrapsR",
+   "piece": 1,
+   "region": "sandals",
+   "hex": "#8A5A3B"
+  },
+  {
+   "id": 82,
+   "char": "magus",
+   "part": "gift",
+   "piece": 0,
+   "region": "gift",
+   "hex": "#E6B93A"
+  },
+  {
+   "id": 83,
+   "char": "baby",
+   "part": "face",
+   "piece": 0,
+   "region": "skin",
+   "hex": "#F2C6A2"
+  },
+  {
+   "id": 84,
+   "char": "baby",
+   "part": "earR",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#F2C6A2"
+  },
+  {
+   "id": 85,
+   "char": "baby",
+   "part": "earL",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#F2C6A2"
+  },
+  {
+   "id": 86,
+   "char": "baby",
+   "part": "hair",
+   "piece": 0,
+   "region": "hair",
+   "hex": "#4A3222"
+  },
+  {
+   "id": 87,
+   "char": "baby",
+   "part": "swaddle",
+   "piece": 0,
+   "region": "swaddle",
+   "hex": "#F5F0E2"
+  },
+  {
+   "id": 88,
+   "char": "baby",
+   "part": "hands",
+   "piece": 1,
+   "region": "skin",
+   "hex": "#F2C6A2"
+  },
+  {
+   "id": 89,
+   "char": "set",
+   "part": "stable",
+   "piece": 0,
+   "region": "stone",
+   "hex": "#A89880",
+   "nodes": [
+    "shed"
+   ]
+  },
+  {
+   "id": 90,
+   "char": "set",
+   "part": "stable",
+   "piece": 0,
+   "region": "thatch",
+   "hex": "#C9A04A",
+   "nodes": [
+    "shed"
+   ]
+  },
+  {
+   "id": 91,
+   "char": "set",
+   "part": "stable",
+   "piece": 0,
+   "region": "hay",
+   "hex": "#E2B84E",
+   "nodes": [
+    "shed",
+    "ground"
+   ]
+  },
+  {
+   "id": 92,
+   "char": "set",
+   "part": "inn",
+   "piece": 0,
+   "region": "innWall",
+   "hex": "#D6B482",
+   "nodes": [
+    "inn"
+   ]
+  },
+  {
+   "id": 93,
+   "char": "set",
+   "part": "inn",
+   "piece": 0,
+   "region": "innDoor",
+   "hex": "#7A4A2E",
+   "nodes": [
+    "inn"
+   ]
+  },
+  {
+   "id": 94,
+   "char": "set",
+   "part": "inn",
+   "piece": 0,
+   "region": "townWall",
+   "hex": "#E0C49A",
+   "nodes": [
+    "inn"
+   ]
+  },
+  {
+   "id": 95,
+   "char": "set",
+   "part": "star",
+   "piece": 0,
+   "region": "star",
+   "hex": "#F2C23A",
+   "nodes": [
+    "starMesh",
+    "inn",
+    "shed"
+   ]
+  },
+  {
+   "id": 96,
+   "char": "set",
+   "part": "manger",
+   "piece": 0,
+   "region": "wood",
+   "hex": "#8E5F3A",
+   "nodes": [
+    "manger",
+    "fireRing",
+    "house",
+    "inn",
+    "olives",
+    "shed"
+   ]
+  },
+  {
+   "id": 97,
+   "char": "set",
+   "part": "manger",
+   "piece": 0,
+   "region": "hay",
+   "hex": "#E2B84E",
+   "nodes": [
+    "manger"
+   ]
+  },
+  {
+   "id": 98,
+   "char": "set",
+   "part": "fire",
+   "piece": 0,
+   "region": "flame",
+   "hex": "#F59A2F",
+   "nodes": [
+    "fireFlame",
+    "fireRing",
+    "rock"
+   ]
+  },
+  {
+   "id": 99,
+   "char": "set",
+   "part": "fire",
+   "piece": 0,
+   "region": "rock",
+   "hex": "#9A9086",
+   "nodes": [
+    "fireFlame",
+    "fireRing",
+    "rock"
+   ]
+  },
+  {
+   "id": 100,
+   "char": "set",
+   "part": "house",
+   "piece": 0,
+   "region": "wall",
+   "hex": "#E6D3A8",
+   "nodes": [
+    "house",
+    "bench"
+   ]
+  },
+  {
+   "id": 101,
+   "char": "set",
+   "part": "house",
+   "piece": 0,
+   "region": "door",
+   "hex": "#3F7CB8",
+   "nodes": [
+    "house",
+    "bench"
+   ]
+  },
+  {
+   "id": 102,
+   "char": "set",
+   "part": "house",
+   "piece": 0,
+   "region": "window",
+   "hex": "#5A4636",
+   "nodes": [
+    "house",
+    "bench"
+   ]
+  },
+  {
+   "id": 103,
+   "char": "set",
+   "part": "house",
+   "piece": 0,
+   "region": "bench",
+   "hex": "#B0875A",
+   "nodes": [
+    "house",
+    "bench"
+   ]
+  },
+  {
+   "id": 104,
+   "char": "set",
+   "part": "house",
+   "piece": 0,
+   "region": "road",
+   "hex": "#D2AE74",
+   "nodes": [
+    "house",
+    "bench",
+    "ground"
+   ]
+  },
+  {
+   "id": 105,
+   "char": "set",
+   "part": "donkey",
+   "piece": 0,
+   "region": "donkey",
+   "hex": "#8F8983",
+   "nodes": [
+    "donkeyBody"
+   ]
+  },
+  {
+   "id": 106,
+   "char": "set",
+   "part": "donkey",
+   "piece": 0,
+   "region": "muzzle",
+   "hex": "#D8CCB6",
+   "nodes": [
+    "donkeyBody"
+   ]
+  },
+  {
+   "id": 107,
+   "char": "set",
+   "part": "donkey",
+   "piece": 0,
+   "region": "blanket",
+   "hex": "#C2453A",
+   "nodes": [
+    "donkeyBody"
+   ]
+  },
+  {
+   "id": 108,
+   "char": "set",
+   "part": "field",
+   "piece": 0,
+   "region": "wool",
+   "hex": "#E3D2AE",
+   "nodes": [
+    "flockMesh"
+   ]
+  },
+  {
+   "id": 109,
+   "char": "set",
+   "part": "field",
+   "piece": 0,
+   "region": "sheepFace",
+   "hex": "#5C4A3E",
+   "nodes": [
+    "flockMesh"
+   ]
+  },
+  {
+   "id": 110,
+   "char": "set",
+   "part": "field",
+   "piece": 0,
+   "region": "field",
+   "hex": "#86B357",
+   "nodes": [
+    "flockMesh",
+    "olives",
+    "ground",
+    "hills"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,554 @@
+{
+  "_doc": "The First Christmas (nativity) voice cast (docs/nativity/VOICE.md). narrator copied from cast_zacchaeus.json, gabriel from cast_gabriel.json (the same angel); mary, joseph, shepherd and magus are new VoiceDesign roles. Run through tools/story/voice.py nativity gen.",
+  "names": {
+    "narrator": {
+      "zh": "讲故事的人",
+      "en": "Narrator"
+    },
+    "gabriel": {
+      "zh": "天使",
+      "en": "The angel"
+    },
+    "mary": {
+      "zh": "马利亚",
+      "en": "Mary"
+    },
+    "joseph": {
+      "zh": "约瑟",
+      "en": "Joseph"
+    },
+    "shepherd": {
+      "zh": "牧羊人",
+      "en": "The shepherd"
+    },
+    "magus": {
+      "zh": "东方博士",
+      "en": "The wise man"
+    }
+  },
+  "refZh": {
+    "Luke ": "路加福音 ",
+    "Matthew ": "马太福音 ",
+    "John ": "约翰福音 "
+  },
+  "sayMap": {
+    "zh": {
+      "没药": "末药"
+    }
+  },
+  "cast": {
+    "zh": {
+      "narrator": {
+        "engine": "qwen",
+        "voice": "vivian",
+        "takes": 2,
+        "minPace": 3.3,
+        "fx": "plain",
+        "chain": "expressive",
+        "instruct": "一位温暖的女讲故事人，像妈妈在床边给四到十岁的孩子讲圣经故事，声音亲切、生动、自然，语速正常流畅，不拖沓。这一句：",
+        "why": "the shared storyteller (cast_zacchaeus.json)"
+      },
+      "gabriel": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 16,
+        "minPace": 3.0,
+        "maxPause": 1.2,
+        "f0Hz": [
+          130,
+          172
+        ],
+        "hnrMin": 7.5,
+        "mfccRef": [
+          100.56,
+          14.69,
+          9.79,
+          26.72,
+          -32.32,
+          -23.17,
+          30.69,
+          -24.86,
+          -13.34,
+          -3.37,
+          -14.47,
+          -18.56
+        ],
+        "mfccTol": 50,
+        "mfccWeight": 0.04,
+        "fx": "warm",
+        "chain": "expressive",
+        "design": "男性，二十八岁左右，高大的年轻人。醇厚、温暖、有磁性的男中音，声音干净明亮、不沙哑，阳光、真诚、爱笑，像英雄大哥哥蹲下来轻声跟小朋友说话，绝不吼叫。普通话标准。",
+        "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。这一句：",
+        "why": "the archangel of pack #0, same voice (cast_gabriel.json): one angel across the library"
+      },
+      "mary": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 3,
+        "maxPause": 1.2,
+        "f0Hz": [
+          205,
+          290
+        ],
+        "f0Weight": 120,
+        "fx": "plain",
+        "chain": "expressive",
+        "minPace": 2.6,
+        "design": "女性，十七八岁的年轻姑娘，清澈、温柔、甜美的女声，安静谦和，真诚，带着温柔的笑意，说话轻轻的，像一位温柔的小妈妈。普通话标准。",
+        "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+        "why": "Mary, mother of Jesus: young, gentle, humble (docs/nativity/STORY.md)"
+      },
+      "joseph": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 3,
+        "maxPause": 1.2,
+        "f0Hz": [
+          95,
+          135
+        ],
+        "f0Weight": 120,
+        "fx": "warm",
+        "chain": "expressive",
+        "minPace": 2.6,
+        "design": "男性，三十岁左右的木匠，温和、沉稳、厚实的男中低音，干净不沙哑，朴实可靠，像一位温柔的好爸爸，从不吼叫。普通话标准。",
+        "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+        "why": "Joseph: steady, kind, lower than the angel (130-172 Hz)"
+      },
+      "shepherd": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 3,
+        "maxPause": 1.2,
+        "f0Hz": [
+          115,
+          165
+        ],
+        "f0Weight": 120,
+        "fx": "warm",
+        "chain": "expressive",
+        "minPace": 2.6,
+        "design": "男性，四十多岁的牧羊大叔，声音明亮、热情、朴实，有一点乡土气，乐呵呵的，说话带着笑，很好亲近。普通话标准。",
+        "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+        "why": "the shepherd: hearty, cheerful, between Joseph and the angel"
+      },
+      "magus": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 3,
+        "maxPause": 1.2,
+        "f0Hz": [
+          80,
+          125
+        ],
+        "f0Weight": 120,
+        "fx": "warm",
+        "chain": "expressive",
+        "minPace": 2.6,
+        "design": "男性，六十岁左右，来自东方的智慧老博士，声音低沉、庄重、温和、慈祥，有一点神秘感，说话从容。普通话标准。",
+        "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+        "why": "the wise man: the lowest and oldest voice of the pack"
+      }
+    },
+    "en": {
+      "narrator": {
+        "engine": "qwen",
+        "voice": "vivian",
+        "takes": 2,
+        "minPace": 2.6,
+        "maxPause": 1.2,
+        "fx": "plain",
+        "chain": "expressive",
+        "instruct": "A warm woman storyteller, like a mother at a child's bedside telling a Bible story to a child of four to ten: friendly, lively, natural, at a natural flowing pace, never dragging. This line: ",
+        "why": "the shared storyteller (cast_zacchaeus.json)"
+      },
+      "gabriel": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 6,
+        "minPace": 2.4,
+        "maxPause": 1.2,
+        "f0Hz": [
+          105,
+          150
+        ],
+        "hnrMin": 9.0,
+        "mfccRef": [
+          125.43,
+          86.07,
+          17.44,
+          42.41,
+          -6.93,
+          -9.07,
+          11.07,
+          -10.69,
+          -8.75,
+          -6.92,
+          -1.37,
+          -2.36
+        ],
+        "mfccTol": 50,
+        "mfccWeight": 0.04,
+        "fx": "warm",
+        "chain": "expressive",
+        "design": "Male, about thirty, a young warrior. A low-pitched, deep, warm baritone with a full chest, clean and steady, never husky; noble and strong, he smiles as he speaks and is very gentle with little children; never shouting.",
+        "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, not overacted, with real breaths, at a natural flowing pace. This line: ",
+        "why": "the archangel of pack #0, same voice (cast_gabriel.json): one angel across the library"
+      },
+      "mary": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 3,
+        "maxPause": 1.2,
+        "f0Hz": [
+          205,
+          290
+        ],
+        "f0Weight": 120,
+        "fx": "plain",
+        "chain": "expressive",
+        "minPace": 2.2,
+        "design": "A young woman of about eighteen: a clear, gentle, sweet and soft voice, quiet and humble, sincere, with a tender smile, softly spoken, like a gentle young mother. Standard American English.",
+        "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+        "why": "Mary, mother of Jesus: young, gentle, humble (docs/nativity/STORY.md)"
+      },
+      "joseph": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 3,
+        "maxPause": 1.2,
+        "f0Hz": [
+          95,
+          135
+        ],
+        "f0Weight": 120,
+        "fx": "warm",
+        "chain": "expressive",
+        "minPace": 2.2,
+        "design": "Male, about thirty, a carpenter: a warm, steady, full lower-middle baritone, clean and never husky, plain and dependable, like a kind young father, never shouting. Standard American English.",
+        "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+        "why": "Joseph: steady, kind, lower than the angel (130-172 Hz)"
+      },
+      "shepherd": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 3,
+        "maxPause": 1.2,
+        "f0Hz": [
+          115,
+          165
+        ],
+        "f0Weight": 120,
+        "fx": "warm",
+        "chain": "expressive",
+        "minPace": 2.2,
+        "design": "Male, in his forties, a shepherd: a bright, hearty, homely voice with a country warmth, cheerful, smiling as he talks, easy to like. Standard American English.",
+        "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+        "why": "the shepherd: hearty, cheerful, between Joseph and the angel"
+      },
+      "magus": {
+        "engine": "qwen_design",
+        "voice": "",
+        "takes": 3,
+        "maxPause": 1.2,
+        "f0Hz": [
+          80,
+          125
+        ],
+        "f0Weight": 120,
+        "fx": "warm",
+        "chain": "expressive",
+        "minPace": 2.2,
+        "design": "Male, about sixty, a wise old scholar from the East: a low, dignified, gentle and kindly voice with a touch of mystery, unhurried. Standard American English.",
+        "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+        "why": "the wise man: the lowest and oldest voice of the pack"
+      }
+    }
+  },
+  "lines": {
+    "nt_01": {
+      "zh": {
+        "takes": 3,
+        "seed": 71
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_02": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_03": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_04": {
+      "zh": {
+        "takes": 2
+      },
+      "en": {
+        "takes": 2
+      }
+    },
+    "nt_05": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_06": {
+      "zh": {
+        "takes": 2
+      },
+      "en": {
+        "takes": 2
+      }
+    },
+    "nt_07": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_08": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_09": {
+      "zh": {
+        "takes": 2
+      },
+      "en": {
+        "takes": 2
+      }
+    },
+    "nt_10": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_11": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_12": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_13": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_14": {
+      "zh": {
+        "takes": 3,
+        "seed": 71
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_15": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_16": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_17": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_18": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_19": {
+      "zh": {
+        "takes": 2
+      },
+      "en": {
+        "takes": 2
+      }
+    },
+    "nt_20": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_21": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_22": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_23": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_24": {
+      "zh": {
+        "takes": 2
+      },
+      "en": {
+        "takes": 2
+      }
+    },
+    "nt_25": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_26": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_27": {
+      "zh": {
+        "takes": 2
+      },
+      "en": {
+        "takes": 2
+      }
+    },
+    "nt_28": {
+      "zh": {
+        "takes": 3,
+        "seed": 71
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_29": {
+      "zh": {
+        "takes": 3,
+        "seed": 71
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_30": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_31": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_32": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_33": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    },
+    "nt_34": {
+      "zh": {
+        "takes": 2
+      },
+      "en": {
+        "takes": 2
+      }
+    },
+    "nt_35": {
+      "zh": {
+        "takes": 1
+      },
+      "en": {
+        "takes": 1
+      }
+    }
+  }
+}

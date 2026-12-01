@@ -3,7 +3,8 @@
 `tools/story/build_timeline.py nativity` turns this into assets/nativity/timeline.json, placing every line by the
 real voice durations. Helpers: shot / line / act / fx / sfx / music / prop / pause (same as every pack).
 Marks are art-width units on the page (x right, z toward the viewer); the set's nodes and marks are in CONTRACT.md §6.
-`face` takes an actor id, "viewer", or a set node name ("stable", "manger", "house", "fire", "star", "inn").
+`face` takes an actor id, "viewer", or a set node name ("shed", "manger", "house", "fire", "star", "inn"); NOT
+"stable" (the set root sits at the page origin).
 
 One page, the set `stable` (pipeline/nt_stable.py): the WHOLE A4 page is ground (CONTRACT §6.1: no white paper).
 Bethlehem's stable stands in the middle at the back (an open lean-to: a back wall of stone, a short thatched roof over
@@ -38,9 +39,9 @@ DREAM_G = (0.27, 0.12)           # the angel in Joseph's dream, hovering
 ROAD_0 = (0.50, 0.15)            # S04: the road starts at the front right ...
 ROAD_1 = (0.24, -0.04)           # ... bends past the field ...
 ROAD_2 = (0.20, -0.22)           # ... and reaches the stable front (S05: they stop here, the inn behind them is full)
-STABLE_M = (-0.09, -0.38)        # S06-S12: Mary kneels left of the manger, facing it
-STABLE_J = (0.14, -0.43)         # Joseph stands right of the manger, facing it
-FIRE_S = (-0.40, 0.06)           # S07-S08: the shepherd sits by the campfire (fire at (-0.33, 0.02))
+STABLE_M = (-0.125, -0.38)       # S06-S12: Mary kneels left of the manger, facing it
+STABLE_J = (0.165, -0.43)        # Joseph stands right of the manger, facing it
+FIRE_S = (-0.40, 0.06)           # S07-S08: the shepherd sits on the rock by the campfire (fire at (-0.31, 0.10))
 FIELD_G = (-0.18, 0.12)          # the angel over the field
 SHEP_K = (-0.17, -0.27)          # S09: the shepherd kneels in front left of the manger
 MAGI_0 = (0.58, -0.70)           # S10: the wise man comes from behind the town (right back) ...
@@ -65,7 +66,7 @@ SEQUENCE = [
     music("nazareth_morning"),
     *hide_all_but("mary"),
     act("mary", "idle", to=HOUSE_M, y=0.0, face="viewer", snap=True),
-    prop("stable/star", show=False), prop("stable/giftBox", show=False),
+    prop("stable/star", show=False),
     fx("sunset_glow", "stage", dur=6.0),
     line("nt_01", "narrator", "很久很久以前，在一个叫拿撒勒的小城里，住着一个善良的姑娘，她的名字叫马利亚。",
          "Long, long ago, in a little town called Nazareth, there lived a kind young woman named Mary.",
@@ -74,7 +75,7 @@ SEQUENCE = [
          "Mary was promised in marriage to a carpenter named Joseph.",
          "Luke 1:27; Matthew 13:55", dir="light and simple", pre=0.2, post=0.3),
     # S02 --------------------------------------------------------------------------------------------------------
-    shot("S02", "天使来了", "The angel comes", "fixed", "mary", dist=0.55, height=0.18, yawDeg=-35,
+    shot("S02", "天使来了", "The angel comes", "fixed", "mary", dist=0.78, height=0.26, yawDeg=-35,
          desc="A column of light comes down beside Mary. The angel Gabriel stands in it, wings wide, and greets her. "
               "Mary steps back, hands to her chest; then she listens, and at the end bows her head and says yes."),
     music("annunciation"),
@@ -85,7 +86,7 @@ SEQUENCE = [
     line("nt_03", "narrator", "有一天，上帝派天使加百列去见马利亚。",
          "One day, God sent the angel Gabriel to visit Mary.",
          "Luke 1:26", dir="a little hush of wonder", pre=0.3, post=0.2),
-    act("gabriel", "talk", y=0.0, face="mary", dt=-0.2),
+    act("gabriel", "talk", face="mary", dt=-0.2),
     line("nt_04", "gabriel", "马利亚，你好！上帝很爱你，他和你在一起！",
          "Hello, Mary! God loves you very much, and He is with you!",
          "Luke 1:28", dir="warm, bright, gentle; a friendly greeting, never booming", pre=0.2, post=0.2),
@@ -143,14 +144,16 @@ SEQUENCE = [
     music("journey"),
     act("gabriel", "idle", to=PARK, y=0.0, snap=True),
     prop("mary", show=True),
-    act("mary", "walk", to=ROAD_0, y=0.0, face="stable", snap=True),
-    act("joseph", "walk", to=(ROAD_0[0] + 0.07, ROAD_0[1] - 0.03), y=0.0, face="stable", snap=True),
+    act("mary", "idle", to=ROAD_0, y=0.0, face="shed", snap=True),
+    act("joseph", "idle", to=(ROAD_0[0] + 0.07, ROAD_0[1] + 0.01), y=0.0, face="shed", snap=True),
+    act("mary", "walk", to=ROAD_1, face="shed", dt=0.6),
+    act("joseph", "walk", to=(ROAD_1[0] + 0.07, ROAD_1[1] + 0.02), face="shed", dt=0.1),
     line("nt_13", "narrator", "后来，罗马皇帝下了一道命令：每个人都要回自己的老家，登记名字。",
          "Later, the Roman emperor gave an order: everyone had to go back to their hometown to be counted.",
          "Luke 2:1-3", dir="clear storytelling, a touch of importance on 罗马皇帝 / 'the Roman emperor'",
          pre=0.3, post=0.2),
-    act("mary", "walk", to=ROAD_1, face="stable"),
-    act("joseph", "walk", to=(ROAD_1[0] + 0.07, ROAD_1[1] - 0.02), face="stable", dt=0.1),
+    act("mary", "walk", to=(ROAD_1[0] - 0.02, ROAD_1[1] - 0.10), face="shed"),
+    act("joseph", "walk", to=(ROAD_1[0] + 0.05, ROAD_1[1] - 0.12), face="shed", dt=0.1),
     fx("dust_road", "joseph", dur=4.0),
     line("nt_14", "narrator", "约瑟是大卫王家族的人，就带着马利亚，走了很远很远的路，去大卫的城——伯利恒。",
          "Joseph was from King David's family, so he and Mary walked a long, long way to David's town, Bethlehem.",
@@ -171,7 +174,7 @@ SEQUENCE = [
     line("nt_16", "narrator", "可是城里的人太多了，客店里都住满了，没有地方给他们住。",
          "But the town was so crowded that the inn was full. There was no room for them.",
          "Luke 2:7", dir="a small sad drop on 没有地方 / 'no room'", pre=0.6, post=0.3),
-    act("joseph", "point", face="stable", dt=0.1),
+    act("joseph", "point", face="shed", dt=0.1),
     sfx("donkey_hee", dt=0.2),
     line("nt_17", "joseph", "这里有个马棚。虽然简单，可是很暖和，我们就住这儿吧！",
          "Here's a stable. It's simple, but it's warm. Let's stay here!",
@@ -181,7 +184,7 @@ SEQUENCE = [
          desc="Night in the stable. A big star shines above the roof. Mary kneels by the manger; in the hay lies a "
               "baby wrapped in cloth, waving tiny arms. Joseph stands beside them, smiling."),
     music("holy_night"),
-    fx("night", "stage", dur=60.0),
+    fx("night", "stage", dur=140.0),            # the holy night lasts to the end: shepherds, the star road, the gifts
     act("mary", "kneel", to=STABLE_M, y=0.0, face="manger", snap=True),
     act("joseph", "idle", to=STABLE_J, y=0.0, face="manger", snap=True),
     prop("baby", show=True),
@@ -259,12 +262,12 @@ SEQUENCE = [
          desc="The shepherd grabs his staff and runs across the field to the stable. He kneels in front of the "
               "manger; Mary and Joseph smile at him."),
     music("hurry_joy"),
-    act("shepherd", "talk", face="stable"),
+    act("shepherd", "talk", face="shed"),
     line("nt_28", "shepherd", "快！我们快去伯利恒，看看这件事！",
          "Quick! Let's hurry to Bethlehem and see it for ourselves!",
          "Luke 2:15", dir="excited, breathless, eager", pre=0.2, post=0.1),
-    act("shepherd", "run", to=(SHEP_K[0] - 0.04, SHEP_K[1] + 0.08), face="manger", dt=0.1),
-    act("shepherd", "kneel", to=SHEP_K, face="manger", dt=2.6),
+    act("shepherd", "run", to=SHEP_K, face="manger", dt=0.1),
+    act("shepherd", "kneel", face="manger", dt=2.4),
     act("baby", "wiggle", face="viewer", dt=0.3),
     line("nt_29", "shepherd", "真的！跟天使说的一模一样！",
          "It's true! It's just like the angel said!",
@@ -282,14 +285,14 @@ SEQUENCE = [
               "from behind the town, looking up at the star. A trail of sparkles leads to the stable."),
     music("star_road"),
     prop("magus", show=True),
-    act("magus", "walk", to=MAGI_0, y=0.0, face="stable", snap=True),
+    act("magus", "idle", to=MAGI_0, y=0.0, face="shed", snap=True),
+    act("magus", "walk", to=MAGI_1, face="shed", dt=0.4),
     act("shepherd", "idle", to=(SHEP_K[0] - 0.10, SHEP_K[1] + 0.06), face="manger", snap=True),
     line("nt_31", "narrator", "后来，东方的博士们看见天上有一颗特别的星，就一路跟着它走。",
          "Later, wise men from the East saw a special star in the sky, and they followed it all the way.",
          "Matthew 2:1-2, 9", dir="adventurous, a little mysterious", pre=0.4, post=0.2),
-    act("magus", "walk", to=MAGI_1, face="stable", dt=-0.6),
     fx("sparkle", "stable/star", dur=5.0, dt=0.2),
-    act("magus", "point", face="stable/star", dt=3.0),
+    act("magus", "point", face="star", dt=0.1),
     line("nt_32", "magus", "看，星星停住了！我们要找的王，就在这里！",
          "Look, the star has stopped! The King we have been looking for is right here!",
          "Matthew 2:2, 9-10", dir="dignified older wise man, deep and kind, delighted", pre=0.3, post=0.3),
@@ -298,8 +301,8 @@ SEQUENCE = [
          desc="The wise man kneels in front of the manger and holds out his shining golden box. Everyone gathers "
               "round the baby under the star."),
     music("gifts"),
-    act("magus", "walk", to=(MAGI_K[0] + 0.04, MAGI_K[1] + 0.03), face="manger"),
-    act("magus", "kneel_give", to=MAGI_K, face="manger", dt=2.4),
+    act("magus", "walk", to=MAGI_K, face="manger"),
+    act("magus", "kneel_give", face="manger", dt=2.0),
     sfx("gift_chime", dt=0.8),
     fx("sparkle", "magus", dur=3.0, dt=0.8),
     line("nt_33", "narrator", "博士们非常非常高兴，就跪下来拜他，献上黄金、乳香和没药。",
