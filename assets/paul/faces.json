@@ -1,0 +1,98 @@
+{
+ "_doc": "Face decal per clip (docs/paul/CONTRACT.md §4; pipeline/pl_characters.py PL_CLIP_EXPRESSION). Read by tools/story/pack.py; StorySetup loads docs/paul/design/faces/<cast id>_<face>.png. gabriel = pack #0's faces (copied by pipeline/pl_characters.py gabriel).",
+ "paul": {
+  "default": "kind",
+  "clips": {
+   "idle": "kind",
+   "walk": "kind",
+   "talk": "talk",
+   "wave": "joy",
+   "cheer": "joy",
+   "pray": "pray",
+   "hold_on": "determined",
+   "wade": "determined",
+   "warn": "warn",
+   "encourage": "talk",
+   "give_thanks": "pray",
+   "gather": "kind",
+   "feed_fire": "kind",
+   "shake_off": "determined",
+   "lay_hands": "pray"
+  }
+ },
+ "julius": {
+  "default": "stern",
+  "clips": {
+   "idle": "stern",
+   "walk": "stern",
+   "talk": "talk",
+   "cheer": "smile",
+   "point": "stern",
+   "hold_on": "alarmed",
+   "wade": "stern",
+   "think": "think",
+   "command": "stern"
+  }
+ },
+ "skipper": {
+  "default": "grin",
+  "clips": {
+   "idle": "grin",
+   "walk": "grin",
+   "talk": "talk",
+   "wave": "grin",
+   "cheer": "laugh",
+   "point": "grin",
+   "hold_on": "scared",
+   "wade": "scared",
+   "laugh_boast": "laugh",
+   "steer": "grin",
+   "throw": "scared",
+   "surprised": "amazed",
+   "eat": "munch"
+  }
+ },
+ "publius": {
+  "default": "smile",
+  "clips": {
+   "idle": "smile",
+   "walk": "smile",
+   "talk": "talk",
+   "wave": "joy",
+   "cheer": "joy",
+   "welcome": "smile",
+   "gasp": "gasp",
+   "amazed": "amazed"
+  }
+ },
+ "elder": {
+  "default": "sick",
+  "clips": {
+   "idle": "joy",
+   "wave": "joy",
+   "lie_sick": "sick",
+   "sit_up": "joy"
+  }
+ },
+ "gabriel": {
+  "default": "smile",
+  "clips": {
+   "idle": "smile",
+   "hover": "calm",
+   "fly_down": "calm",
+   "fold_wings": "smile",
+   "walk": "smile",
+   "kneel_down": "kind",
+   "kneel_talk": "talk",
+   "stand_up": "smile",
+   "talk": "talk",
+   "point_up": "joy",
+   "raise_trumpet": "announce",
+   "blow_trumpet": "blow",
+   "spread_wings": "joy",
+   "bless": "kind",
+   "wave": "wink",
+   "fly_up": "joy"
+  }
+ }
+}

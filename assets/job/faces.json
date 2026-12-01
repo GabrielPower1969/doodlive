@@ -1,0 +1,63 @@
+{
+ "_doc": "Face decal per clip (docs/job/CONTRACT.md §4; pipeline/jb_characters.py CLIP_EXPRESSION). Integration-owned; read by tools/story/pack.py. StorySetup loads docs/job/design/faces/<cast id>_<face>.png.",
+ "job": {
+  "default": "happy",
+  "clips": {
+   "idle": "happy",
+   "walk": "happy",
+   "talk": "talk",
+   "wave": "happy",
+   "cheer": "joy",
+   "kneel": "sorry",
+   "pray": "hope",
+   "sit": "sick",
+   "praise": "hope",
+   "worried": "sad",
+   "scratch": "sick",
+   "sit_talk": "sad",
+   "sit_look_up": "hope",
+   "stand_up": "joy",
+   "amazed": "awe"
+  }
+ },
+ "eliphaz": {
+  "default": "prim",
+  "clips": {
+   "idle": "prim",
+   "walk": "prim",
+   "sit": "prim",
+   "duck": "scared",
+   "peek": "scared",
+   "plead": "sheepish",
+   "cheer": "joy",
+   "shocked": "shocked",
+   "wag_finger": "talk"
+  }
+ },
+ "bildad": {
+  "default": "grumpy",
+  "clips": {
+   "idle": "grumpy",
+   "walk": "grumpy",
+   "sit": "grumpy",
+   "duck": "scared",
+   "peek": "scared",
+   "plead": "sheepish",
+   "cheer": "joy",
+   "arms_crossed": "grumpy"
+  }
+ },
+ "zophar": {
+  "default": "cheeky",
+  "clips": {
+   "idle": "cheeky",
+   "walk": "cheeky",
+   "sit": "cheeky",
+   "duck": "scared",
+   "peek": "scared",
+   "plead": "sheepish",
+   "cheer": "joy",
+   "rant": "talk"
+  }
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "rule": "Files peak at -3 dBFS (CONTRACT section 7). Play each one-shot at its timeline t with gainDb (recommended mix level). Entries with loop: true are ambience beds: the whole file is a seamless loop (loopStart 0, loopEnd = secs); start it at its t and loop it until the music cue named in stopAtCue starts (fade out over fadeOutSec) or the next loop replaces it (the engine has one loop player). waves_loop stops at big_storm (rain_loop starts there), rain_loop at night_angel (the storm's rain fades as the night begins; its second start, on Malta, is replaced by fire_crackle), fire_crackle at healing.",
+ "peakDbfs": -3.0,
+ "sfx": [
+  {
+   "id": "angel_shimmer",
+   "secs": 2.4,
+   "loop": false,
+   "gainDb": -11,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -15.8
+  },
+  {
+   "id": "belly_pat",
+   "secs": 0.9,
+   "loop": false,
+   "gainDb": -10,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -18.7
+  },
+  {
+   "id": "bread_break",
+   "secs": 0.8,
+   "loop": false,
+   "gainDb": -12,
+   "samplePeak": -3.0,
+   "truePeak": -2.8,
+   "lufs": -19.2
+  },
+  {
+   "id": "cargo_splash",
+   "secs": 1.4,
+   "loop": false,
+   "gainDb": -11,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -21.9
+  },
+  {
+   "id": "crash_wave",
+   "secs": 3.0,
+   "loop": false,
+   "gainDb": -13,
+   "samplePeak": -3.0,
+   "truePeak": -2.7,
+   "lufs": -18.4
+  },
+  {
+   "id": "crowd_cheer",
+   "secs": 4.0,
+   "loop": false,
+   "gainDb": -11,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -18.6
+  },
+  {
+   "id": "fire_crackle",
+   "secs": 8.0,
+   "loop": true,
+   "gainDb": -14,
+   "samplePeak": -3.0,
+   "truePeak": -2.8,
+   "lufs": -30.7,
+   "loopStart": 0.0,
+   "loopEnd": 8.0,
+   "stopAtCue": "healing",
+   "fadeInSec": 1.0,
+   "fadeOutSec": 3.0,
+   "seamRatio": 0.012,
+   "halfDb": 0.47
+  },
+  {
+   "id": "fire_flare",
+   "secs": 1.5,
+   "loop": false,
+   "gainDb": -9,
+   "samplePeak": -3.0,
+   "truePeak": -2.7,
+   "lufs": -18.7
+  },
+  {
+   "id": "gulls",
+   "secs": 2.6,
+   "loop": false,
+   "gainDb": -18,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -17.3
+  },
+  {
+   "id": "rain_loop",
+   "secs": 10.0,
+   "loop": true,
+   "gainDb": -20,
+   "samplePeak": -3.0,
+   "truePeak": -2.9,
+   "lufs": -13.2,
+   "loopStart": 0.0,
+   "loopEnd": 10.0,
+   "stopAtCue": "night_angel",
+   "fadeInSec": 1.0,
+   "fadeOutSec": 4.0,
+   "seamRatio": 0.495,
+   "halfDb": -0.23
+  },
+  {
+   "id": "snake_hiss",
+   "secs": 1.0,
+   "loop": false,
+   "gainDb": -12,
+   "samplePeak": -3.0,
+   "truePeak": -2.4,
+   "lufs": -15.4
+  },
+  {
+   "id": "sparkle_up",
+   "secs": 1.2,
+   "loop": false,
+   "gainDb": -8,
+   "samplePeak": -3.0,
+   "truePeak": -2.9,
+   "lufs": -14.2
+  },
+  {
+   "id": "splash_big",
+   "secs": 1.0,
+   "loop": false,
+   "gainDb": -9,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -21.8
+  },
+  {
+   "id": "thunder",
+   "secs": 3.4,
+   "loop": false,
+   "gainDb": -11,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -19.5
+  },
+  {
+   "id": "waves_loop",
+   "secs": 12.0,
+   "loop": true,
+   "gainDb": -23,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -18.2,
+   "loopStart": 0.0,
+   "loopEnd": 12.0,
+   "stopAtCue": "big_storm",
+   "fadeInSec": 1.0,
+   "fadeOutSec": 1.5,
+   "seamRatio": 0.451,
+   "halfDb": -0.1
+  },
+  {
+   "id": "wind_howl",
+   "secs": 4.6,
+   "loop": false,
+   "gainDb": -14,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -16.3
+  },
+  {
+   "id": "wood_crunch",
+   "secs": 1.8,
+   "loop": false,
+   "gainDb": -6,
+   "samplePeak": -3.0,
+   "truePeak": -3.0,
+   "lufs": -20.2
+  }
+ ]
+}

@@ -496,3 +496,12 @@ Mark how sure we are: **confirmed** (reproduced/fixed here) or **suspected** (li
 - **Fix:** Tier A browser / npm caches cleared (logged), voices re-run with 1 take per line.
 - **Prevention:** one TTS job at a time across sessions; `sysctl vm.swapusage` and `df -h` before a Unity build; keep
   ≥ 6 GB free. Recording two demos in a row with `record-demo.sh` overwrites the first (same file name): rename first.
+
+## 2026-12-02 — L58 · scrcpy recorded nothing: a leftover scrcpy server on the phone held the screen capture
+- **Symptom:** after one good recording, `record-demo.sh job` ran past its time limit with no mp4 file; a fresh
+  `scrcpy --record` stopped after "ADB device found" with no stream. The app itself played the story to the end.
+- **Cause:** a scrcpy server (`app_process … com.genymobile.scrcpy.Server`) left on the phone from a recording whose
+  client was killed kept the capture; the next server never got frames.
+- **Fix:** `adb -s <serial> shell pkill -f com.genymobile.scrcpy.Server`, then record again.
+- **Prevention:** after killing a stuck recording, kill the phone-side server too; a recording that writes no file
+  within ~10 s is stuck, not slow.

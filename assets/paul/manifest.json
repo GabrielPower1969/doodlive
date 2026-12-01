@@ -1,0 +1,73 @@
+{
+ "_doc": "This pack's entries in the shared files; tools/story/merge_packs.py merges them (docs/STORY-KIT.md). The \"registry\" key is added by Integration (docs/paul/CONTRACT.md §9); its planned value is kept below as _registry_at_integration.",
+ "id": "paul",
+ "registry": {
+  "id": "paul",
+  "engine": "story",
+  "order": 19,
+  "title_zh": "保罗与大风暴",
+  "title_en": "Paul and the Big Storm",
+  "sheets": [
+   "paul-A4",
+   "paul-A4-demo"
+  ],
+  "cast": [
+   "paul",
+   "julius",
+   "skipper",
+   "publius",
+   "elder",
+   "gabriel"
+  ],
+  "paint": {
+   "elder": "extras_paint.png",
+   "gabriel": "gabriel_paint.png"
+  },
+  "set": "malta",
+  "version": 1,
+  "status": "beta"
+ },
+ "library": {
+  "id": "paul",
+  "pinyin": "bǎo luó yǔ dà fēng bào",
+  "blurb_zh": "保罗坐大船去罗马，路上遇到了好大的风暴，大家都害怕了。天使告诉保罗：“不要怕！你们一个人也不会少。”大船撞坏了，大家却都平安上了马耳他岛。毒蛇咬了保罗，他一点事也没有；保罗为部百流生病的爸爸祷告，他的病就好了！",
+  "blurb_en": "Paul sails for Rome on a big ship, and a huge storm comes. Everyone is scared, but an angel tells Paul: “Don’t be afraid! Not one of you will be lost.” The ship breaks apart, yet everyone reaches the island of Malta safely. A snake bites Paul and he is fine, and when he prays for Publius’s sick father, the old man is healed!",
+  "minutes": 4.5,
+  "after": "saul",
+  "cover": {
+   "video": "demo-paul-zh-film-88014ca0-dirty.20261201-1447.mp4",
+   "t": 25,
+   "box": [
+    420,
+    1220,
+    1000
+   ]
+  }
+ },
+ "strings": {
+  "dg_paul_paul": {
+   "zh": "保罗",
+   "en": "Paul"
+  },
+  "dg_paul_julius": {
+   "zh": "犹流",
+   "en": "Julius"
+  },
+  "dg_paul_skipper": {
+   "zh": "船长",
+   "en": "The captain"
+  },
+  "dg_paul_publius": {
+   "zh": "部百流",
+   "en": "Publius"
+  },
+  "dg_paul_gabriel": {
+   "zh": "天使",
+   "en": "The angel"
+  }
+ },
+ "fx": {
+  "note": "Paul and the Big Storm: no new C#; existing FxDef ids only (docs/paul/CONTRACT.md §8)",
+  "aliases": {}
+ }
+}

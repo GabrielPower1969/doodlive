@@ -1,0 +1,545 @@
+{
+ "_doc": "Job and the Whirlwind (job) voice cast (docs/job/VOICE.md, to write). narrator copied from cast_nativity.json, god from cast_jonah.json (the library's God voice, as in Exodus and Jonah); job, eliphaz, bildad and zophar are new VoiceDesign roles with pitch windows kept apart (job 128-160 / eliphaz 162-196 / zophar 198-236 Hz zh; bildad 78-106 is the one overlap, with god's 80-125: a gruff comic voice against god's calm hall, never in the same scene). sayMap: 比勒达 (勒 = lè, not lēi); English 'Job' must be said 'Jobe', not the word 'job'. Run through tools/story/voice.py job gen.",
+ "names": {
+  "narrator": {
+   "zh": "讲故事的人",
+   "en": "Narrator"
+  },
+  "job": {
+   "zh": "约伯",
+   "en": "Job"
+  },
+  "god": {
+   "zh": "上帝",
+   "en": "God"
+  },
+  "eliphaz": {
+   "zh": "以利法",
+   "en": "Eliphaz"
+  },
+  "bildad": {
+   "zh": "比勒达",
+   "en": "Bildad"
+  },
+  "zophar": {
+   "zh": "琐法",
+   "en": "Zophar"
+  }
+ },
+ "refZh": {
+  "Job ": "约伯记 ",
+  "James ": "雅各书 "
+ },
+ "sayMap": {
+  "zh": {
+   "比勒达": "比乐达"
+  },
+  "en": {
+   "Job": "Jobe",
+   "Uz": "Ooz"
+  }
+ },
+ "cast": {
+  "zh": {
+   "narrator": {
+    "engine": "qwen",
+    "voice": "vivian",
+    "takes": 2,
+    "minPace": 3.3,
+    "fx": "plain",
+    "chain": "expressive",
+    "instruct": "一位温暖的女讲故事人，像妈妈在床边给四到十岁的孩子讲圣经故事，声音亲切、生动、自然，语速正常流畅，不拖沓。这一句：",
+    "why": "the shared storyteller (cast_zacchaeus.json)"
+   },
+   "god": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 12,
+    "fx": "warm",
+    "chain": "expressive",
+    "design": "男性，中年，声音温暖、清亮、圆润柔和，嗓音干净不沙哑、不带气声，非常平静、从容，慈爱亲切，像一位微笑着的好父亲，吐字清楚，绝不吼叫。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸声，语速正常流畅，不拖沓。声音温暖友好、清澈，带着微笑，让孩子喜欢，不吓人。这一句：",
+    "minPace": 2.4,
+    "maxPause": 1.3,
+    "reverb": {
+     "rt60": 1.4,
+     "wet": 0.14,
+     "predelay": 0.025,
+     "tail": 0.35
+    },
+    "f0Hz": [
+     80,
+     125
+    ],
+    "why": "reused from Exodus: VoiceDesign warm fatherly baritone, pitch and timbre pinned to the Exodus reference, light hall",
+    "hnrMin": 11,
+    "f0Weight": 100
+   },
+   "job": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 3,
+    "maxPause": 1.2,
+    "f0Hz": [
+     128,
+     160
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "minPace": 2.6,
+    "design": "男性，六十岁左右的老人，温暖、慈祥、醇厚的男中音，干净不沙哑，真诚、谦和、有智慧，难过时声音轻柔，充满信心时明亮，像一位好爷爷。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+    "why": "Job: warm and wise, just above god's window (en above god's 90-140)"
+   },
+   "eliphaz": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 3,
+    "maxPause": 1.2,
+    "f0Hz": [
+     162,
+     196
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "minPace": 2.6,
+    "design": "男性，七十岁左右，又高又瘦的老先生，声音细、尖、有点颤，爱讲道理，自以为是，像个爱说教的老学究，滑稽而不凶。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+    "why": "Eliphaz, the oldest friend: reedy and pompous, above Job"
+   },
+   "bildad": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 3,
+    "maxPause": 1.2,
+    "f0Hz": [
+     78,
+     106
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "minPace": 2.6,
+    "design": "男性，五十岁左右，矮小圆胖的大叔，粗声粗气、低沉的嗓音，爱哼哼、爱发牢骚，脾气倔，滑稽可爱，从不凶狠。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+    "why": "Bildad: the low, gruff, comic friend (overlaps god's window; timbre and the hall keep them apart)"
+   },
+   "zophar": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 3,
+    "maxPause": 1.2,
+    "f0Hz": [
+     198,
+     236
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "minPace": 2.6,
+    "design": "男性，二十多岁的年轻人，声音高、快、响亮，性子急，不耐烦，说话像连珠炮，滑稽，不凶。普通话标准。",
+    "instruct": "像真人在给四到十岁的孩子演圣经故事广播剧，自然不做作，有真实的呼吸，语速正常流畅，不拖沓。声音温暖友好，让孩子喜欢，不吓人。这一句：",
+    "why": "Zophar, the young hothead: the highest voice of the pack"
+   }
+  },
+  "en": {
+   "narrator": {
+    "engine": "qwen",
+    "voice": "vivian",
+    "takes": 2,
+    "minPace": 2.6,
+    "maxPause": 1.2,
+    "fx": "plain",
+    "chain": "expressive",
+    "instruct": "A warm woman storyteller, like a mother at a child's bedside telling a Bible story to a child of four to ten: friendly, lively, natural, at a natural flowing pace, never dragging. This line: ",
+    "why": "the shared storyteller (cast_zacchaeus.json)"
+   },
+   "god": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 12,
+    "fx": "warm",
+    "chain": "expressive",
+    "minPace": 2.2,
+    "maxPause": 1.4,
+    "design": "A middle-aged man with a warm, clear, smooth, round voice, clean and never hoarse or breathy, very calm and unhurried, kind and fatherly like a smiling loving dad, crisp diction, never shouting. Clear standard English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, not overacted, with real breaths, at a natural flowing pace. Warm, clear and friendly, a smile in the voice, lovable to young children, never scary. This line: ",
+    "reverb": {
+     "rt60": 1.4,
+     "wet": 0.14,
+     "predelay": 0.025,
+     "tail": 0.35
+    },
+    "f0Hz": [
+     90,
+     140
+    ],
+    "why": "Exodus' English god was edge-tts (William), not allowed by R7: same description, Qwen VoiceDesign, pitch pinned",
+    "hnrMin": 11,
+    "f0Weight": 100
+   },
+   "job": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 3,
+    "maxPause": 1.2,
+    "f0Hz": [
+     142,
+     172
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "minPace": 2.2,
+    "design": "Male, about sixty, a kind older man: a warm, gentle, mellow baritone, clean and never husky, sincere, humble and wise; soft when he is sad, bright when he is full of faith; like a loving grandfather. Standard American English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+    "why": "Job: warm and wise, just above god's window (en above god's 90-140)"
+   },
+   "eliphaz": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 3,
+    "maxPause": 1.2,
+    "f0Hz": [
+     174,
+     206
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "minPace": 2.2,
+    "design": "Male, about seventy, a tall, thin old gentleman: a thin, reedy, slightly quavering voice, pompous and know-it-all, like a fussy old schoolmaster; comic, never cruel. Standard American English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+    "why": "Eliphaz, the oldest friend: reedy and pompous, above Job"
+   },
+   "bildad": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 3,
+    "maxPause": 1.2,
+    "f0Hz": [
+     78,
+     106
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "minPace": 2.2,
+    "design": "Male, about fifty, a short, round man: a low, gruff, grumbly voice that loves to say 'Hmph', stubborn and grumpy but comic and lovable, never mean. Standard American English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+    "why": "Bildad: the low, gruff, comic friend (overlaps god's window; timbre and the hall keep them apart)"
+   },
+   "zophar": {
+    "engine": "qwen_design",
+    "voice": "",
+    "takes": 3,
+    "maxPause": 1.2,
+    "f0Hz": [
+     206,
+     240
+    ],
+    "f0Weight": 120,
+    "fx": "warm",
+    "chain": "expressive",
+    "minPace": 2.2,
+    "design": "Male, in his twenties, a hasty young man: a high, quick, loud voice, impatient, talking like a rattle; comic, never mean. Standard American English.",
+    "instruct": "Like a real actor in a children's Bible radio play for ages 4 to 10: natural, with real breaths, at a natural flowing pace. Warm and friendly, lovable to young children, never scary. This line: ",
+    "why": "Zophar, the young hothead: the highest voice of the pack"
+   }
+  }
+ },
+ "lines": {
+  "jb_01": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_02": {
+   "zh": {
+    "takes": 3,
+    "seed": 71
+   },
+   "en": {
+    "takes": 3,
+    "seed": 71
+   }
+  },
+  "jb_03": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_04": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_05": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 3,
+    "seed": 71
+   }
+  },
+  "jb_06": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_07": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_08": {
+   "zh": {
+    "takes": 3,
+    "seed": 71
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_09": {
+   "zh": {
+    "takes": 2
+   },
+   "en": {
+    "takes": 2
+   }
+  },
+  "jb_10": {
+   "zh": {
+    "takes": 2
+   },
+   "en": {
+    "takes": 2
+   }
+  },
+  "jb_11": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_12": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_13": {
+   "zh": {
+    "takes": 2
+   },
+   "en": {
+    "takes": 2
+   }
+  },
+  "jb_14": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 3,
+    "seed": 71
+   }
+  },
+  "jb_15": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_16": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_17": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 3,
+    "seed": 71
+   }
+  },
+  "jb_18": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_19": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_20": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_21": {
+   "zh": {
+    "takes": 2
+   },
+   "en": {
+    "takes": 2
+   }
+  },
+  "jb_22": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_23": {
+   "zh": {
+    "takes": 3,
+    "seed": 71
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_24": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_25": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_26": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_27": {
+   "zh": {
+    "takes": 2
+   },
+   "en": {
+    "takes": 2
+   }
+  },
+  "jb_28": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_29": {
+   "zh": {
+    "takes": 3,
+    "seed": 71
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_30": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 3,
+    "seed": 71
+   }
+  },
+  "jb_31": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_32": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 3,
+    "seed": 71
+   }
+  },
+  "jb_33": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_34": {
+   "zh": {
+    "takes": 1
+   },
+   "en": {
+    "takes": 1
+   }
+  },
+  "jb_35": {
+   "zh": {
+    "takes": 2
+   },
+   "en": {
+    "takes": 2
+   }
+  }
+ }
+}
