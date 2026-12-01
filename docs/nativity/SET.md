@@ -11,6 +11,12 @@ pieces, ground, zone mapping, occlusion fix, armatures and clips are new. Contra
   `fireFlame` (skinned) + `fireRing` (static), `flockMesh`, `starMesh` are children. `sheep1..4` are the flock's
   root bones (glTF nodes, one per sheep, at each sheep's feet). VERIFY PASS: 0 missing, 28,923 triangles on the
   re-imported GLB (budget 60k), 0 UVs outside 0..1, every node under `stable`.
+- **`meadow`** (2026-12-02 detail pass, owner: 「草地是一块平涂的亮绿，像塑料」): ~1,400 tufts of double-sided
+  grass blades over the grass zone, thicker in patches, a row of taller tufts along every road and stable-floor edge
+  (half on the earth) so grass and earth meet softly, ~65 stones on the road edges and in the grass, ~55 flowers.
+  No raster: blades take the meadow's texel (the child's grass colour), 7 % dry blades the hay's (18 % on the
+  edges), stones the rock's, flowers the star's and the wool's. Clear of every mark and walk by 0.03, of footprints by
+  0.012, and of the hills. Set total 40,709 triangles (budget raised to 75k).
 - **Clips** (StoryDirector loops every set clip): `donkey_idle` 6 s (head nod, ear twitches, tail swish),
   `fire_flicker` 2 s (three flame tongues stretch and sway), `sheep_idle` 4 s (head bob, breathing),
   `star_twinkle` 8 s (±22° swing about its centre + 7 % pulse). Each clip only targets its own armature's joints;

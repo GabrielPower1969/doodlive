@@ -18,7 +18,8 @@ Outputs (assets/<id>/sheet/ unless noted; names read by Unity's StorySetup)
 Run from the repo root:
   python3 tools/story/make_sheet.py esther                                                build the sheet
   STORY_OUT_ROOT=/tmp/x python3 tools/story/make_sheet.py esther       same, outputs under /tmp/x/assets/<id>/sheet and
-      /tmp/x/print (inputs still from the repo): to compare a story's sheet without touching the committed one
+      /tmp/x/print (inputs still from the repo): to compare a story's sheet without touching the committed one;
+      STORY_IN_ROOT=/tmp/x also reads assets/<id>/ (design.json, model/) from there: a staged rebuild end to end
   blender -b --factory-startup --python tools/story/make_sheet.py -- esther render        set + cast wearing the demo
       colouring, phone view etc. -> assets/<id>/sheet/textured_*.png (look: colours must land on the right parts)
 """
@@ -27,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_ROOT = Path(os.environ.get("STORY_OUT_ROOT", str(ROOT)))          # where sheet/ and print/ outputs go
+IN_ROOT = Path(os.environ.get("STORY_IN_ROOT", str(ROOT)))            # where assets/<id>/ inputs come from (staging)
 WORK = Path(os.environ.get("STORY_WORK", "/tmp/story_work"))
 SS = 2
 INK = (0x26, 0x20, 0x19)
@@ -36,7 +38,7 @@ DECOR_GAP_PX = 4
 def setup(sid):
     global SID, A, OUT, MODEL, DESIGN, SH, PW, PH, AX, AY, AW, AH, ART_H, LINE_PX, DETAIL_PX, STORY
     SID = sid
-    A = ROOT / "assets" / sid
+    A = IN_ROOT / "assets" / sid
     OUT = OUT_ROOT / "assets" / sid / "sheet"; MODEL = A / "model"
     DESIGN = json.load(open(A / "design.json"))
     SH = DESIGN["sheet"]

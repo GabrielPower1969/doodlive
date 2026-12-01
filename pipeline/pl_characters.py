@@ -370,7 +370,7 @@ def mode_previews():
 
 # =============================================================================================== exec nt_characters.py
 NT_PATCHES = [   # (old, new, expected count) applied to nt_characters.py's source before it runs here
-    ('TRIS_MAX = 25000\n', 'TRIS_MAX = 25000\nPL_CONSTANTS()\n', 1),
+    ('TRIS_MAX = 40000\n', 'TRIS_MAX = 40000\nPL_CONSTANTS()\n', 1),
     ('def bones_david_space(ch, dg):', 'def _nt_bones_david_space(ch, dg):', 1),
     ('def design_doc(final=True):', 'def _nt_design_doc(final=True):', 1),
     ('def mode_design():', 'def _nt_mode_design():', 1),

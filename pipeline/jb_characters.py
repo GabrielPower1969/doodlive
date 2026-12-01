@@ -38,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NT_PATH = os.path.join(HERE, "nt_characters.py")
 
 # ------------------------------------------------------------------------------------------ the pack constants
-# (replace nt_characters.py's block from `SID = "nativity"` to `TRIS_MAX = 25000`; the NT_* names are kept so the
+# (replace nt_characters.py's block from `SID = "nativity"` to `TRIS_MAX = 40000`; the NT_* names are kept so the
 # rest of nt's code runs unchanged)
 CONSTANTS = r'''SID = "job"
 DG_PATH = os.path.join(HERE, "dg_build.py")
@@ -130,7 +130,7 @@ PATCHES = [   # (old, new, expected count) applied to the nt_characters.py sourc
 
 def patched_source():
     src = open(NT_PATH, encoding="utf-8").read()
-    src = _between(src, 'SID = "nativity"\n', 'TRIS_MAX = 25000\n', CONSTANTS)
+    src = _between(src, 'SID = "nativity"\n', 'TRIS_MAX = 40000\n', CONSTANTS)
     src = _between(src, '    sheet["title"].update({"hanzi": "耶稣降生"',
                    '    sheet["footer"]["lines"] = ["四个黑方块要完整拍进画面 · 不要涂到黑方块上", "路加福音 2 · 马太福音 2 · Luke 2 · Matthew 2"]\n',
                    TITLE)

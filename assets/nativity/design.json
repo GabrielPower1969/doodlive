@@ -15,11 +15,11 @@
  },
  "modelling": {
   "trisMax": {
-   "mary": 25000,
-   "joseph": 25000,
-   "shepherd": 25000,
-   "magus": 25000,
-   "baby": 25000
+   "mary": 40000,
+   "joseph": 40000,
+   "shepherd": 40000,
+   "magus": 40000,
+   "baby": 40000
   },
   "method": "one continuous box-modelled cage per body (skin), clothing as separate shells with thickness (Solidify) and hems, Subdivision Surface level 1 APPLIED before export; props are separate rigid meshes (one bone each)"
  },
@@ -2572,7 +2572,7 @@
    "gap": 76,
    "cy": 106,
    "label": "DoodLive · 涂上颜色，再用手机扫一扫",
-   "note": "box/gap/cy chosen 2026-12-02 so the title band's NCC against every other sheet is 0.48 (zacchaeus-style 92/20 gave 0.74)"
+   "note": "box/gap/cy chosen 2026-12-02 so the title band's NCC against every other sheet is 0.48 (zacchaeus-style 92/20 gave 0.74; tools/make_sheet_signatures.py)"
   },
   "footer": {
    "rect": [
@@ -2660,6 +2660,11 @@
     -0.53,
     0.0,
     -0.62
+   ],
+   "meadow": [
+    0.0,
+    0.0,
+    -0.0
    ],
    "sheep1": [
     -0.49,
@@ -3919,6 +3924,46 @@
     ],
     "heightMax": 0.1469,
     "tris": 2210
+   },
+   {
+    "id": "meadow",
+    "meshes": [
+     "meadow"
+    ],
+    "drawing": null,
+    "frontUV": null,
+    "namedTexels": {
+     "blade": [
+      "field",
+      "field"
+     ],
+     "dry": [
+      "stable",
+      "hay"
+     ],
+     "stone": [
+      "fire",
+      "rock"
+     ],
+     "flower": [
+      "star",
+      "star"
+     ],
+     "bloom": [
+      "field",
+      "wool"
+     ]
+    },
+    "zones": null,
+    "regions": [
+     "blade",
+     "bloom",
+     "dry",
+     "flower",
+     "stone"
+    ],
+    "heightMax": 0.0191,
+    "tris": 12106
    }
   ],
   "constUV": [
@@ -4001,6 +4046,46 @@
      0.35819
     ],
     "region": "field"
+   },
+   {
+    "node": "meadow/blade",
+    "uv": [
+     0.4035,
+     0.35819
+    ],
+    "region": "field"
+   },
+   {
+    "node": "meadow/dry",
+    "uv": [
+     0.3505,
+     0.74124
+    ],
+    "region": "hay"
+   },
+   {
+    "node": "meadow/stone",
+    "uv": [
+     0.8835,
+     0.65974
+    ],
+    "region": "rock"
+   },
+   {
+    "node": "meadow/flower",
+    "uv": [
+     0.8545,
+     0.8806
+    ],
+    "region": "star"
+   },
+   {
+    "node": "meadow/bloom",
+    "uv": [
+     0.5315,
+     0.37775
+    ],
+    "region": "wool"
    },
    {
     "node": "ground/grass@c",
@@ -4563,7 +4648,7 @@
       -0.452,
       0.015,
       -0.228,
-      0.2975
+      0.295
      ]
     },
     "joseph": {
@@ -4602,12 +4687,12 @@
     "baby": {
      "sheetX": -0.29,
      "sheetY": 0.425,
-     "height": 0.1299,
+     "height": 0.1485,
      "box": [
-      -0.3545,
+      -0.3635,
       0.4245,
-      -0.2245,
-      0.454
+      -0.215,
+      0.458
      ]
     }
    },
@@ -4686,7 +4771,7 @@
    "star": "#F2C23A"
   },
   "unpaintedHex": "#C4B98C",
-  "tris": 28603,
-  "budget": 60000
+  "tris": 40709,
+  "budget": 75000
  }
 }

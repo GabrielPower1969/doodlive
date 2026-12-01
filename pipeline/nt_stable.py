@@ -46,11 +46,12 @@ argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 MODE = argv[0] if argv else "all"
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-MODEL = os.path.join(ROOT, "assets/nativity/model")
-SETDIR = os.path.join(ROOT, "assets/nativity/set")
+ASSETS = os.environ.get("NT_ASSETS") or os.path.join(ROOT, "assets/nativity")     # NT_ASSETS: a staging copy
+MODEL = os.path.join(ASSETS, "model")
+SETDIR = os.path.join(ASSETS, "set")
 GLB = os.path.join(MODEL, "stable.glb")
 BLEND = os.path.join(MODEL, "stable.blend")
-DESIGN_JSON = os.path.join(ROOT, "assets/nativity/design.json")
+DESIGN_JSON = os.path.join(ASSETS, "design.json")
 ENV = "NT_"
 WORK = os.path.join(os.environ.get(ENV + "WORK", "/tmp/nativity_set"), "set")
 PAGE_MATERIAL = "nt_page"
@@ -60,7 +61,7 @@ for d in (MODEL, WORK, SETDIR):
 ART_H = 1.227
 PAGE = (1240, 1754)
 ART = (120, 283, 1000, 1227)
-MAX_TRIS = 60000
+MAX_TRIS = 75000          # 2026-12-02: + the meadow's grass tufts, stones and flowers (~25k)
 TAU = 2 * math.pi
 UP = (0.0, 1.0, 0.0)
 PAGE_RECT = (-0.62, 0.62, -1.51, 0.244)        # x0 x1 zBack zFront: the whole A4 sheet (page px 1240 x 1754)
@@ -134,7 +135,7 @@ PATHS = [   # story.py straight moves between consecutive marks of one actor
 ]
 EXEMPT = {"BENCH_J": {"bench"}, "STABLE_M": {"manger"}, "FIRE_S": {"rock"}}   # contact marks (sits / kneels at it)
 PROPOSED = {"ROAD_0J": (0.57, 0.16), "ROAD_1J": (0.31, -0.02)}   # Joseph's S04 offsets (+0.07, +0.01 / +0.02)
-TERRAIN = {"ground"}
+TERRAIN = {"ground", "meadow"}
 HARD_PTS = [(v[0], v[1]) for v in MARKS.values()]
 HARD_SEGS = [((MARKS[a][0], MARKS[a][1]), (MARKS[b][0], MARKS[b][1])) for _, ls in PATHS for a, b in zip(ls[:-1], ls[1:])]
 SOFT_SEGS = []
@@ -898,6 +899,112 @@ def build_olives(root):
     return make_obj("olives", mb, root, origin=(OLIVES[0][0], 0.0, OLIVES[0][1]), smooth_angle=60)
 
 
+# ============================================================================================ meadow (detail pass)
+def build_meadow(root):
+    """`meadow` (2026-12-02 detail pass, owner: "草地是一块平涂的亮绿，像塑料"): tufts of grass blades over the grass
+    zone, denser and taller along the road and stable-floor edges so grass and earth meet softly instead of at a cut;
+    some dry blades; small stones along the road edges and here and there; a few flowers. No raster: blades take the
+    meadow's texel (the child's grass colour), dry blades the hay's, stones the rock's, flowers the star's and the
+    wool's, so every colour still comes from the page. Light and shadow on the blades make the texture. Clear of every
+    mark and walk (0.03: the robes cover the low tufts), of footprints (+0.012) and of the hills."""
+    rnd = random.Random(23)
+    mb = MB()
+    mb.nr = True
+    rps = road_polys(); fp = floor_poly(); feat = [np.asarray(p) for p in FEATURES]
+    edges = rps + [fp]
+    x0, x1, z0, z1 = PAGE_RECT
+
+    def edge_d(x, z):                                  # + outside every road / floor, - inside one
+        P = np.array([[x, z]])
+        d = min(float(_edge_dist(P, p)[0]) for p in edges)
+        return -d if any(in_poly((x, z), p) for p in edges) else d
+
+    def feat_ok(x, z, m):
+        P = np.array([[x, z]])
+        return all(not in_poly((x, z), p) and float(_edge_dist(P, p)[0]) > m for p in feat)
+
+    def ground_h(x, z):
+        e = edge_d(x, z)
+        if e < 0:
+            return 0.0007 if in_poly((x, z), fp) else 0.0009
+        return 0.0005 + grass_relief(x, z, rps, fp, feat)
+
+    def blade_tri(base, yaw, tilt, h, w, reg):
+        """one double-sided triangle blade (separate front / back vertices: flat light on both sides)"""
+        bx, bz = base
+        y0 = ground_h(bx, bz) - 0.0004
+        dx, dz = math.cos(yaw), math.sin(yaw)          # the blade leans this way
+        sx, sz = -dz, dx                               # its width runs this way
+        tip = (bx + dx * h * tilt, y0 + h, bz + dz * h * tilt)
+        L = (bx - sx * w / 2, y0, bz - sz * w / 2); R = (bx + sx * w / 2, y0, bz + sz * w / 2)
+        n = Vector((dx * 0.9, -tilt * 0.4 + 0.25, dz * 0.9))
+        for sgn in (1, -1):
+            mb.fo([mb.v(*L), mb.v(*R), mb.v(*tip)], reg, tuple(n * sgn))
+
+    def tuft(x, z, scale, dry=0.07):
+        nb = 3 if rnd.random() < 0.55 else 4
+        a0 = rnd.uniform(0, TAU)
+        for k in range(nb):
+            a = a0 + TAU * k / nb + rnd.uniform(-0.5, 0.5)
+            r = rnd.uniform(0.0008, 0.0030) * scale
+            h = rnd.uniform(0.0065, 0.0125) * scale
+            w = rnd.uniform(0.0030, 0.0042) * min(1.3, scale)
+            blade_tri((x + r * math.cos(a), z + r * math.sin(a)), a, rnd.uniform(0.25, 0.55), h, w,
+                      "dry" if rnd.random() < dry else "blade")
+
+    n_t = n_s = n_f = 0
+    step = 0.022
+
+    def patch(x, z):                                   # 0..1: where the grass grows thick and tall (not a lattice)
+        return min(1.0, max(0.0, 0.5 + 0.30 * math.sin(11.0 * x + 0.7) * math.sin(9.0 * z + 2.1)
+                            + 0.25 * math.sin(23.0 * x - 17.0 * z + 1.3)))
+    for j, z in enumerate(np.arange(-0.895, z1 - 0.008, step)):
+        for x in np.arange(x0 + 0.010 + (j % 2) * step / 2, x1 - 0.008, step):
+            x_ = float(x + rnd.uniform(-0.4, 0.4) * step); z_ = float(z + rnd.uniform(-0.4, 0.4) * step)
+            if not (x0 + 0.008 < x_ < x1 - 0.008 and z0 < z_ < z1 - 0.008):
+                continue
+            e = edge_d(x_, z_)
+            if e < 0.004 or not feat_ok(x_, z_, 0.012) or clear_dist(x_, z_) < 0.030:
+                continue
+            g = patch(x_, z_)
+            if rnd.random() < 0.45 + 0.50 * g:
+                tuft(x_, z_, rnd.uniform(0.80, 1.05) * (0.85 + 0.35 * g)); n_t += 1
+            if rnd.random() < 0.010:
+                gy = ground_h(x_ + 0.008, z_ - 0.006)
+                lumpy(mb, (x_ + 0.008, gy, z_ - 0.006), rnd.uniform(0.0040, 0.0065), "stone", seg=6, rings=3,
+                      sh=0.55, amp=0.28, seed=rnd.uniform(0, 50), smooth=True, flat_bottom=gy); n_s += 1
+            if rnd.random() < 0.035 and clear_dist(x_, z_) > 0.05:
+                c = (x_ - 0.006, z_ + 0.005); hh = ground_h(*c) + rnd.uniform(0.006, 0.009)
+                reg = "flower" if rnd.random() < 0.6 else "bloom"
+                for k in range(5):                     # five petals round a raised centre, facing up
+                    a = TAU * k / 5 + rnd.uniform(-0.2, 0.2)
+                    p0 = (c[0], hh, c[1]); p1 = (c[0] + 0.0040 * math.cos(a - 0.45), hh + 0.0006, c[1] + 0.0040 * math.sin(a - 0.45))
+                    p2 = (c[0] + 0.0040 * math.cos(a + 0.45), hh + 0.0006, c[1] + 0.0040 * math.sin(a + 0.45))
+                    for sgn in (1, -1):
+                        mb.fo([mb.v(*p0), mb.v(*p1), mb.v(*p2)], reg, (0, sgn, 0))
+                blade_tri((c[0], c[1]), rnd.uniform(0, TAU), 0.1, hh - ground_h(*c), 0.0012, "blade"); n_f += 1
+    # the soft border: a row of taller tufts along every road / floor edge, half on the earth, with stones
+    for poly in edges:
+        ring = _resample(np.asarray(poly), 0.016)
+        for i, (x, z) in enumerate(ring):
+            x = float(x) + rnd.uniform(-0.004, 0.004); z = float(z) + rnd.uniform(-0.004, 0.004)
+            if not (x0 + 0.008 < x < x1 - 0.008 and z0 < z < z1 - 0.008) or z < -0.895:
+                continue
+            if not feat_ok(x, z, 0.010) or clear_dist(x, z) < 0.030:
+                continue
+            if rnd.random() < 0.80:
+                tuft(x, z, rnd.uniform(1.05, 1.45), dry=0.18); n_t += 1
+            if rnd.random() < 0.22:
+                c = np.asarray(poly).mean(0); d = np.array([x, z]) - c; d = d / (np.linalg.norm(d) + 1e-9)
+                sx, sz = x - 0.010 * float(d[0]), z - 0.010 * float(d[1])      # a little inside, on the earth
+                if clear_dist(sx, sz) > 0.030 and edge_d(sx, sz) < 0.0:
+                    gy = ground_h(sx, sz)
+                    lumpy(mb, (sx, gy, sz), rnd.uniform(0.0035, 0.0070), "stone", seg=6, rings=3, sh=0.5,
+                          amp=0.30, seed=rnd.uniform(0, 50), smooth=True, flat_bottom=gy); n_s += 1
+    print("MEADOW", n_t, "tufts", n_s, "stones", n_f, "flowers", len(mb.F), "faces")
+    return make_obj("meadow", mb, root, smooth_angle=30, merge=False)
+
+
 # ============================================================================================ hills, ground
 def hill_top(x):
     return 0.112 + 0.042 * math.sin(5.3 * x + 0.9) + 0.020 * math.sin(13.0 * x + 2.2) + 0.008 * math.sin(29 * x)
@@ -956,6 +1063,19 @@ FEATURES = [_rect(WALL[0], WALL[1], WALL[2], WALL[3]), _rect(*HOUSE[:4]), _rect(
            [_circle(s[0], 0.05) for s in SHEEP] + [_circle(o[:2], 0.05) for o in OLIVES]
 
 
+def grass_relief(x, z, rps, fp, feat):
+    """gentle relief of the grass zone (<= 0.006), flat within 0.06..0.16 of every mark, path, road, floor, footprint"""
+    d = clear_dist(x, z)
+    P = np.array([[x, z]])
+    for p in rps + [fp]:
+        d = min(d, float(_edge_dist(P, p)[0]) if not in_poly((x, z), p) else 0.0)
+    for p in feat:
+        d = min(d, float(_edge_dist(P, p)[0]) if not in_poly((x, z), p) else 0.0)
+    w = min(1.0, max(0.0, (d - 0.06) / 0.10)); w = w * w * (3 - 2 * w)
+    n = 0.5 + 0.30 * math.sin(9.0 * x + 1.3) * math.sin(7.0 * z + 0.4) + 0.20 * math.sin(17 * x - 11 * z + 2.0)
+    return 0.006 * w * min(1.0, max(0.0, n))
+
+
 def build_ground(root):
     """`ground`: ONE mesh over the whole page rectangle (no holes), zones grass / road / floor (separate vertices at the
     zone borders), gentle relief (<= 0.006) on the grass only, fading to flat within 0.06..0.16 of every mark, path,
@@ -987,15 +1107,7 @@ def build_ground(root):
         return "grass"
 
     def relief(x, z):
-        d = clear_dist(x, z)
-        P = np.array([[x, z]])
-        for p in rps + [fp]:
-            d = min(d, float(_edge_dist(P, p)[0]) if not in_poly((x, z), p) else 0.0)
-        for p in feat:
-            d = min(d, float(_edge_dist(P, p)[0]) if not in_poly((x, z), p) else 0.0)
-        w = min(1.0, max(0.0, (d - 0.06) / 0.10)); w = w * w * (3 - 2 * w)
-        n = 0.5 + 0.30 * math.sin(9.0 * x + 1.3) * math.sin(7.0 * z + 0.4) + 0.20 * math.sin(17 * x - 11 * z + 2.0)
-        return 0.006 * w * min(1.0, max(0.0, n))
+        return grass_relief(x, z, rps, fp, feat)
     base = {"grass": 0.0005, "road": 0.0009, "floor": 0.0007}
     mb = MB()
     idx = {k: {} for k in base}
@@ -1064,14 +1176,16 @@ CONSTS = {"shed": {"wood": ("manger", "wood"), "lantern": ("star", "star")},
           "inn": {"glow": ("star", "star"), "beam": ("manger", "wood"), "innDoor": ("inn", "innDoor")},
           "fireFlame": {"flame": ("fire", "flame")},
           "fireRing": {"log": ("manger", "wood")},
-          "olives": {"trunk": ("manger", "wood"), "crown": ("field", "field")}}
+          "olives": {"trunk": ("manger", "wood"), "crown": ("field", "field")},
+          "meadow": {"blade": ("field", "field"), "dry": ("stable", "hay"), "stone": ("fire", "rock"),
+                     "flower": ("star", "star"), "bloom": ("field", "wool")}}
 # zone maps: ground zones and the hills sample one clean rectangle of a printed swatch region (affine in the page)
 ZONES = {"ground": {"grass": ("field", "field"), "road": ("house", "road"), "floor": ("stable", "hay")},
          "hills": {"hill": ("field", "field")}}
 ZONE_BOX = {"grass": PAGE_RECT, "road": None, "floor": (FLOOR_ZONE[0], FLOOR_ZONE[1], FLOOR_ZONE[2], FLOOR_ZONE[3])}
 RS = [1]
 ORDER = ["ground", "hills", "shed", "manger", "donkey", "house", "bench", "inn", "fire", "rock", "flock", "star",
-         "olives"]
+         "olives", "meadow"]
 MESH_OF = {"donkey": "donkeyBody", "fire": "fireFlame", "flock": "flockMesh", "star": "starMesh"}
 HIDDEN = ["star"]
 ANIMS = {"donkey_idle": {"node": "donkey", "mesh": "donkeyBody", "length": 6.0},
@@ -1387,6 +1501,7 @@ def mode_build():
     rigs["flock"], objs["flockMesh"] = build_flock(root)
     rigs["star"], objs["starMesh"] = build_star(root)
     objs["olives"] = build_olives(root)
+    objs["meadow"] = build_meadow(root)
     tmp = {"tpl_field": tpl_field(), "tpl_house": tpl_road()}
     bpy.context.view_layer.update()
     src = raster_sources(objs, tmp)

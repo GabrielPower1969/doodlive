@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SID = "nativity"
 DG_ANIM = os.path.join(HERE, "dg_animate.py")
-NT = os.path.join(ROOT, "assets", SID)
+NT = os.environ.get("NT_ASSETS") or os.path.join(ROOT, "assets", SID)      # NT_ASSETS: a staging copy
 NT_WORK = os.path.join(os.environ.get("NT_WORK", "/tmp/nativity_work"), "anim")
 BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
 NT_CHARS = ("mary", "joseph", "shepherd", "magus", "baby")
@@ -79,7 +79,7 @@ if not IN_BLENDER:
 
 # =============================================================================================== Blender half
 PATCHES = [
-    ('DG = os.path.join(ROOT, "assets/david-goliath")', 'DG = os.path.join(ROOT, "assets/nativity")', 1),
+    ('DG = os.path.join(ROOT, "assets/david-goliath")', 'DG = NT', 1),
     ('BLEND = os.path.join(MODEL, "dg_characters.blend")', 'BLEND = os.path.join(MODEL, "characters.blend")', 1),
     ('WORK = os.environ.get("DG_ANIM_WORK") or os.path.join(os.environ.get("DG_WORK", "/tmp/dg_work"), "anim")',
      'WORK = NT_WORK', 1),

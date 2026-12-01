@@ -26,12 +26,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SID = "nativity"
 DG_PATH = os.path.join(HERE, "dg_build.py")
-NT_ASSETS = os.path.join(ROOT, "assets", SID)
+NT_ASSETS = os.environ.get("NT_ASSETS") or os.path.join(ROOT, "assets", SID)   # NT_ASSETS: build into a staging copy
 NT_MODEL = os.path.join(NT_ASSETS, "model")
 NT_SHEET = os.path.join(NT_ASSETS, "sheet")
 NT_WORK = os.path.join(os.environ.get("NT_WORK", "/tmp/nativity_work"), "chars")
 NT_DESIGN_JSON = os.path.join(NT_ASSETS, "design.json")
-FACE_DIR = os.path.join(ROOT, "docs", SID, "design", "faces")
+FACE_DIR = os.environ.get("NT_FACES") or os.path.join(ROOT, "docs", SID, "design", "faces")
 DG_DESIGN = os.path.join(ROOT, "assets/david-goliath/design.json")
 BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
 
@@ -74,7 +74,8 @@ CLIP_EXPRESSION = {
     "magus": {"idle": "kind", "walk": "kind", "point": "wonder", "kneel_give": "kind"},
     "baby": {"idle": "sleep", "sleep": "sleep", "wiggle": "awake"},
 }
-TRIS_MAX = 25000
+# 2026-12-02 detail pass: folds, veil, locks; other packs run 40-58k (Joseph) and 90k (Gabriel) per actor on the A53
+TRIS_MAX = 40000
 
 
 def rect_of(ch):
@@ -234,96 +235,171 @@ def mode_design():
 
 
 # =============================================================================================== face decals (PIL)
-EYE_L, EYE_R, EYE_Y, BROW_Y, MOUTH_Y = 372, 140, 151, 92, 404     # 512 px decal, David's landmarks
+# 512 px decal over David's face rectangle (x -0.0175..0.0175, y 0.2425..0.2775 in David space; 1 px = 0.068 mm of
+# the model). 2026-12-02 detail pass (owner: "眼睛太小"): children's-animation eyes, measured on the phone where a
+# figure is ~1/10 of the screen and the decal is ~32 px wide (factor 1/16): eye white 136 x 104 px (was 124 x 68),
+# iris r 40 (was 27), lid and brow strokes 18-22 px (were 4-13, i.e. under one phone pixel), a thick mouth.
+# Rule: every stroke >= 14 px and every shape >= 24 px across, so it survives the 1/16 mip on the phone (LESSONS L42).
+EYE_L, EYE_R, EYE_Y, BROW_Y, MOUTH_Y = 378, 134, 160, 84, 404
 
 
 def draw_face(ch, ex, path):
-    from PIL import Image, ImageDraw, ImageFilter
+    from PIL import Image, ImageDraw, ImageFilter, ImageChops
     S = 4; W = 512 * S
-    im = Image.new("RGBA", (W, W), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    ink = (38, 30, 24, 255)
-    brow_col = {"mary": (96, 60, 36, 255), "joseph": (60, 40, 28, 255), "shepherd": (90, 76, 64, 255),
-                "magus": (210, 205, 195, 255), "baby": (120, 86, 60, 255)}[ch]
-    iris = {"mary": (110, 72, 40), "joseph": (86, 56, 34), "shepherd": (96, 70, 44), "magus": (70, 48, 30),
-            "baby": (80, 62, 46)}[ch]
-    big = 1.18 if ch == "baby" else (1.05 if ch == "mary" else 1.0)
+    im = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    ink = (44, 30, 22, 255)
+    brow_col = {"mary": (92, 56, 34, 255), "joseph": (58, 38, 26, 255), "shepherd": (84, 68, 54, 255),
+                "magus": (236, 232, 222, 255), "baby": (122, 88, 62, 255)}[ch]
+    iris = {"mary": (122, 78, 40), "joseph": (92, 58, 32), "shepherd": (104, 74, 42), "magus": (78, 52, 30),
+            "baby": (88, 66, 46)}[ch]
+    big = 1.10 if ch == "baby" else 1.0
+    girl = ch in ("mary", "baby")
     mode = {"sleep": "closed", "humble": "down", "love": "happy", "joy": "happy", "wow": "wide", "surprised": "wide",
             "wonder": "up", "coo": "open", "awake": "open"}.get(ex, "open")
 
     def P(x, y): return (x * S, y * S)
 
-    def line(pts, w, col=ink):
+    def layer():
+        return Image.new("RGBA", (W, W), (0, 0, 0, 0))
+
+    def line(d, pts, w, col=ink):
         pts = [P(*p) for p in pts]
         d.line(pts, fill=col, width=int(w * S), joint="curve")
         for p in (pts[0], pts[-1]):
             r = w * S / 2; d.ellipse((p[0] - r, p[1] - r, p[0] + r, p[1] + r), fill=col)
 
-    def arc_pts(cx, cy, rx, ry, a0, a1, n=24):
+    def taper(d, pts, w0, w1, col=ink):
+        """a stroke whose width runs from w0 to w1 (brows, lids, lashes): overlapping discs"""
+        acc = []
+        for a, b in zip(pts, pts[1:]):
+            n = max(2, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 1.5))
+            for i in range(n):
+                t = i / n; acc.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+        acc.append(pts[-1])
+        for i, (x, y) in enumerate(acc):
+            r = (w0 + (w1 - w0) * i / max(1, len(acc) - 1)) * S / 2
+            d.ellipse((x * S - r, y * S - r, x * S + r, y * S + r), fill=col)
+
+    def arc_pts(cx, cy, rx, ry, a0, a1, n=32):
         return [(cx + rx * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cy + ry * math.sin(math.radians(a0 + (a1 - a0) * i / n)))
                 for i in range(n + 1)]
-    for side, ex_ in (("L", EYE_L), ("R", EYE_R)):
-        sx = 1 if side == "L" else -1
-        rx, ry = 62 * big, (34 if mode != "wide" else 44) * big
-        if mode in ("open", "wide", "up"):
-            d.ellipse((*P(ex_ - rx, EYE_Y - ry), *P(ex_ + rx, EYE_Y + ry)), fill=(255, 255, 255, 255), outline=ink, width=4 * S)
-            ir = (27 if mode != "wide" else 24) * big; dy = -12 if mode == "up" else 2
-            ix = ex_ - sx * 2
-            d.ellipse((*P(ix - ir, EYE_Y + dy - ir), *P(ix + ir, EYE_Y + dy + ir)), fill=(*iris, 255))
-            pr = ir * 0.5
-            d.ellipse((*P(ix - pr, EYE_Y + dy - pr), *P(ix + pr, EYE_Y + dy + pr)), fill=(25, 18, 14, 255))
-            hr = ir * 0.32
-            d.ellipse((*P(ix + 0.35 * ir - hr, EYE_Y + dy - 0.45 * ir - hr), *P(ix + 0.35 * ir + hr, EYE_Y + dy - 0.45 * ir + hr)),
-                      fill=(255, 255, 255, 255))
-            line(arc_pts(ex_, EYE_Y + 4, rx + 3, ry + 6, 200, 340), 13)              # heavy upper lid
-            if ch in ("mary", "baby"):                                               # lashes at the outer corner
-                ox = ex_ + sx * (rx - 2)
-                for k_ in range(3):
-                    a = math.radians(-40 - 22 * k_)
-                    line([(ox - sx * 13 * k_, EYE_Y - ry * 0.6 - 4 * k_), (ox - sx * 13 * k_ + sx * 22 * math.cos(a), EYE_Y - ry * 0.6 - 4 * k_ + 22 * math.sin(a))], 6)
-        elif mode == "closed":
-            line(arc_pts(ex_, EYE_Y - 6, rx * 0.95, ry * 0.9, 20, 160), 12)
-            if ch in ("mary", "baby"):
-                for k_ in range(3):
-                    x0 = ex_ - 30 + 30 * k_
-                    line([(x0, EYE_Y + ry * 0.78), (x0 + sx * 5, EYE_Y + ry * 0.78 + 15)], 5)
-        elif mode == "down":
-            line(arc_pts(ex_, EYE_Y - 3, rx * 0.95, ry * 0.7, 20, 160), 12)
-        elif mode == "happy":
-            line(arc_pts(ex_, EYE_Y + 16, rx * 0.9, ry * 1.1, 200, 340), 13)
-    # brows
-    lift = {"wow": -20, "surprised": -22, "wonder": -16, "humble": 6, "sleep": 8, "love": -6, "joy": -8}.get(ex, 0)
-    bw = 10 if ch in ("mary", "baby") else (17 if ch in ("joseph", "magus") else 15)
-    for ex_, sx in ((EYE_L, 1), (EYE_R, -1)):
-        tilt = -12 if ex in ("humble",) else 0
-        pts = [(ex_ - sx * 62, BROW_Y + lift + 14 + tilt), (ex_ - sx * 14, BROW_Y + lift - 4), (ex_ + sx * 56, BROW_Y + lift + 10 - tilt)]
-        line(pts, bw, brow_col)
-    # cheeks
-    if ch in ("mary", "baby") or ex in ("joy", "love"):
+
+    d = ImageDraw.Draw(im)
+    # cheeks first (under everything)
+    if girl or ex in ("joy", "love"):
+        blush = layer(); bd = ImageDraw.Draw(blush)
         for ex_ in (EYE_L, EYE_R):
-            blush = Image.new("RGBA", (W, W), (0, 0, 0, 0)); bd = ImageDraw.Draw(blush)
-            bd.ellipse((*P(ex_ - 50, EYE_Y + 62), *P(ex_ + 50, EYE_Y + 104)), fill=(235, 120, 110, 90))
-            im.alpha_composite(blush.filter(ImageFilter.GaussianBlur(10 * S)))
+            bd.ellipse((*P(ex_ - 50, EYE_Y + 78), *P(ex_ + 50, EYE_Y + 120)), fill=(236, 112, 104, 120))
+        im.alpha_composite(blush.filter(ImageFilter.GaussianBlur(9 * S)))
+    for ex_, sx in ((EYE_L, 1), (EYE_R, -1)):           # sx = +1: the eye on the decal's right (outer corner to +x)
+        rx, ry = 66 * big, (52 if mode != "wide" else 60) * big
+        cy = EYE_Y
+        if mode in ("open", "wide", "up", "down"):
+            # sclera: a soft almond (a superellipse a little flatter at the bottom)
+            eye = layer(); ed = ImageDraw.Draw(eye)
+            pts = []
+            for i in range(72):
+                a = 2 * math.pi * i / 72
+                c, s = math.cos(a), math.sin(a)
+                yy = ry * (s if s < 0 else 0.86 * s)                       # top rounder, bottom flatter
+                pts.append(P(ex_ + rx * math.copysign(abs(c) ** 0.85, c), cy + yy))
+            ed.polygon(pts, fill=(255, 255, 255, 255))
+            mask = eye.split()[3]
+            # iris + pupil + two catch-lights, clipped to the sclera
+            ir = (40 if mode != "wide" else 34) * big
+            dy = {"up": -16, "down": 14}.get(mode, 4); ix = ex_ - sx * 3
+            irl = layer(); idr = ImageDraw.Draw(irl)
+            dark = tuple(int(v * 0.55) for v in iris)
+            idr.ellipse((*P(ix - ir, cy + dy - ir), *P(ix + ir, cy + dy + ir)), fill=(*dark, 255))
+            idr.ellipse((*P(ix - ir * 0.84, cy + dy - ir * 0.84), *P(ix + ir * 0.84, cy + dy + ir * 0.84)), fill=(*iris, 255))
+            lite = tuple(min(255, int(v * 1.35 + 30)) for v in iris)       # lighter lower half of the iris
+            idr.chord((*P(ix - ir * 0.7, cy + dy - ir * 0.2), *P(ix + ir * 0.7, cy + dy + ir * 0.8)), 0, 180, fill=(*lite, 255))
+            pr = ir * 0.48
+            idr.ellipse((*P(ix - pr, cy + dy - pr), *P(ix + pr, cy + dy + pr)), fill=(20, 14, 12, 255))
+            h1 = ir * 0.34; hx, hy = ix + 0.36 * ir, cy + dy - 0.40 * ir
+            idr.ellipse((*P(hx - h1, hy - h1), *P(hx + h1, hy + h1)), fill=(255, 255, 255, 255))
+            h2 = ir * 0.15; hx, hy = ix - 0.40 * ir, cy + dy + 0.38 * ir
+            idr.ellipse((*P(hx - h2, hy - h2), *P(hx + h2, hy + h2)), fill=(255, 255, 255, 235))
+            eye.alpha_composite(Image.composite(irl, layer(), ImageChops.multiply(mask, irl.split()[3])))
+            if mode == "down":                                            # heavy lid over the top half (humble)
+                lid = layer(); ld = ImageDraw.Draw(lid)
+                ld.rectangle((*P(ex_ - rx - 4, cy - ry - 4), *P(ex_ + rx + 4, cy - ry * 0.05)), fill=(0, 0, 0, 255))
+                eye = Image.composite(layer(), eye, lid.split()[3])
+            im.alpha_composite(eye)
+            d = ImageDraw.Draw(im)
+            # upper lid: a thick dark arc, heaviest at the outer corner, with a flick (+ lashes for the women / baby)
+            lid_y = cy - ry * 0.05 if mode == "down" else cy
+            top = [(ex_ + rx * math.cos(math.radians(a)), lid_y + (ry if mode != "down" else ry * 0.1) * math.sin(math.radians(a)) * (1.0 if mode != "down" else 1.0) - 2)
+                   for a in range(190, 351, 8)]
+            if mode == "down":
+                top = [(x, lid_y + 2 + 6 * math.sin(math.pi * i / (len(top) - 1))) for i, (x, _) in enumerate(top)]
+            if sx < 0:
+                top = top[::-1]
+            taper(d, top, 12, 22)
+            ox, oy = top[-1]
+            taper(d, [(ox, oy), (ox + sx * 14, oy - 9)], 18, 8)
+            if girl:
+                for k_ in range(3):
+                    bx = ox - sx * (6 + 16 * k_); by = oy - 6 + 4 * k_
+                    if mode == "down":
+                        by = oy + 8
+                    taper(d, [(bx, by), (bx + sx * 13, by - 19 + 5 * k_)], 9, 4)
+            # lower lid: a short soft line under the outer half
+            low = [(ex_ + sx * rx * math.cos(math.radians(a)), cy + ry * 0.86 * math.sin(math.radians(a)) + 1) for a in range(60, 12, -8)]
+            taper(d, low, 4, 7, (110, 70, 52, 200))
+        elif mode == "closed":
+            pts = arc_pts(ex_, cy - 6, rx * 0.95, ry * 0.75, 18, 162)
+            taper(d, pts if sx > 0 else pts[::-1], 14, 20)
+            if girl:
+                for k_ in range(3):
+                    x0 = ex_ + sx * (14 - 24 * k_)
+                    taper(d, [(x0, cy + ry * 0.68), (x0 + sx * 7, cy + ry * 0.68 + 17)], 8, 4)
+        elif mode == "happy":
+            pts = arc_pts(ex_, cy + 22, rx * 0.88, ry * 1.05, 200, 340)
+            taper(d, pts if sx > 0 else pts[::-1], 16, 20)
+    # brows
+    lift = {"wow": -22, "surprised": -24, "wonder": -18, "humble": 6, "sleep": 10, "love": -6, "joy": -10}.get(ex, 0)
+    bw = (15, 20) if girl else ((20, 26) if ch in ("joseph", "magus") else (18, 24))
+    for ex_, sx in ((EYE_L, 1), (EYE_R, -1)):
+        tilt = -12 if ex == "humble" else 0
+        pts = [(ex_ - sx * 58, BROW_Y + lift + 16 + tilt), (ex_ - sx * 18, BROW_Y + lift - 2), (ex_ + sx * 30, BROW_Y + lift - 4),
+               (ex_ + sx * 62, BROW_Y + lift + 10 - tilt)]
+        taper(d, pts, bw[1], bw[0], brow_col)
+    # nose: a soft shadow and a small curve (reads on the 3/4 views; the head has a modelled nose)
+    sh = layer(); sd = ImageDraw.Draw(sh)
+    sd.ellipse((*P(232, 300), *P(280, 336)), fill=(150, 80, 60, 70))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7 * S)))
+    d = ImageDraw.Draw(im)
+    line(d, arc_pts(256, 316, 18, 10, 20, 160, 12), 7, (150, 92, 70, 190))
     # mouth
     mx, my = 256, MOUTH_Y
-    lip = (170, 70, 60, 255) if ch == "mary" else ink
-    mw = 0.78 if ch in ("mary", "baby") else 1.0
-    if ex in ("talk",):
-        d.ellipse((*P(mx - 46 * mw, my - 26), *P(mx + 46 * mw, my + 30)), fill=(122, 40, 34, 255), outline=ink, width=8 * S)
-        d.ellipse((*P(mx - 26 * mw, my + 6), *P(mx + 26 * mw, my + 24)), fill=(214, 104, 96, 255))
+    lip = (178, 62, 58, 255) if girl else ink
+    mouth_dark, tongue = (112, 34, 30, 255), (222, 108, 100, 255)
+    mw = 0.82 if girl else 1.0
+    if ex == "talk":
+        d.ellipse((*P(mx - 50 * mw, my - 24), *P(mx + 50 * mw, my + 34)), fill=mouth_dark, outline=ink, width=9 * S)
+        d.ellipse((*P(mx - 30 * mw, my + 8), *P(mx + 30 * mw, my + 28)), fill=tongue)
+        d.rectangle((*P(mx - 30 * mw, my - 18), *P(mx + 30 * mw, my - 8)), fill=(250, 246, 240, 255))
     elif ex in ("wow", "surprised", "coo"):
-        r = 30 if ex != "coo" else 22
-        d.ellipse((*P(mx - r * 0.8, my - r), *P(mx + r * 0.8, my + r)), fill=(122, 40, 34, 255), outline=ink, width=8 * S)
-    elif ex in ("joy",):
-        d.chord((*P(mx - 74, my - 46), *P(mx + 74, my + 52)), 0, 180, fill=(122, 40, 34, 255), outline=ink, width=8 * S)
-        d.ellipse((*P(mx - 34, my + 18), *P(mx + 34, my + 44)), fill=(214, 104, 96, 255))
-        line([(mx - 74, my + 3), (mx + 74, my + 3)], 8)
-    elif ex in ("sleep",):
-        line([(mx - 24 * mw, my + 2), (mx, my + 7), (mx + 24 * mw, my + 2)], 9, lip)
-    elif ex in ("wonder",):
-        line(arc_pts(mx, my - 16, 44, 26, 30, 150), 11, lip)
-    else:   # smile / kind / love / humble / awake
-        wdt = {"love": 72, "kind": 64, "smile": 72, "humble": 50, "awake": 46}.get(ex, 64) * mw
-        line(arc_pts(mx, my - 24, wdt, 30, 25, 155), 11, lip)
+        r = 34 if ex != "coo" else 26
+        d.ellipse((*P(mx - r * 0.82, my - r), *P(mx + r * 0.82, my + r)), fill=mouth_dark, outline=ink, width=9 * S)
+        d.ellipse((*P(mx - r * 0.45, my + r * 0.2), *P(mx + r * 0.45, my + r * 0.75)), fill=tongue)
+    elif ex in ("joy", "love") or (ex == "smile" and girl):
+        wd = 74 if ex == "joy" else (58 if ex == "love" else 52)
+        hh = 54 if ex == "joy" else (36 if ex == "love" else 30)
+        d.chord((*P(mx - wd, my - hh), *P(mx + wd, my + hh)), 0, 180, fill=mouth_dark, outline=ink, width=9 * S)
+        d.chord((*P(mx - wd * 0.55, my + hh * 0.25), *P(mx + wd * 0.55, my + hh * 0.95)), 0, 180, fill=tongue)
+        if ex == "joy":
+            d.rectangle((*P(mx - wd * 0.86, my - 4), *P(mx + wd * 0.86, my + 9)), fill=(250, 246, 240, 255))
+        line(d, [(mx - wd, my), (mx + wd, my)], 9, ink)
+    elif ex == "sleep":
+        line(d, [(mx - 26 * mw, my + 2), (mx, my + 9), (mx + 26 * mw, my + 2)], 18, lip)
+    elif ex == "wonder":
+        line(d, arc_pts(mx, my - 14, 40, 22, 30, 150), 15, lip)
+    else:   # smile (men) / kind / humble / awake
+        wdt = {"kind": 66, "smile": 74, "humble": 50, "awake": 46}.get(ex, 64) * mw
+        pts = arc_pts(mx, my - 30, wdt, 36, 22, 158)
+        taper(d, pts[:len(pts) // 2 + 1], 14, 22, lip); taper(d, pts[len(pts) // 2:], 22, 14, lip)
     im = im.resize((512, 512), Image.LANCZOS)
     if ch == "baby":
         im = im.rotate(90, expand=False)          # the baby's rest pose lies along x, head to -x (CCW 90)
@@ -615,24 +691,58 @@ if IN_BLENDER:
             return w
         return skirt
 
+    NT_HEMS = {}                                        # char -> [(part, region, y below which a face is flat)]
+    NT_CUFFS = {}                                       # char -> [(part, region, centre, axis, radius)] (David space)
+
+    def fold_field(C, rows, hem, folds, belt_lo, seed):
+        """Cloth folds of a garment below the belt (2026-12-02 detail pass, owner: "衣服是光滑的筒"): fine gathers
+        just under the belt that open into a few deep, irregular flutes toward the hem; the flutes drift a little
+        with height so they do not read as a fluted column. Returns f(p) -> displacement (design space), also used
+        by parts that sit on the garment (trims, sash) so they follow the same surface. Torso points only."""
+        rnd = random.Random(seed)
+        lo = [(k, rnd.uniform(0, 2 * math.pi), w) for k, w in ((4, 0.40), (7, 0.62), (9, 0.34), (11, 0.42), (15, 0.16))]
+        hi = [(k, rnd.uniform(0, 2 * math.pi), w) for k, w in ((13, 0.55), (17, 0.45))]
+        top = belt_lo - 0.001
+
+        def f(p):
+            if p.y >= top or folds <= 0:
+                return V()
+            hw = table(rows, max(min(p.y, rows[0][0]), hem))[0]
+            if abs(p.x) > hw + 0.008:                                          # a sleeve or a hand, not the skirt
+                return V()
+            a = math.atan2(p.x, p.z + 0.0005)
+            t = min(1.0, (top - p.y) / max(1e-6, top - hem))
+            g = sum(w * math.cos(k * a + ph) for k, ph, w in hi) * (1 - t) ** 2 * smoothstep(0.0, 0.06, t) * 0.30
+            l = sum(w * math.cos(k * a + ph + 0.9 * t * (1 if k % 2 else -1)) for k, ph, w in lo) * t ** 1.15
+            hn = V(p.x, 0, p.z + 0.0005)
+            if hn.length < 1e-9:
+                return V()
+            return hn.normalized() * folds * (g + l * 0.62)
+        return f
+
     def build_garment(C, name, reg, rows, sleeve_to=0.0225, sleeve_r=(0.0096, 0.0090), cuff=1.0, folds=0.0012,
-                      fold_from=0.168, skirt_amount=0.55, sleeves_on=True, N=40, lip_bot=(0.95, 0.0002, 0.0045), shin=0.0):
+                      fold_from=0.168, skirt_amount=0.55, sleeves_on=True, N=88, lip_bot=None, shin=0.0, belt_lo=None,
+                      seed=1, cuff_band=True, sleeve_folds=0.0009, row_step=0.0045):
         """A garment shell on David's body: torso rows from the neck to the hem, sleeves extruded from the arm ports
-        to `sleeve_to` along the arm (0.0225 = David's short sleeve, 0.088 = to the wrist), rolled hems, skirt folds."""
+        to `sleeve_to` along the arm (0.0225 = David's short sleeve, 0.088 = to the wrist), skirt folds (fold_field),
+        a hem with a rolled bead you can see (cloth thickness), a cuff band at each sleeve end, sleeve folds.
+        `folds` = flute depth at the hem (David space); fold_from is kept for old calls (the folds start at belt_lo)."""
         B = C.B
         hem = rows[-1][0]
+        belt_lo = belt_lo if belt_lo is not None else min(fold_from + 0.004, 0.172)
         wt0 = C.w(["hips", "spine", "chest", ("neck", 0.008), ("shoulderL", 0.012), ("shoulderR", 0.012)])
         sk = skirt_fn(C, hem, skirt_amount, shin)
 
         def wtorso(p): return sk(wt0(p), p)
         sleeves = {}
+        arm_axes = {}
         if sleeves_on:
             for s in "LR":
                 S, E = B["upperArm" + s][0], B["forearm" + s][0]; d = (E - S).normalized()
                 LU = (E - S).length; W_ = B["hand" + s][0]; LF = (W_ - E).length
                 bones = ["chest", "shoulder" + s, "upperArm" + s] + (["forearm" + s] if sleeve_to > LU * 0.9 else [])
                 wsl = C.w(bones)
-                n = max(4, int(sleeve_to / 0.012) + 2)
+                n = max(5, int(sleeve_to / 0.0055) + 2)
                 st = []
                 for i in range(n):
                     t = i / (n - 1); sv = sleeve_to * t
@@ -640,26 +750,77 @@ if IN_BLENDER:
                     r = lerp(sleeve_r[0], sleeve_r[1], t) * (1 + (cuff - 1) * smoothstep(0.6, 1.0, t))
                     st.append((pos, (r, r, r * 0.97, r * 0.97)))
                 sleeves[s] = (st, wsl, (0.88, 0.0004, 0.0035))
-        ys = [r[0] for r in rows]
+                arm_axes[s] = (S, E, W_, LU, st)
         dense = [0.2305, 0.2296, 0.2287, 0.2275, 0.2262] + [0.2262 - (0.2262 - 0.2040) * i / 4 for i in range(1, 5)]
-        nlow = max(8, int((0.2040 - hem) / 0.006))
-        dense += [0.2040 - (0.2040 - hem) * i / nlow for i in range(1, nlow + 1)]
-        TT = resample_rows(rows, dense)
+        nlow = max(8, int((0.2040 - hem) / row_step))
+        dense += [0.2040 - (0.2040 - hem) * i / nlow for i in range(1, nlow)] + [hem]   # exact: resample_rows drops
+        TT = resample_rows(rows, dense)                                                    # a row a hair below the hem
+        assert abs(TT[-1][0] - hem) < 1e-9, (C.ch, name, TT[-1][0], hem)
         cg = torso_shell(C, TT, N, (0.2040, 0.2262), math.radians(30), sleeves, wtorso, reg, e=2.5,
-                         lip_top=(0.90, -0.0004, 0.0030), lip_bot=lip_bot, direct=True)
+                         lip_top=(0.90, -0.0004, 0.0030), lip_bot=None, direct=True)
+        # hem: a rolled bead (out, round, back in and up inside) so the edge reads as cloth, not as a cut tube
+        last = list(range((len(TT) - 1) * N, len(TT) * N))
+        y, hw, zf, zb = TT[-1]
+        bead = lip_bot if lip_bot else (1.030, 0.0012, 0.0008)        # (scale out, drop below the hem, roll height)
+
+        def ring_at(yy, sc):
+            zc = (zf + zb) / 2; rd = (zf - zb) / 2
+            return [V(se(math.sin(2 * math.pi * j / N), 2.5) * hw * sc, yy, zc + se(math.cos(2 * math.pi * j / N), 2.5) * rd * sc)
+                    for j in range(N)]
+        r1 = cg.ring(ring_at(y - bead[1] * 0.35, bead[0]), wtorso); cg.bridge(last, r1, reg, 0)
+        r2 = cg.ring(ring_at(y - bead[1], bead[0] * 0.995), wtorso); cg.bridge(r1, r2, reg, 0)
+        r3 = cg.ring(ring_at(y - bead[1] * 0.85, 0.975), wtorso); cg.bridge(r2, r3, reg, 0)
+        r4 = cg.ring(ring_at(y + 0.0045, 0.95), wtorso); cg.bridge(r3, r4, reg, 0)
+        C.fold = fold_field(C, TT, hem - bead[1], folds, belt_lo, seed)
+        NT_HEMS.setdefault(C.ch, []).append((name, reg, hem + 0.0050))    # bead + the band the printed hem line
+                                                                          # covers take one clean texel (no white rim)
+        fold = C.fold
+
+        def sleeve_disp(p):
+            best = None
+            for s, (S, E, W_, LU, st) in arm_axes.items():
+                for (a_, b_) in ((S, E), (E, W_)):
+                    ab = b_ - a_; t = max(0.0, min(1.0, (p - a_).dot(ab) / ab.dot(ab))); q = a_ + ab * t
+                    dist = (p - q).length
+                    if dist < 0.020 and (best is None or dist < best[0]):
+                        sv = (q - S).length if a_ is S else LU + (q - E).length
+                        best = (dist, q, sv, ab.normalized())
+            if best is None:
+                return V()
+            dist, q, sv, ax = best
+            if sv < 0.012 or sv > sleeve_to:
+                return V()
+            rv = p - q
+            if rv.length < 1e-9:
+                return V()
+            rn = rv.normalized()
+            ref = perp(V(0, 1, 0), ax); ang = math.atan2(rn.dot(ax.cross(ref)), rn.dot(ref))
+            env = smoothstep(0.012, 0.022, sv) * smoothstep(sleeve_to, sleeve_to - 0.010, sv)
+            w = math.cos(2 * math.pi * sv / 0.0115 + 1.6 * ang) * 0.65 + math.cos(2 * math.pi * sv / 0.0075 - 2.2 * ang) * 0.35
+            return rn * sleeve_folds * env * w
 
         def post(pts, nrm):
             out = []
             for p, n in zip(pts, nrm):
-                q = p.copy()
-                if p.y < fold_from:
-                    a = math.atan2(p.x, p.z + 0.0005)
-                    amp = folds * smoothstep(fold_from, hem + 0.02, max(p.y, hem + 0.002))
-                    hn = V(p.x, 0, p.z + 0.0005).normalized()
-                    q += hn * amp * (math.cos(12 * a + 0.4) + 0.35 * math.cos(7 * a))
+                q = p + fold(p)
+                if sleeves_on and abs(p.x) > 0.024:
+                    q = q + sleeve_disp(p)
                 out.append(q)
             return out
         C.add(name, cg, post=post, subdiv=0)
+        if sleeves_on and cuff_band:                    # a soft band round each sleeve end (cloth thickness at the cuff)
+            cgc = Cage()
+            for s, (S, E, W_, LU, st) in arm_axes.items():
+                (pe, re), (pp, _) = st[-1], st[-2]
+                dn = (pe - pp).normalized(); c = pe - dn * 0.0016
+                a_ = perp(V(0, 0, 1), dn); b_ = dn.cross(a_)
+                rr = re[0] * 1.02
+                NT_CUFFS.setdefault(C.ch, []).append((name, reg, c, dn, rr))
+                pts = [c + a_ * (rr * math.cos(2 * math.pi * j / 28)) + b_ * (rr * math.sin(2 * math.pi * j / 28)) for j in range(28)]
+                pts.append(pts[0])
+                bones = ["forearm" + s] if sleeve_to > LU * 0.9 else ["upperArm" + s]
+                tube_path(cgc, pts, [0.0013] * len(pts), 8, C.w(bones), reg, 1, cap=False)
+            C.add(name + "Cuffs", cgc, subdiv=0, piece_as=name)
         return TT
 
     def belt_band(C, rows, y0, y1, reg, name="belt", off=0.0006, knot=None):
@@ -709,33 +870,97 @@ if IN_BLENDER:
         C.add(name, cg, post=post, decal=decal)
         return cg
 
+    def body_radius(rows, y, d, zc):
+        """Distance from (0, y, zc) along the horizontal unit vector d to a garment's target surface (rows as in
+        torso_shell, superellipse e = 2.5); 0 above the garment's top row."""
+        if y > rows[0][0]:
+            return 0.0
+        hw, zf, zb = table(rows, max(y, rows[-1][0]))
+        zb_ = (zf + zb) / 2; rd = (zf - zb) / 2
+        lo, hi = 0.0, 0.2
+        for _ in range(30):
+            t = (lo + hi) / 2
+            x = t * d.x; z = zc + t * d.z - zb_
+            if abs(x / hw) ** 2.5 + abs(z / rd) ** 2.5 < 1.0:
+                lo = t
+            else:
+                hi = t
+        return lo
+
     def drape(C, name, reg, u0, u1, rows_body, y_top, y_bot_fn, off_head=0.0040, off_body=0.0020, NU=24, NV=7,
-              wfn=None):
-        """An open cloth hanging from the head down over the neck and shoulders (veil / headcloth tails), columns
-        u0..u1 around the back (u = 0 is the face), rows y_top -> y_bot(u); above the jaw it follows the head surface,
-        below it blends onto the garment's surface (shell_point of rows_body)."""
+              wfn=None, folds=0.0, seed=5, edge_roll=0.0, solid=0.0012, sag=0.0012, wrap=0.0, off_face=None):
+        """An open cloth hanging from the head (veil / headcloth tails), columns u0..u1 around the back (u = 0 is
+        the face), rows y_top -> y_bot(u). Rebuilt 2026-12-02 (owner: stiff flaps, no drape): in every column the
+        cloth is the outer hull of the head (+off_head) and the shoulders / back (garment + off_body), so it runs
+        from the head's widest point straight onto the shoulders like real cloth, sagging a little in between;
+        vertical folds open downward from the head; the front edges roll outward (edge_roll) to show the hem."""
         Hd = C.head; L = C.headL
         cg = Cage()
         wh = C.w(["head"]); wc = C.w([("neck", None), ("chest", None)])
-        H0 = 0.2370
+        zc = L["zc"]
+        rnd = random.Random(seed)
+        fl = [(k, rnd.uniform(0, 2 * math.pi), w) for k, w in ((6, 0.40), (10, 0.60), (15, 0.30))]
+        cols = []
+        for i in range(NU + 1):
+            u = lerp(u0, u1, i / NU)
+            yb = y_bot_fn(u)
+            pts = []                                    # (r, y) supports of this column
+            best = None
+            for k_ in range(41):
+                y = lerp(L["chin"] - 0.004, y_top, k_ / 40)
+                q = Hd.at(u % 1.0, y); r = math.hypot(q.x, q.z - zc)
+                pts.append((r + off_head, y))
+                if best is None or r > best[0]:
+                    best = (r, y, q)
+            rmax, ywide, qw = best
+            dn = V(qw.x, 0, qw.z - zc); dn = dn.normalized() if dn.length > 1e-9 else V(0, 0, -1)
+            for k_ in range(41):
+                y = lerp(min(rows_body[0][0], ywide - 0.002), yb - 0.004, k_ / 40)
+                rb = body_radius(rows_body, y, dn, zc)
+                if rb > 0:
+                    pts.append((rb + off_body, y))
+
+            def hull_r(y, pts=pts):
+                best_ = 0.0
+                above = [p for p in pts if p[1] >= y]; below = [p for p in pts if p[1] <= y]
+                for ra, ya in above:
+                    for rb_, yb_ in below:
+                        r = ra if ya == yb_ else rb_ + (ra - rb_) * (y - yb_) / (ya - yb_)
+                        best_ = max(best_, r)
+                return best_
+            cols.append((u, yb, ywide, dn, hull_r))
         idx = []
         for j in range(NV + 1):
             row = []
-            for i in range(NU + 1):
-                u = lerp(u0, u1, i / NU)
-                yb = y_bot_fn(u)
-                y = lerp(y_top, yb, j / NV)
-                if y >= H0:
-                    p = Hd.at(u % 1.0, y); n = (p - V(0, y, L["zc"])).normalized(); n.y = 0
-                    n = n.normalized() if n.length > 1e-9 else V(0, 0, -1)
-                    p = p + n * (off_head + 0.0060 * smoothstep(0.250, H0, y))
+            for i, (u, yb, ywide, dn, hull_r) in enumerate(cols):
+                tj = j / NV
+                y = lerp(y_top, yb, tj)
+                uu = u % 1.0; uu = uu if uu <= 0.5 else 1 - uu
+                oh = lerp(off_face, off_head, smoothstep(0.16, 0.26, uu)) if off_face is not None else off_head
+                if y >= ywide:
+                    q = Hd.at(u % 1.0, y); dq = V(q.x, 0, q.z - zc)
+                    dirn = dq.normalized() if dq.length > 1e-9 else dn
+                    r = dq.length + oh
                 else:
-                    a = 2 * math.pi * u
-                    pb = shell_point(rows_body, max(y, rows_body[-1][0]), a, off_body)
-                    ph = Hd.at(u % 1.0, H0); n = (ph - V(0, H0, L["zc"])).normalized(); n.y = 0
-                    ph = ph + n.normalized() * (off_head + 0.0060)
-                    t = smoothstep(H0, H0 - 0.010, y)
-                    p = ph.lerp(pb, t); p.y = y
+                    dirn = dn
+                    r = hull_r(y) - (off_head - oh)
+                    t = (ywide - y) / max(1e-6, ywide - yb)
+                    sg = sag(u) if callable(sag) else sag
+                    r -= sg * math.sin(math.pi * min(1.0, t * 1.4)) * smoothstep(0.0, 0.12, t)
+                    q = Hd.at(u % 1.0, max(y, 0.2215)); floor_ = math.hypot(q.x, q.z - zc) + 0.0016   # never into the neck
+                    rb = body_radius(rows_body, y, dirn, zc)
+                    if rb > 0:
+                        floor_ = max(floor_, rb + off_body)
+                    if wrap:                            # the face side of the cloth wraps in under the jaw
+                        k_ = wrap * smoothstep(0.28, 0.17, uu) * smoothstep(L["chin"] + 0.008, L["chin"] - 0.002, y)
+                        r = lerp(r, floor_ + 0.0014, k_)
+                    r = max(r, floor_)
+                tf = smoothstep(ywide + 0.004, yb, y)
+                r += folds * tf * sum(w * math.cos(k * 2 * math.pi * u + ph) for k, ph, w in fl)
+                e = min(i, NU - i)
+                if e <= 2:
+                    r += edge_roll * (1.0, 0.45, 0.12)[e]
+                p = V(dirn.x * r, y, zc + dirn.z * r)
                 wt = smoothstep(0.2290, 0.2500, y)
                 w = mixw((wh(p), wt), (wc(p), 1 - wt))
                 row.append(cg.add(p, (lambda w: (lambda q: w))(w)))
@@ -743,7 +968,7 @@ if IN_BLENDER:
         for j in range(NV):
             for i in range(NU):
                 cg.face((idx[j][i], idx[j][i + 1], idx[j + 1][i + 1], idx[j + 1][i]), reg, 0)
-        C.add(name, cg, solidify=0.0010)
+        C.add(name, cg, solidify=solid, subdiv=1)
         return cg
 
     def head_band(C, name, reg, y_front, y_back, off=0.0050, half_w=0.0016, th=0.0012, pc=0):
@@ -768,7 +993,7 @@ if IN_BLENDER:
         chin, mouth, nose, eye = L["chin"], L["mouth"], L["nose"], L["eye"]
         zc = L["zc"]
         cg = Cage(); wfn = C.w(["head"])
-        NU, NV = 19, 10
+        NU, NV = 33, 12                                 # 2026-12-02: was 19 x 10 with no subdivision (one solid block)
         top_tab = [(0.00, mouth - 0.0058), (0.035, mouth - 0.0052), (0.07, mouth - 0.0010), (0.11, nose - 0.0010),
                    (0.16, eye - 0.0070), (0.21, eye - 0.0015), (umax, eye + 0.0010)]
         bot_tab = [(0.00, chin - length), (0.06, chin - length * 0.95), (0.12, chin - length * 0.70),
@@ -798,6 +1023,9 @@ if IN_BLENDER:
             for u in us:
                 uu = abs(u)
                 yt = table(top_tab, uu)[0]; yb = table(bot_tab, uu)[0]
+                if uu < 0.20:                             # the lower edge is a row of lock tips, not a straight cut
+                    a_ = math.atan2(math.sin(2 * math.pi * u), math.cos(2 * math.pi * u)) * 16 / (2 * math.pi)
+                    yb -= 0.0024 * (length / 0.010) ** 0.5 * (0.5 + 0.5 * math.cos(2 * math.pi * a_)) ** 2 * smoothstep(0.20, 0.10, uu)
                 y = lerp(yt, yb, v)
                 p, n = base(u % 1.0, y)
                 row.append(p + n * thick(u % 1.0, y, v) - n * 0.0004 * (1 - smoothstep(0.0, 0.12, v)))
@@ -805,14 +1033,25 @@ if IN_BLENDER:
         for a, b in zip(outer, outer[1:]):
             cg.bridge(a, b, reg, 0, closed=False)
 
+        rl = random.Random(len(name) * 7 + int(length * 1e4))
+        lk = [(rl.uniform(-0.5, 0.5), rl.uniform(0.7, 1.3)) for _ in range(40)]
+
         def locks(pts, nrm):
+            """locks you can count: rounded ridges with deep grooves between them (8 across the chin), stronger below
+            the chin; the cage's bottom row ends each lock in a point (owner: 胡子是一整块)"""
             out = []
             for p, n in zip(pts, nrm):
                 a = math.atan2(p.x, p.z - zc)
-                g = 0.0006 * math.cos(a * 22) * smoothstep(chin + 0.004, chin - 0.004, p.y)
+                ph = a * 16 / (2 * math.pi)
+                i_ = int(math.floor(ph + 0.5)) % 40
+                jit, sc = lk[i_]
+                c = math.cos(2 * math.pi * (ph + 0.12 * jit))
+                ridge = (0.5 + 0.5 * c) ** 1.4 - 0.42
+                below = smoothstep(chin + 0.006, chin - 0.004, p.y)
+                g = 0.0010 * sc * ridge * (0.35 + 0.65 * below)
                 out.append(p + n * g)
             return out
-        C.add(name, cg, post=locks, solidify=0.0020, decal=True, jaw=True, subdiv=0)
+        C.add(name, cg, post=locks, solidify=0.0020, decal=True, jaw=True, subdiv=1)
         if not moustache:
             return
         cg = Cage()
@@ -913,22 +1152,62 @@ if IN_BLENDER:
         C.parts[-1]["post"] = None
 
     # ------------------------------------------------------------------ the five builders
+    def strand_hair(C, name="hair", reg="hair", front=0.0048, temple=0.0010, lock=0.30, depth=0.0006, cull_back=True, cover=None):
+        """Hair as locks, not a helmet (2026-12-02 detail pass): a centre parting and locks swept from it to both
+        sides (grooves follow the angle around the parting point), a little volume at the temples. Used where the
+        hair shows under a veil or headcloth; the back of the skull is culled when it is covered."""
+        L = C.headL
+        Hc = V(0, 0.270, L["zc"] - 0.001)
+
+        def rim(u):
+            return hair_rim(u, False)
+
+        def thick(u, y):
+            uu = u % 1.0; uu = uu if uu <= 0.5 else 1 - uu
+            t = front + temple * smoothstep(0.05, 0.15, uu) * smoothstep(0.32, 0.20, uu)
+            if cover:                                   # under a veil / headcloth: thin above its rim
+                t = lerp(t, 0.0030, smoothstep(cover(u) - 0.0010, cover(u) + 0.0030, y))
+            return t * smoothstep(rim(u) - 0.0005, rim(u) + 0.0035, y) + 0.0008
+        py = L["top"] + 0.003
+
+        def post(pts, nrm):
+            out = []
+            for p, n in zip(pts, nrm):
+                rimy = rim(math.atan2(p.x, p.z - L["zc"]) / (2 * math.pi))
+                fade = smoothstep(rimy + 0.0004, rimy + 0.0030, p.y)
+                phi = math.atan2(abs(p.x), max(1e-6, py - p.y))
+                g = (0.5 + 0.5 * math.cos(2 * math.pi * phi / lock)) ** 2 - 0.35
+                part = math.exp(-(p.x / 0.0011) ** 2) * smoothstep(0.279, 0.287, p.y) * smoothstep(-0.006, 0.004, p.z - L["zc"])
+                out.append(p + n * (depth * g * fade - 0.0010 * part))
+            return out
+        cap_shell(C, name, reg, rim, thick, NU=72, NV=12, post=post)
+        if cull_back:
+            C.parts[-1]["cull"] = lambda p: p.z < L["zc"] + 0.002
+
+    def drop_ears(C):
+        C.parts = [pt for pt in C.parts if pt["name"] not in ("earL", "earR")]
+
     def build_mary(C):
         body(C, sleeve_hide=0.074, leg_hide=0.030)
-        smooth_hair(C)
-        R = garment_rows(0.018, flare=1.10, slim=0.94, chest=0.97)
-        TT = build_garment(C, "dress", "dress", R, sleeve_to=0.084, sleeve_r=(0.0094, 0.0082), cuff=1.12,
-                           folds=0.0010, fold_from=0.150, skirt_amount=0.45, shin=0.55)
-        belt_band(C, TT, 0.171, 0.180, "sash", name="sash")
-        L = C.headL
+        drop_ears(C)                                    # under the veil (they poked through it at the sides)
 
         def rim(u):
             uu = u % 1.0; uu = uu if uu <= 0.5 else 1 - uu
             return lerp(0.2895, 0.2560, smoothstep(0.10, 0.30, uu))
-        cap_shell(C, "veilCap", "veil", rim, lambda u, y: 0.0090 - 0.0015 * smoothstep(0.292, 0.300, y), NU=36, NV=7)
+        strand_hair(C, cover=rim)
+        R = garment_rows(0.018, flare=1.10, slim=0.94, chest=0.97)
+        TT = build_garment(C, "dress", "dress", R, sleeve_to=0.084, sleeve_r=(0.0094, 0.0082), cuff=1.12,
+                           folds=0.0042, belt_lo=0.171, skirt_amount=0.45, shin=0.55, seed=3)
+        belt_band(C, TT, 0.171, 0.180, "sash", name="sash")
+
+        def cap_thick(u, y):                            # a rolled edge framing the face, a flatter crown
+            return 0.0064 + 0.0020 * math.exp(-((y - rim(u) - 0.0016) / 0.0024) ** 2) - 0.0012 * smoothstep(0.292, 0.300, y)
+        cap_shell(C, "veilCap", "veil", rim, cap_thick, NU=48, NV=8)
+        bot = [(0.15, 0.198), (0.20, 0.206), (0.25, 0.221), (0.31, 0.196), (0.40, 0.180), (0.50, 0.176)]
         drape(C, "veil", "veil", 0.150, 0.850, TT, 0.2620,
-              lambda u: lerp(0.2240, 0.1960, smoothstep(0.20, 0.50, u if u <= 0.5 else 1 - u)), off_head=0.0080,
-              off_body=0.0024)
+              lambda u: table(bot, u if u <= 0.5 else 1 - u)[0], off_head=0.0062, off_body=0.0022, NU=40, NV=12,
+              folds=0.0014, edge_roll=0.0006, seed=7, wrap=0.85, off_face=0.0034,
+              sag=lambda u: table([(0.15, 0.0050), (0.25, 0.0012), (0.50, 0.0045)], u if u <= 0.5 else 1 - u)[0])
         C.parts[-1]["piece_as"] = "veilCap"
         sandals(C)
 
@@ -939,15 +1218,17 @@ if IN_BLENDER:
         cap_shell(C, "headcloth", cloth, rim, lambda u, y: 0.0048, NU=36, NV=7)
         drape(C, "headclothTail", cloth, 0.14, 0.86, TT, 0.2640,
               lambda u: lerp(0.2230, 0.1990, smoothstep(0.20, 0.50, u if u <= 0.5 else 1 - u)), off_head=0.0046,
-              off_body=0.0026)
+              off_body=0.0026, NU=36, NV=12, folds=0.0012, edge_roll=0.0005, seed=13, wrap=0.85, off_face=0.0024,
+              sag=lambda u: table([(0.14, 0.0040), (0.25, 0.0010), (0.50, 0.0035)], u if u <= 0.5 else 1 - u)[0])
         C.parts[-1]["piece_as"] = "headcloth"
         head_band(C, "band", band, front + 0.0042, 0.2700, off=0.0050, half_w=0.0019, th=0.0014)
 
     def build_joseph(C):
         body(C, sleeve_hide=0.074, leg_hide=0.064)
+        drop_ears(C)                                    # under the headcloth (they showed through its sides)
         R = garment_rows(0.052, flare=1.06, chest=1.03)
-        TT = build_garment(C, "robe", "robe", R, sleeve_to=0.082, sleeve_r=(0.0098, 0.0088), cuff=1.08, folds=0.0012,
-                           skirt_amount=0.55, shin=0.35)
+        TT = build_garment(C, "robe", "robe", R, sleeve_to=0.082, sleeve_r=(0.0098, 0.0088), cuff=1.08, folds=0.0036,
+                           belt_lo=0.170, skirt_amount=0.55, shin=0.35, seed=11)
         belt_band(C, TT, 0.170, 0.180, "belt")
         beard_shell(C, "beard", "hair", length=0.0095, thick_c=0.0040, thick_s=0.0026)
         headcloth(C, "headcloth", "band", TT)
@@ -955,7 +1236,9 @@ if IN_BLENDER:
 
     def build_shepherd(C):
         body(C, fists=("R",), sleeve_hide=None, leg_hide=0.106)
-        TT = build_garment(C, "tunic", "tunic", list(T_DAVID), sleeve_to=0.0225, folds=0.0012, skirt_amount=0.65)
+        drop_ears(C)                                    # under the headcloth
+        TT = build_garment(C, "tunic", "tunic", list(T_DAVID), sleeve_to=0.0225, folds=0.0022, belt_lo=0.171,
+                           skirt_amount=0.65, seed=17)
         # sheepskin vest: open arm holes, woolly
         V_ = [(y, hw + 0.0024, zf + 0.0024, zb - 0.0024) for y, hw, zf, zb in T_DAVID if y >= 0.142]
         ys = [0.2287, 0.2275, 0.2262] + [0.2262 - (0.2262 - 0.2040) * i / 4 for i in range(1, 5)] + \
@@ -995,11 +1278,12 @@ if IN_BLENDER:
         body(C, fists=("L",), sleeve_hide=0.070, leg_hide=0.030)
         R = garment_rows(0.016, flare=1.12, chest=1.04, belly=0.6)
         TT = build_garment(C, "robe", "robe", R, sleeve_to=0.080, sleeve_r=(0.0100, 0.0118), cuff=1.25,
-                           folds=0.0011, fold_from=0.150, skirt_amount=0.40, shin=0.55)
+                           folds=0.0034, belt_lo=0.170, skirt_amount=0.40, shin=0.55, seed=19, cuff_band=False)
         # gold trim: a broad band at the hem and round both cuffs
         cg = Cage(); wsk = C.w(["hips", "spine"])
         hem = TT[-1][0]
-        ring = [shell_point(TT, hem + 0.0060, 2 * math.pi * j / 64, 0.0010) for j in range(64)]
+        ring = [shell_point(TT, hem + 0.0040, 2 * math.pi * j / 96, 0.0010) for j in range(96)]   # low: covers the hem bead
+        ring = [p + C.fold(p) for p in ring]            # the trim follows the robe's folds
         ring.append(ring[0])
         sk_trim = skirt_fn(C, hem, 0.40, 0.55)
         tube_path(cg, ring, [0.0040] * len(ring), 8, lambda p: sk_trim(wsk(p), p), "trim", 0, cap=False)
@@ -1187,6 +1471,21 @@ if IN_BLENDER:
             for p in me.polygons:
                 c_, part, _k = PIECE_TABLE[pid[p.index] - 1]
                 reg = FLAT.get(ch, {}).get(part)
+                if not reg:                             # the rolled hem bead: printed on the outline, sample its region
+                    for hp, hr, hy in NT_HEMS.get(ch, []):
+                        if part == hp and max(me.vertices[v].co.z for v in p.vertices) < hy * K[ch]:
+                            reg = hr
+                    for cp, cr_, cc, cd, crr in NT_CUFFS.get(ch, []):      # the cuff band and the sleeve's last 4 mm
+                        if part != cp or reg:
+                            continue
+                        ok = True
+                        for v in p.vertices:
+                            co = me.vertices[v].co; q = V(co.x, co.z, -co.y) / K[ch] - cc
+                            ax = q.dot(cd)
+                            if not (-0.0045 < ax < 0.0030 and (q - cd * ax).length < crr + 0.0030):
+                                ok = False; break
+                        if ok:
+                            reg = cr_
                 if not reg:
                     continue
                 a = NT_ANCHORS.get((ch, reg))

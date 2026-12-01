@@ -34,13 +34,75 @@
   "minutes": 4,
   "after": "gabriel",
   "cover": {
-   "video": "demo-nativity-zh-film-b6b1c29c-dirty.20261201-1314-norm.mp4",
-   "t": 216,
-   "box": [
-    600,
-    920,
-    1080
-   ]
+   "render": {
+    "light": "night",
+    "res": [1200, 1600],
+    "frame": 30,
+    "ambient": 1.25,
+    "moon": 1.9,
+    "cam": {
+     "pos": [-0.075, 0.3, 0.4],
+     "look": [-0.035, 0.27, -0.42],
+     "lens": 31
+    },
+    "show": [
+     "star"
+    ],
+    "emit": [
+     "star"
+    ],
+    "emitStrength": 2.0,
+    "glows": [
+     [[0.02, 0.17, -0.33], 2.6, [1.0, 0.84, 0.58]],
+     [[-0.226, 0.21, -0.47], 1.0, [1.0, 0.78, 0.5]],
+     [[0.04, 0.58, -0.44], 3.5, [1.0, 0.95, 0.8]],
+     [[-0.1, 0.3, 0.05], 1.8, [0.8, 0.86, 1.0]]
+    ],
+    "cast": [
+     {
+      "id": "mary",
+      "clip": "mary_kneel",
+      "frame": 60,
+      "at": [-0.125, -0.38],
+      "face": [0.02, -0.405],
+      "expr": "love"
+     },
+     {
+      "id": "joseph",
+      "clip": "joseph_idle",
+      "frame": 20,
+      "at": [0.165, -0.43],
+      "face": [0.02, -0.4],
+      "expr": "smile"
+     },
+     {
+      "id": "shepherd",
+      "clip": "shepherd_kneel",
+      "frame": 60,
+      "at": [-0.27, -0.21],
+      "face": [0.02, -0.4],
+      "expr": "joy"
+     },
+     {
+      "id": "magus",
+      "clip": "magus_kneel_give",
+      "frame": 70,
+      "at": [0.13, -0.28],
+      "face": [0.02, -0.4],
+      "expr": "kind"
+     },
+     {
+      "id": "baby",
+      "clip": "baby_wiggle",
+      "frame": 20,
+      "at": [0.02, -0.405],
+      "y": 0.052,
+      "face": 0,
+      "expr": "awake"
+     }
+    ],
+    "note": "2026-12-02: rendered in Blender (tools/story/render_cover.py), the S11 gifts shot under the star; poses = timeline S11"
+   }
   }
  },
  "strings": {

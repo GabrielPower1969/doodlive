@@ -7,10 +7,13 @@ the app loads, unity/Assets/DoodLive/Resources/Covers/<id>.png. The choice of vi
 assets/library.json ("cover": {"video": "<file in unity/Builds>", "t": 62}); the recordings themselves stay out of git.
 Also writes unity/Assets/DoodLive/Resources/library.json: shelf order, titles, pinyin, blurbs, minutes and the shot
 titles of each timeline (the chapter list), so the home screen needs no story loaded.
+A cover entry with "render" instead of "video" is rendered offline in Blender from the pack's own assets by
+tools/story/render_cover.py (2026-12-02: recorded frames looked soft and foggy on the shelf), composited over a painted
+night sky or the table colour, and saved at 900 x 1200 (sharp on a 3x phone screen).
 Usage: python3 tools/story/make_covers.py [id ...]
 """
-import json, os, subprocess, sys, tempfile
-from PIL import Image
+import json, os, random, subprocess, sys, tempfile
+from PIL import Image, ImageDraw
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -57,6 +60,36 @@ def cover(img, pad=0.06):
     return canvas.resize((W, H), Image.LANCZOS)
 
 
+BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
+RW, RH = 900, 1200
+
+
+def rendered(sid, c):
+    """Blender render (RGBA, transparent sky) over a painted sky (night: gradient + stars) or the table colour."""
+    with tempfile.TemporaryDirectory() as d:
+        out = os.path.join(d, "cover.png")
+        p = subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "--python",
+                            os.path.join(ROOT, "tools/story/render_cover.py"), "--", sid, out], cwd=ROOT,
+                           capture_output=True, text=True)
+        if p.returncode != 0 or not os.path.exists(out):
+            print(p.stdout[-3000:], p.stderr[-3000:]); raise SystemExit(f"{sid}: cover render failed")
+        im = Image.open(out).convert("RGBA")
+    w, h = im.size
+    if c["render"].get("light") == "night":
+        sky = Image.new("RGB", (w, h)); dr = ImageDraw.Draw(sky)
+        top, bot = (22, 28, 70), (70, 84, 150)
+        for y in range(h):
+            t = y / h; dr.line([(0, y), (w, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(top, bot)))
+        rnd = random.Random(5)
+        for _ in range(70):
+            x, y, r = rnd.uniform(0, w), rnd.uniform(0, h * 0.55), rnd.choice([1.5, 2, 2.5, 3.5]) * w / 1200
+            dr.ellipse((x - r, y - r, x + r, y + r), fill=(255, 250, 220))
+    else:
+        sky = Image.new("RGB", (w, h), tuple(int(v) for v in TABLE))
+    sky = sky.convert("RGBA"); sky.alpha_composite(im)
+    return sky.convert("RGB").resize((RW, RH), Image.LANCZOS)
+
+
 def main(ids):
     lib = json.load(open(os.path.join(ROOT, "assets/library.json"), encoding="utf-8"))
     reg = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "assets/stories.json"), encoding="utf-8"))["stories"]}
@@ -76,7 +109,14 @@ def main(ids):
               ensure_ascii=False, indent=1)
     print(f"library.json: {len(books)} books")
     for s in entries:
-        c = s["cover"]; video = os.path.join(ROOT, "unity/Builds", c["video"])
+        c = s["cover"]
+        if "render" in c:
+            img = rendered(s["id"], c)
+            dst = os.path.join(ROOT, "assets", s["id"], "cover.png")
+            img.save(dst, optimize=True); img.save(os.path.join(res, s["id"] + ".png"), optimize=True)
+            print(f"{s['id']}: cover rendered in Blender ({RW}x{RH}) -> {os.path.relpath(dst, ROOT)}")
+            continue
+        video = os.path.join(ROOT, "unity/Builds", c["video"])
         if not os.path.exists(video):
             print(f"{s['id']}: recording {c['video']} not found, keeping the existing cover"); continue
         f = frame(video, c["t"])

@@ -508,3 +508,33 @@ Mark how sure we are: **confirmed** (reproduced/fixed here) or **suspected** (li
 - **Not solved:** it came back twice more that night, always on the SECOND recording in a row (job after paul), once
   even after the pkill; a single recording after a pause always worked. Suspected, not proven: the playback-audio
   capture of the previous session is not released at once on this Samsung (Android 16).
+
+## 2026-12-02 — L59 · Faces looked eyeless on the phone (nativity): decal strokes thinner than one screen pixel
+- **Symptom:** owner on the iPhone 15 Pro Max: 「眼睛……精细度都很差」. In the app a figure is about 1/10 of the
+  screen height, so the 512 px face decal is drawn ~32 px wide (factor 1/16): the eyes were 124 × 68 px whites with
+  4–13 px lids and brows and a 9–11 px mouth line, i.e. under one screen pixel; the mip chain averaged them away.
+- **Fix:** `pipeline/nt_characters.py draw_face`: children's-animation eyes (white 132 × 104 px, iris r 40 with a dark
+  rim, a lighter lower half and two catch-lights, lids and brows 14–26 px, tapered), an open smile for Mary and the
+  baby, a soft nose shadow, mouths 14–22 px.
+- **Prevention:** every decal stroke ≥ 14 px and every shape ≥ 24 px across at 512 px; look at the decal reduced to
+  32 px (the phone) before calling a face done (L42 said 64 px: that was David at full-stage size, not a 4-actor scene).
+
+## 2026-12-02 — L60 · A garment silently lost its hem row: float drift in `resample_rows`
+- **Symptom:** the detail pass's hem bead never got its clean texel; the robes ended 4.5 mm (David space) above the
+  designed hem.
+- **Cause:** `build_garment` built the row heights as `0.2040 - (0.2040 - hem) * i / n`; for i = n the value landed a
+  hair below `hem`, and `dg_build.resample_rows` keeps only heights inside the source rows, so the last row vanished.
+- **Fix:** the list ends with `hem` itself, and an assert checks `TT[-1][0] == hem`.
+- **Prevention:** a computed end point of a range is written as the literal end; assert the ends after resampling.
+
+## 2026-12-02 — L61 · A rolled hem showed a white rim with black blobs (nativity detail pass)
+- **Symptom:** after giving the robes a visible hem (a rolled bead), the look audit showed a white band with dark
+  patches along every hem, front view.
+- **Cause:** the printed hem line sits on the silhouette; the app's line eraser fills it with the brightest colour
+  nearby (paper below the hem) and keeps the thick ink where the legs' outlines meet it. The lowest 1–2 mm of the
+  skirt sample exactly that band.
+- **Fix:** faces of a garment below hem + 0.005 (David space) and the sleeve's last 4 mm with its cuff band take the
+  region's one clean texel (`NT_HEMS`, `NT_CUFFS` in the flat-part pass).
+- **Prevention:** any edge detail that sits on a printed outline (hems, cuffs, rims) needs a clean texel, not the
+  front projection; zoom the audit render on the edge, the 380 px audit tile hides a 2 px band.
+
