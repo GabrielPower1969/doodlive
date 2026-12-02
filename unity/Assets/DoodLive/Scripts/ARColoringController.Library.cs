@@ -320,25 +320,52 @@ namespace DoodLive
             float tx = land ? cx + cw + u * 1.0f : pad, tw = land ? w - tx - pad : w - 2 * pad, ty = land ? top + edge + chip * 0.3f : y + chh + u * 0.5f;
             var center = land ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter;
             if (!string.IsNullOrEmpty(b.pinyin)) GUI.Label(new Rect(tx, ty, tw, u * 0.45f), b.pinyin, LS(false, u * 0.34f, DesignTokens.Red, center));
-            float by = ty + u * 2.05f;
+            float by = ty + u * 2.05f, blockH;
+            // The blurb block is measured, not drawn into fixed boxes: the long blurbs (nativity, job, paul...) overflowed
+            // their 0.9 u box upwards into the title and downwards into the English line (iPhone, 2026-12-02).
+            // Top-anchored, the type shrinks to 70 % to keep the 2 u budget, then the block grows and the buttons move
+            // down (the chapter grid below already shrinks to fit).
+            var topA = land ? TextAnchor.UpperLeft : TextAnchor.UpperCenter;
             if (Pair)
             {
                 GUI.Label(new Rect(tx, ty + u * 0.4f, tw, u * 1.0f), b.zh, LS(true, u * 0.9f, DesignTokens.Ink, center));
                 GUI.Label(new Rect(tx, ty + u * 1.35f, tw, u * 0.6f), b.en, LS(false, u * 0.5f, DesignTokens.Ink, center));
-                GUI.Label(new Rect(tx, by, tw, u * 0.9f), b.blurbZh, LS(true, u * 0.38f, DesignTokens.InkSoft, center));
-                GUI.Label(new Rect(tx, by + u * 0.85f, tw, u * 0.8f), b.blurbEn, LS(false, u * 0.32f, DesignTokens.InkSoft, center));
-                if (b.minutes > 0) GUI.Label(new Rect(tx, by + u * 1.55f, tw, u * 0.5f), $"约 {b.minutes:0.#} 分钟 · about {b.minutes:0.#} min", LS(true, u * 0.3f, DesignTokens.InkSoft, center));
+                string mins = b.minutes > 0 ? $"约 {b.minutes:0.#} 分钟 · about {b.minutes:0.#} min" : null;
+                GUIStyle sz, se, sm = LS(true, u * 0.3f, DesignTokens.InkSoft, topA); float hz, he, hm, k = 1f, gap = u * 0.06f;
+                while (true)
+                {
+                    sz = LS(true, u * 0.38f * k, DesignTokens.InkSoft, topA); se = LS(false, u * 0.32f * k, DesignTokens.InkSoft, topA);
+                    hz = string.IsNullOrEmpty(b.blurbZh) ? 0 : sz.CalcHeight(new GUIContent(b.blurbZh), tw);
+                    he = string.IsNullOrEmpty(b.blurbEn) ? 0 : se.CalcHeight(new GUIContent(b.blurbEn), tw);
+                    hm = mins != null ? sm.CalcHeight(new GUIContent(mins), tw) : 0;
+                    if (hz + he + hm + 2 * gap <= u * 2.0f || k <= 0.71f) break;
+                    k -= 0.06f;
+                }
+                if (hz > 0) GUI.Label(new Rect(tx, by, tw, hz), b.blurbZh, sz);
+                if (he > 0) GUI.Label(new Rect(tx, by + hz + gap, tw, he), b.blurbEn, se);
+                if (mins != null) GUI.Label(new Rect(tx, by + hz + he + 2 * gap, tw, hm), mins, sm);
+                blockH = hz + he + hm + 2 * gap;
             }
             else
             {
-                var stT = LSC(u * 0.72f, DesignTokens.Ink, center); var stB = LSC(u * 0.34f, DesignTokens.InkSoft, center);
+                var stT = LSC(u * 0.72f, DesignTokens.Ink, center);
                 GUI.Label(new Rect(tx, ty + u * 0.4f, tw, u * 1.55f), BookTitle(b), stT);
-                string blurb = StoryText.Blurb(b.id, b.blurbZh, b.blurbEn);
-                blurb = L10n.IsRtl ? ArabicText.Wrap(blurb, stB, tw) : blurb;
-                GUI.Label(new Rect(tx, by, tw, u * 1.5f), blurb, stB);
-                if (b.minutes > 0) GUI.Label(new Rect(tx, by + u * 1.55f, tw, u * 0.5f), L10n.T("libAbout", b.minutes.ToString("0.#")), LSC(u * 0.3f, DesignTokens.InkSoft, center));
+                string raw = StoryText.Blurb(b.id, b.blurbZh, b.blurbEn), mins = b.minutes > 0 ? L10n.T("libAbout", b.minutes.ToString("0.#")) : null;
+                GUIStyle stB, sm = LSC(u * 0.3f, DesignTokens.InkSoft, topA); string blurb; float hb, hm, k = 1f, gap = u * 0.06f;
+                while (true)
+                {
+                    stB = LSC(u * 0.34f * k, DesignTokens.InkSoft, topA);
+                    blurb = L10n.IsRtl ? ArabicText.Wrap(raw, stB, tw) : raw;
+                    hb = string.IsNullOrEmpty(blurb) ? 0 : stB.CalcHeight(new GUIContent(blurb), tw);
+                    hm = mins != null ? sm.CalcHeight(new GUIContent(mins), tw) : 0;
+                    if (hb + hm + gap <= u * 2.0f || k <= 0.71f) break;
+                    k -= 0.06f;
+                }
+                if (hb > 0) GUI.Label(new Rect(tx, by, tw, hb), blurb, stB);
+                if (mins != null) GUI.Label(new Rect(tx, by + hb + gap, tw, hm), mins, sm);
+                blockH = hb + hm + gap;
             }
-            y = by + u * 2.15f;
+            y = Mathf.Max(by + u * 2.15f, by + blockH + u * 0.25f);
 
             // actions: watch from the start, continue where you stopped, scan your own sheet
             int sh = ShotOf(b.id), n = b.shots != null ? b.shots.Length : 0;
