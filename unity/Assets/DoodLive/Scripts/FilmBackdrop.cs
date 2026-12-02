@@ -15,6 +15,10 @@ namespace DoodLive
     public sealed class FilmBackdrop : MonoBehaviour
     {
         const int Rows = 40;
+        /// <summary>Where the pale band sits, in degrees of world elevation. Story cameras look down at the page, so a true
+        /// horizon (0) left only pale haze above the page; 18 degrees lower, whatever shows above the page reads as sky
+        /// (first phone test of creation's day two, 2026-12-03). make_covers.film_sky uses the same value.</summary>
+        public const float HorizonDeg = -18f;
         Camera cam;
         GameObject quadGo;
         Mesh mesh;
@@ -101,7 +105,7 @@ namespace DoodLive
                 float y = Mathf.Lerp(-hy, hy, r / (float)(Rows - 1));
                 v[r * 2] = new Vector3(-hx, y, d); v[r * 2 + 1] = new Vector3(hx, y, d);
                 float e = Mathf.Asin(Mathf.Clamp(transform.TransformDirection(new Vector3(0f, y, d).normalized).y, -1f, 1f))
-                          * Mathf.Rad2Deg;
+                          * Mathf.Rad2Deg - HorizonDeg;
                 Color c = e >= 0f ? Color.Lerp(hor, top, Smooth(e / 40f)) : Color.Lerp(hor, gnd, Smooth(-e / 12f));
                 if (r == 0) c0 = c;
                 col[r * 2] = col[r * 2 + 1] = DGFxAssets.Linear ? DGFxAssets.ToLinear(c) : c;

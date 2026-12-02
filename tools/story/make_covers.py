@@ -66,6 +66,9 @@ BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Bl
 RW, RH = 900, 1200
 
 
+HORIZON_DEG = -18.0   # FilmBackdrop.HorizonDeg: the pale band sits 18 degrees below the true horizon
+
+
 def film_sky(w, h, cam):
     """The app's film-mode sky (unity Scripts/FilmBackdrop.cs, tokens film*) behind a rendered cover: each row's colour
     from its world elevation, sky blue overhead -> pale at the horizon -> warm haze below. Elevation of the centre
@@ -79,7 +82,7 @@ def film_sky(w, h, cam):
     smooth = lambda t: (lambda u: u * u * (3 - 2 * u))(min(1.0, max(0.0, t)))
     a = np.zeros((h, w, 3))
     for y in range(h):
-        e = math.degrees(pitch + math.atan((1 - 2 * (y + 0.5) / h) * th))
+        e = math.degrees(pitch + math.atan((1 - 2 * (y + 0.5) / h) * th)) - HORIZON_DEG
         a[y] = hor + (top - hor) * smooth(e / 40) if e >= 0 else hor + (gnd - hor) * smooth(-e / 12)
     return Image.fromarray(np.round(a).astype(np.uint8))
 
