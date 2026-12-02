@@ -593,8 +593,10 @@ Mark how sure we are: **confirmed** (reproduced/fixed here) or **suspected** (li
   brown behind its Blender covers.
 - **Fix:** `Scripts/FilmBackdrop.cs` draws a camera-space strip at the far plane. It goes sky blue overhead, pale at
   the horizon and warm haze below, with each row's colour taken from the world elevation of its view ray, so the
-  horizon stays level while the camera orbits. It follows the stage tints (`night` → night sky, `sunset_glow` → dusk)
-  and the Esther dims. Its colours are the `film*` tokens. `make_covers.film_sky` paints the same sky behind rendered
+  horizon stays level while the camera orbits. The pale band sits 18° below the true horizon: story cameras look down,
+  and at 0° only haze showed above the page (first phone test). It follows the stage tints as far as they darken the
+  stage (`night` → night sky, `sunset_glow` → dusk, wind, dawn and hail only lean; a first version sent any cool tint
+  to full night and `sea_wind` turned day two slate) and the Esther dims. Its colours are the `film*` tokens. `make_covers.film_sky` paints the same sky behind rendered
   covers. Creation's opening `night` now lasts until the light (21.5 s), so the sky stays dark through the darkness.
 - **Prevention:** never hard-code a colour behind the stage. A story that needs darkness or dusk asks for the `night`
   or `sunset_glow` tint, and the sky follows it. `make_covers.cover()` auto-crops by finding the OLD brown, so it only
