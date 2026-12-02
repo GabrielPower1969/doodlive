@@ -584,3 +584,18 @@ Mark how sure we are: **confirmed** (reproduced/fixed here) or **suspected** (li
   character a deep bow.
 - **Prevention:** extras who must read as people are posed David bodies, not primitives. Before any pose that bends
   the torso, check that the skirt below the waist is weighted only to the hips and legs.
+
+## 2026-12-03 — L65 · Film mode drew every story on a flat brown "table": creation's day-two sky read as brown
+- **Symptom:** in creation S03 ("let there be a sky") the clouds floated on brown over a blue plane. The night and star
+  shots had brown edges. The rendered covers had an empty brown band on top.
+- **Cause:** `NoArCamera()` cleared the screen to one warm table colour (#9C6B45, from the Paper & Crayon mocks). Film
+  mode had no sky, so everything past the page edge and above the horizon was brown. `make_covers.py` painted the same
+  brown behind its Blender covers.
+- **Fix:** `Scripts/FilmBackdrop.cs` draws a camera-space strip at the far plane. It goes sky blue overhead, pale at
+  the horizon and warm haze below, with each row's colour taken from the world elevation of its view ray, so the
+  horizon stays level while the camera orbits. It follows the stage tints (`night` → night sky, `sunset_glow` → dusk)
+  and the Esther dims. Its colours are the `film*` tokens. `make_covers.film_sky` paints the same sky behind rendered
+  covers. Creation's opening `night` now lasts until the light (21.5 s), so the sky stays dark through the darkness.
+- **Prevention:** never hard-code a colour behind the stage. A story that needs darkness or dusk asks for the `night`
+  or `sunset_glow` tint, and the sky follows it. `make_covers.cover()` auto-crops by finding the OLD brown, so it only
+  works on recordings made before 2026-12-03.

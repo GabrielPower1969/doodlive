@@ -9,15 +9,17 @@ Also writes unity/Assets/DoodLive/Resources/library.json: shelf order, titles, p
 titles of each timeline (the chapter list), so the home screen needs no story loaded.
 A cover entry with "render" instead of "video" is rendered offline in Blender from the pack's own assets by
 tools/story/render_cover.py (2026-12-02: recorded frames looked soft and foggy on the shelf), composited over a painted
-night sky or the table colour, and saved at 900 x 1200 (sharp on a 3x phone screen).
+night sky or (day) the app's film-mode sky (`film_sky`: the same tokens and elevation rule as Scripts/FilmBackdrop.cs,
+since 2026-12-03; before that the brown table colour left an empty brown band on top), saved at 900 x 1200.
 Usage: python3 tools/story/make_covers.py [id ...]
 """
-import json, os, random, subprocess, sys, tempfile
+import json, math, os, random, subprocess, sys, tempfile
 from PIL import Image, ImageDraw
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TABLE = np.array([0x9C, 0x6B, 0x45], float)   # NoArCamera() backdrop (ARColoringController.cs)
+TABLE = np.array([0x9C, 0x6B, 0x45], float)   # the film backdrop BEFORE 2026-12-03 (cover() finds the stage against it,
+#                                               so it only works on recordings made before FilmBackdrop.cs)
 W, H = 600, 800
 
 
@@ -64,6 +66,24 @@ BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Bl
 RW, RH = 900, 1200
 
 
+def film_sky(w, h, cam):
+    """The app's film-mode sky (unity Scripts/FilmBackdrop.cs, tokens film*) behind a rendered cover: each row's colour
+    from its world elevation, sky blue overhead -> pale at the horizon -> warm haze below. Elevation of the centre
+    column = camera pitch + atan(t), t = row offset x tan(vfov / 2); Blender's 36 mm sensor spans the long (vertical) side."""
+    tok = json.load(open(os.path.join(ROOT, "tools/design/tokens.json"), encoding="utf-8"))["color"]
+    top, hor, gnd = (np.array([int(tok[k][i:i + 2], 16) for i in (1, 3, 5)], float)
+                     for k in ("filmSkyTop", "filmSkyHorizon", "filmGround"))
+    (px, ph, pz), (lx, lh, lz) = cam["pos"], cam["look"]
+    pitch = math.atan2(lh - ph, math.hypot(lx - px, lz - pz))
+    th = 18.0 / cam.get("lens", 40)
+    smooth = lambda t: (lambda u: u * u * (3 - 2 * u))(min(1.0, max(0.0, t)))
+    a = np.zeros((h, w, 3))
+    for y in range(h):
+        e = math.degrees(pitch + math.atan((1 - 2 * (y + 0.5) / h) * th))
+        a[y] = hor + (top - hor) * smooth(e / 40) if e >= 0 else hor + (gnd - hor) * smooth(-e / 12)
+    return Image.fromarray(np.round(a).astype(np.uint8))
+
+
 def rendered(sid, c):
     """Blender render (RGBA, transparent sky) over a painted sky (night: gradient + stars) or the table colour."""
     with tempfile.TemporaryDirectory() as d:
@@ -85,7 +105,7 @@ def rendered(sid, c):
             x, y, r = rnd.uniform(0, w), rnd.uniform(0, h * 0.55), rnd.choice([1.5, 2, 2.5, 3.5]) * w / 1200
             dr.ellipse((x - r, y - r, x + r, y + r), fill=(255, 250, 220))
     else:
-        sky = Image.new("RGB", (w, h), tuple(int(v) for v in TABLE))
+        sky = film_sky(w, h, c["render"]["cam"])
     sky = sky.convert("RGBA"); sky.alpha_composite(im)
     return sky.convert("RGB").resize((RW, RH), Image.LANCZOS)
 

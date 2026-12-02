@@ -57,7 +57,7 @@ SEQUENCE = [
     *hide_all_but(),
     prop("eden/deep", show=True),
     *[prop("eden/" + p, show=False) for p in SKY_PROPS + LIFE_PROPS + ANIMALS],
-    fx("night", "stage", dur=16.0),
+    fx("night", "stage", dur=21.5),        # until the light (S02): the film sky follows it (FilmBackdrop)
     fx("deep_glow", "field", dur=10.0, dt=4.0),
     sfx("waves_wash", dt=0.6),
     line("cr_01", "narrator", "很久很久以前，还什么都没有的时候，上帝创造了天和地。",

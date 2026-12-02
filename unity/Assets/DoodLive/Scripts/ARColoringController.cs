@@ -525,7 +525,10 @@ namespace DoodLive
             // no AR session: stop the pose driver (it would snap the camera back to the origin), sky backdrop, fixed camera
             var tpd = arCamera.GetComponent<UnityEngine.InputSystem.XR.TrackedPoseDriver>(); if (tpd) tpd.enabled = false;
             if (cameraBackground) cameraBackground.enabled = false;
-            arCamera.clearFlags = CameraClearFlags.SolidColor; arCamera.backgroundColor = new Color32(0x9C, 0x6B, 0x45, 0xFF);   // warm table (Paper & Crayon mocks)
+            // sky with a level horizon (FilmBackdrop, 2026-12-03); it replaced a flat brown "table" that looked wrong
+            // behind the sky and stars of the creation story (LESSONS L65)
+            arCamera.clearFlags = CameraClearFlags.SolidColor; arCamera.backgroundColor = DesignTokens.FilmSkyHorizon;
+            FilmBackdrop.On(arCamera);
             arCamera.transform.SetPositionAndRotation(new Vector3(0, 1.2f, 0), Quaternion.identity);
             arCamera.fieldOfView = 60;
         }
@@ -539,6 +542,7 @@ namespace DoodLive
             }
             var tpd = arCamera.GetComponent<UnityEngine.InputSystem.XR.TrackedPoseDriver>(); if (tpd) tpd.enabled = true;
             if (cameraBackground) cameraBackground.enabled = true;
+            FilmBackdrop.Off(arCamera);
             if (!noArSaved) return;
             noArSaved = false;
             arCamera.clearFlags = arClear; arCamera.backgroundColor = arBg; arCamera.fieldOfView = arFov;

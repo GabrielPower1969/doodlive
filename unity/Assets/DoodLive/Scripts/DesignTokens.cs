@@ -20,6 +20,15 @@ namespace DoodLive
         public static readonly Color Grape = new Color32(94, 60, 155, 255);
         public static readonly Color Gold = new Color32(232, 181, 62, 255);
         public static readonly Color Ok = new Color32(46, 125, 79, 255);
+        public static readonly Color FilmSkyTop = new Color32(125, 180, 227, 255);
+        public static readonly Color FilmSkyHorizon = new Color32(230, 241, 244, 255);
+        public static readonly Color FilmGround = new Color32(230, 207, 159, 255);
+        public static readonly Color FilmDuskTop = new Color32(111, 141, 198, 255);
+        public static readonly Color FilmDuskHorizon = new Color32(244, 178, 122, 255);
+        public static readonly Color FilmDuskGround = new Color32(200, 149, 94, 255);
+        public static readonly Color FilmNightTop = new Color32(14, 26, 51, 255);
+        public static readonly Color FilmNightHorizon = new Color32(44, 67, 119, 255);
+        public static readonly Color FilmNightGround = new Color32(24, 35, 63, 255);
         public const float Stroke = 3f;
         public const float Lip = 5f;
         public const float LipPressed = 2f;
