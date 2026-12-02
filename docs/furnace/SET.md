@@ -15,7 +15,7 @@ Nodes, footprints, marks, clearances and texels are written to `assets/furnace/d
 | `blaze` / `blazeFlame` | hidden; 12 tall flames + 2 chimney flames (bones blaze1…14), `blaze_roar` 2 s loop; texel `furnace.flame` |
 | `dais` | two steps (top 0.03), gold throne, red cushion on the seat and the back |
 | `palms` | three identical date palms (all printed as the one palm of the palm drawing) |
-| `crowd` | hidden; seven small bowing people (robes: gate blue, palm green, cushion red, brick; hair: palm trunk; hands: sand) |
+| `crowd` | hidden; six people kneeling and bowing low to the statue, two staggered rows. Since 2026-12-02 they are the cast's own David bodies (shadrach / meshach / abednego GLBs) posed by `crowd_body` and decimated to ~3k triangles each, so the set is built after the characters. Colours (named texels): skin = wall, hair = door, robes and sashes = cushion red, brick, statue gold, throne ochre, stone, dais cream; never blue / green / purple, which are the three friends |
 | `field` | empty at (0.0, −0.40) |
 
 Measured (last build): 32.4k triangles (budget 80k), clearance OK for every mark and straight walk (nearest: the

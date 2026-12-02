@@ -21,7 +21,7 @@ One-sentence moral: **Even when it is hard, be brave and keep loving God: He is 
 - The king's anger is comic (a red tomato face, steam from his crown, a foot stamp); he ends kind, humble and amazed.
 - The ropes are only said, not shown; "unbound" is carried by the king's own words ("three men tied up … four men
   walking around, not hurt").
-- The bowing crowd is a row of small people with their foreheads to the ground; the three friends stand politely,
+- The bowing crowd is two rows of people kneeling and bowing low to the statue; the three friends stand politely,
   they never mock the statue or the people.
 - The fourth man is God's angel (3:28 makes it explicit), pack #0's archangel, gentle and silent; he smiles and
   disappears when the friends walk out.

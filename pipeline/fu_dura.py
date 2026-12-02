@@ -10,8 +10,9 @@ plain) scatters dry grass tufts, a few green ones, stones and a few small flower
 Back = the mud-brick Babylon `wall` with a blue `gate`; back left = the tall gold `statue` on a stepped plinth (top
 0.54, inside the wide camera); back right = the brick `furnace` (back wall 0.34 + chimney 0.48, side walls stepping
 down to the front, open toward the viewer, glowing coal floor, the looping `fire` flames along its inner walls);
-front left = the king's `dais` with a throne; `palms` at the sides. Hidden props: `crowd` (seven small people bowing to
-the statue, S02-S04), `blaze` (the furnace seven times hotter: tall flames and a flame out of the chimney, S06-S08).
+front left = the king's `dais` with a throne; `palms` at the sides. Hidden props: `crowd` (six people kneeling and
+bowing low to the statue, S02-S04: the cast's own David bodies posed by `crowd_body`, so the set is built AFTER the
+characters), `blaze` (the furnace seven times hotter: tall flames and a flame out of the chimney, S06-S08).
 `field` = an empty at the page centre (a camera target).
 
 Looping set clips (StoryDirector plays every clip in the set GLB, looping, layered):
@@ -32,7 +33,7 @@ Work files go to $FU_WORK/set (default /tmp/furnace_work/set). Contract: docs/fu
 """
 import bpy, bmesh, math, os, sys, json, random, struct
 import numpy as np
-from mathutils import Vector, Quaternion
+from mathutils import Vector, Quaternion, Matrix
 from mathutils.geometry import tessellate_polygon, delaunay_2d_cdt
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -79,8 +80,20 @@ PILLARS = ((-0.04, 0.03), (0.41, 0.48))       # front pillars x ranges (z -0.66.
 DAIS = (-0.42, -0.30)
 DAIS_Y = 0.03
 PALMS = ((-0.56, -0.80), (0.56, -0.38), (0.55, -1.22))
-CROWD = ((-0.52, -0.64), (-0.42, -0.68), (-0.32, -0.66), (-0.22, -0.70), (-0.47, -0.54), (-0.37, -0.56),
-         (-0.27, -0.55))
+CROWD = ((-0.50, -0.57), (-0.36, -0.58), (-0.22, -0.57),          # hips of the six bowing people (two staggered
+         (-0.44, -0.79), (-0.30, -0.80), (-0.16, -0.78))           # rows, each facing the statue; hands ~0.14 ahead)
+# who kneels where: the cast's own David body (pipeline/fu_characters.py -> model/<who>.glb), bow angle, and the
+# crowd colours of its regions (no blue / green / purple: those are the three friends, who do NOT bow)
+CROWD_CAST = (
+    ("shadrach", 82, {"tunic": "crRed", "sash": "crGold", "band": "crCream"}),
+    ("meshach", 78, {"tunic": "crOchre", "headcloth": "crCream", "band": "crBrick"}),
+    ("abednego", 85, {"tunic": "crBrick", "sash": "crCream", "cap": "crRed"}),
+    ("meshach", 80, {"tunic": "crRed", "headcloth": "crStone", "band": "crGold"}),
+    ("shadrach", 84, {"tunic": "crStone", "sash": "crRed", "band": "crGold"}),
+    ("abednego", 79, {"tunic": "crGold", "sash": "crRed", "cap": "crCream"}),
+)
+CROWD_BASE = {"skin": "crSkin", "hair": "crHair"}
+CROWD_TRIS = 3000                             # per person after decimation (the David bodies are 28-34k)
 ROAD = [(0.00, -1.40), (-0.06, -1.15), (-0.12, -0.90), (-0.11, -0.66), (-0.05, -0.40), (0.00, -0.15), (0.03, 0.26)]
 ROAD_W = 0.10
 # flames (dx from the furnace inner walls): (x, z, height, radius)
@@ -558,26 +571,163 @@ def build_palms(root):
 
 
 # ============================================================================================ the bowing crowd (hidden)
+def _cb_pitch(arm, name, deg):
+    """rotate a pose bone (with its children) about the world X axis through its head"""
+    pb = arm.pose.bones[name]
+    M = pb.matrix.copy(); hd = M.translation.copy()
+    pb.matrix = Matrix.Translation(hd) @ Matrix.Rotation(math.radians(deg), 4, 'X') @ Matrix.Translation(-hd) @ M
+    bpy.context.view_layer.update()
+
+
+def _cb_pitch_to(arm, name, deg):
+    """pitch a bone so that, seen from the side, it makes `deg` with forward (-Y in Blender; + = up)"""
+    pb = arm.pose.bones[name]
+    d = (pb.tail - pb.head).normalized()
+    _cb_pitch(arm, name, -(deg - math.degrees(math.atan2(d.z, -d.y))))
+
+
+def _cb_aim(arm, name, target):
+    pb = arm.pose.bones[name]
+    q = (pb.tail - pb.head).normalized().rotation_difference(Vector(target).normalized())
+    M = pb.matrix.copy(); hd = M.translation.copy()
+    pb.matrix = Matrix.Translation(hd) @ q.to_matrix().to_4x4() @ Matrix.Translation(-hd) @ M
+    bpy.context.view_layer.update()
+
+
+def _cb_reach(arm, side, target, out_sign):
+    """two-bone reach: upper arm + forearm put the wrist on `target`, the elbow bent outward and up"""
+    ua, fa = arm.pose.bones["upperArm" + side], arm.pose.bones["forearm" + side]
+    S, T = ua.head.copy(), Vector(target)
+    a, b = (ua.tail - ua.head).length, (fa.tail - fa.head).length
+    L = min((T - S).length, (a + b) * 0.999); dn = (T - S).normalized()
+    A = math.acos(max(-1.0, min(1.0, (a * a + L * L - b * b) / (2 * a * L))))
+    pole = Vector((out_sign, 0.0, 0.6)); pole = (pole - dn * pole.dot(dn)).normalized()
+    E = S + (dn * math.cos(A) + pole * math.sin(A)) * a
+    _cb_aim(arm, "upperArm" + side, E - S)
+    _cb_aim(arm, "forearm" + side, T - fa.head)
+
+
+def _cb_pose_bow(arm, bow):
+    """kneeling on the heels (knees on the page, shins flat behind, soles up), bowed toward the page by `bow` degrees,
+    hands flat on the page in front of the head"""
+    for s in "LR":
+        _cb_pitch_to(arm, "thigh" + s, -22.0)
+        _cb_pitch_to(arm, "shin" + s, 184.0)
+        _cb_pitch_to(arm, "foot" + s, 180.0)
+        _cb_pitch_to(arm, "toe" + s, 180.0)
+    knee = min(arm.pose.bones["shin" + s].head.z for s in "LR")
+    pb = arm.pose.bones["root"]
+    pb.matrix = Matrix.Translation((0.0, 0.0, -(knee - 0.011))) @ pb.matrix
+    bpy.context.view_layer.update()
+    _cb_pitch(arm, "spine", bow * 0.62); _cb_pitch(arm, "chest", bow * 0.38)
+    _cb_pitch(arm, "neck", 14.0); _cb_pitch(arm, "head", 12.0)
+    hy = arm.pose.bones["head"].tail.y
+    for s, sg in (("L", 1), ("R", -1)):
+        sh = arm.pose.bones["upperArm" + s].head
+        _cb_reach(arm, s, (sh.x + sg * 0.012, hy - 0.020, 0.010), sg)
+        _cb_aim(arm, "hand" + s, (sg * 0.05, -1.0, -0.12))
+        _cb_aim(arm, "fingers" + s, (sg * 0.05, -1.0, -0.10))
+        _cb_aim(arm, "fingerTips" + s, (sg * 0.05, -1.0, -0.05))
+
+
+def _cb_regions():
+    """the character ID map (front-ortho render at the sheet places): packed rgb -> its id entry"""
+    j = json.load(open(os.path.join(MODEL, "id_characters_2x.json")))
+    img = bpy.data.images.load(os.path.join(MODEL, "id_characters_2x.png"))
+    img.colorspace_settings.name = 'Non-Color'
+    w, h = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    bpy.data.images.remove(img)
+    rgb = np.round(px[:, :, :3] * 255).astype(np.int64)
+    key = np.where(px[:, :, 3] > 0.5, (rgb[:, :, 0] << 16) | (rgb[:, :, 1] << 8) | rgb[:, :, 2], -1)
+    return key, {(c["rgb"][0] << 16) | (c["rgb"][1] << 8) | c["rgb"][2]: c for c in j["ids"]}
+
+
+def crowd_body(who, bow, regmap):
+    """One bowing person from the cast's own David body: import model/<who>.glb, move the skirt below the waist onto
+    the hips (the export lets the chest / shoulder bones win part of it, so a deep bow swings the hem up behind like a
+    sail, LESSONS L64), pose `_cb_pose_bow`, squash what follows the shins onto the page, read each face's region
+    from the character ID map (votes at the UV centre and towards its corners) and decimate to CROWD_TRIS.
+    Returns design-space vertices (facing +z, hips at the origin), triangles and their crowd region names."""
+    before = {c: set(getattr(bpy.data, c)) for c in ("objects", "meshes", "materials", "images", "armatures")}
+    bpy.ops.import_scene.gltf(filepath=os.path.join(MODEL, who + ".glb"))
+    arm = [o for o in bpy.data.objects if o.type == 'ARMATURE' and o not in before["objects"]][0]
+    body = [o for o in arm.children if o.type == 'MESH'][0]
+    vg = body.vertex_groups
+    upper = {g.index for g in vg if g.name in ("spine", "chest", "neck", "head", "shoulderL", "shoulderR")}
+    waist = arm.data.bones["spine"].head_local.z + 0.002
+    for v in body.data.vertices:
+        mv = sum(g.weight for g in v.groups if g.group in upper)
+        if (body.matrix_world @ v.co).z < waist and mv > 0:
+            for g in [g for g in v.groups if g.group in upper]:
+                vg[g.group].remove([v.index])
+            vg["hips"].add([v.index], mv, 'ADD')
+    _cb_pose_bow(arm, bow)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(body.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    me.transform(body.matrix_world)
+    legs = {g.index for g in vg if g.name.startswith(("shin", "foot", "toe"))}
+    for v, v0 in zip(me.vertices, body.data.vertices):
+        w = min(1.0, sum(g.weight for g in v0.groups if g.group in legs))
+        v.co.z = max(v.co.z * (1.0 - 0.7 * w), 0.0015)
+    key, by_key = _cb_regions()
+    h, w = key.shape
+    uv = me.uv_layers.active.data
+    names, regs, miss = [], [], 0
+    for p in me.polygons:
+        cu = sum((uv[li].uv for li in p.loop_indices), Vector((0, 0))) / len(p.loop_indices)
+        votes = {}
+        for s in [cu] + [cu * 0.6 + uv[li].uv * 0.4 for li in p.loop_indices]:
+            c = by_key.get(int(key[min(h - 1, max(0, int(s.y * h))), min(w - 1, max(0, int(s.x * w)))]))
+            if c and c["char"] == who:
+                votes[c["region"]] = votes.get(c["region"], 0) + 1
+        r = max(votes, key=votes.get) if votes else "skin"
+        miss += not votes
+        if r not in names:
+            names.append(r)
+        regs.append(names.index(r))
+    for n in names:
+        me.materials.append(bpy.data.materials.new("cb_" + n))
+    me.polygons.foreach_set("material_index", regs)
+    ob = link(bpy.data.objects.new("cb_" + who, me))
+    dec = ob.modifiers.new("dec", 'DECIMATE'); dec.ratio = min(1.0, CROWD_TRIS / len(me.polygons))
+    dec.use_collapse_triangulate = True
+    dg = bpy.context.evaluated_depsgraph_get()
+    m2 = bpy.data.meshes.new_from_object(ob.evaluated_get(dg), depsgraph=dg)
+    m2.calc_loop_triangles()
+    V = [(v.co.x, v.co.z, -v.co.y) for v in m2.vertices]
+    T = [(tuple(t.vertices), regmap.get(names[t.material_index], CROWD_BASE.get(names[t.material_index], "crSkin")))
+         for t in m2.loop_triangles]
+    bpy.data.meshes.remove(m2)
+    for c, old in before.items():
+        coll = getattr(bpy.data, c)
+        for d in [d for d in coll if d not in old]:
+            coll.remove(d)
+    print("CROWD_BODY", who, bow, "tris", len(T), "regions", names, "unmapped", miss)
+    return V, T
+
+
 def build_crowd(root):
-    """`crowd` (hidden until S02): seven small people kneeling with their foreheads to the ground, facing the statue
-    (Daniel 3:7). Not printed: robes, hair and hands take named texels of printed set regions."""
+    """`crowd` (hidden S01, shown S02-S04): six people of Babylon kneeling and bowing low to the statue (Daniel 3:7),
+    the cast's own David bodies posed by `crowd_body` (so they read as people on a phone, not as round lumps), each
+    facing the statue. Not printed: their regions take named texels of printed set regions (CONSTS["crowd"]).
+    Needs model/{shadrach,meshach,abednego}.glb and model/id_characters_2x.* (build the characters first)."""
+    sc = bpy.context.scene
+    keep = (sc.render.fps, sc.frame_start, sc.frame_end)
     mb = MB()
     mb.nr = True
-    robes = ["robeBlue", "robeGreen", "robeRed", "robeBrick"]
-    for k, (x, z) in enumerate(CROWD):
+    for (x, z), (who, bow, cols) in zip(CROWD, CROWD_CAST):
+        V, T = crowd_body(who, bow, {**CROWD_BASE, **cols})
         i0 = len(mb.V)
-        robe = robes[k % len(robes)]
-        lumpy(mb, (0.0, 0.034, -0.006), 0.034, robe, seg=12, rings=7, sh=0.85, sx=0.95, sz=1.25, amp=0.06, seed=k)
-        lumpy(mb, (0.0, 0.016, 0.040), 0.024, robe, seg=10, rings=6, sh=0.65, sx=1.1, sz=0.9, amp=0.05, seed=k + 9)
-        sphere(mb, (0.0, 0.017, 0.064), 0.0165, "hairCrowd", seg=12, rings=7)
-        for s in (-1, 1):
-            tube(mb, [(s * 0.022, 0.026, 0.030), (s * 0.026, 0.010, 0.062), (s * 0.024, 0.006, 0.082)], 0.0062, robe,
-                 seg=7)
-            sphere(mb, (s * 0.024, 0.006, 0.086), 0.0068, "handCrowd", seg=8, rings=5)
+        for p in V:
+            mb.v(*p)
+        for (a, b, c), reg in T:
+            pa, pb, pc = (Vector(mb.V[i0 + i]) for i in (a, b, c))
+            mb.fo([i0 + a, i0 + b, i0 + c], reg, tuple((pb - pa).cross(pc - pa)), smooth=True)
         d = (STATUE[0] - x, STATUE[1] - z)
-        yaw = math.atan2(-d[0], d[1])
-        mb.transform(yaw_fn(x, z, yaw), i0)
-    return make_obj("crowd", mb, root, origin=(-0.37, 0.0, -0.62), smooth_angle=60, merge=False)
+        mb.transform(yaw_fn(x, z, math.atan2(-d[0], d[1])), i0)
+    sc.render.fps, sc.frame_start, sc.frame_end = keep
+    return make_obj("crowd", mb, root, origin=(-0.33, 0.0, -0.68), smooth_angle=60, merge=False)
 
 
 # ============================================================================================ the plain swatch (template)
@@ -713,7 +863,10 @@ FEATURES = [_rect(-0.62, 0.62, WALL_Z[0] - 0.02, WALL_Z[1] + 0.03), _rect(GATE[0
             _rect(STATUE[0] - 0.09, STATUE[0] + 0.09, STATUE[1] - 0.09, STATUE[1] + 0.09),
             _rect(FURN[0], FURN[1], FURN[2] - 0.03, FURN[3]),
             _rect(DAIS[0] - 0.12, DAIS[0] + 0.12, DAIS[1] - 0.11, DAIS[1] + 0.10)] + \
-           [_circle(p, 0.03) for p in PALMS] + [_circle(c, 0.055) for c in CROWD]
+           [_circle(p, 0.03) for p in PALMS] + \
+           [_circle((c[0] + 0.045 * u[0], c[1] + 0.045 * u[1]), 0.10) for c in CROWD           # each body, hands
+            for u in [(lambda dx, dz: (dx / math.hypot(dx, dz), dz / math.hypot(dx, dz)))(STATUE[0] - c[0],  # ahead
+                                                                                       STATUE[1] - c[1])]]
 
 
 def sand_relief(x, z, rps, feat):
@@ -808,9 +961,9 @@ DRAWINGS = {
 }
 TEMPLATES = {"plain": []}
 CONSTS = {"blazeFlame": {"flame": ("furnace", "flame")}, "furnace": {"brickTop": ("furnace", "brick")},
-          "crowd": {"robeBlue": ("wall", "gate"), "robeGreen": ("palm", "palmLeaf"), "robeRed": ("dais", "cushion"),
-                    "robeBrick": ("furnace", "brick"), "hairCrowd": ("palm", "palmTrunk"),
-                    "handCrowd": ("plain", "sand")},
+          "crowd": {"crSkin": ("wall", "wall"), "crHair": ("wall", "door"), "crRed": ("dais", "cushion"),
+                    "crBrick": ("furnace", "brick"), "crGold": ("statue", "gold"), "crOchre": ("dais", "throne"),
+                    "crStone": ("plain", "stone"), "crCream": ("dais", "dais")},
           "tufts": {"dry": ("plain", "tuft"), "blade": ("palm", "palmLeaf"), "stone": ("plain", "stone"),
                     "flower": ("dais", "cushion"), "bloom": ("statue", "gold")}}
 ZONES = {"ground": {"sand": ("plain", "sand"), "road": ("plain", "road")}}

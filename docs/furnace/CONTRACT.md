@@ -74,7 +74,7 @@ Page x −0.62…0.62, z −1.51…+0.244. Root `dura`; children:
 | `blaze`* | armature + `blazeFlame` | tall flames + chimney flame (`blaze_roar`, 2 s); S06 → S08 |
 | `dais` | (−0.42, −0.30), top 0.03 | steps + gold throne + red cushion |
 | `palms` | (−0.56, −0.80), (0.56, −0.38), (0.55, −1.22) | |
-| `crowd`* | seven small bowing people, x −0.52…−0.22, z −0.70…−0.54 | S02 → S04 |
+| `crowd`* | six people kneeling and bowing to the statue (the cast's David bodies posed, 2026-12-02), hips x −0.50…−0.16, z −0.80…−0.57 | S02 → S04 |
 
 (* hidden at the start.) Marks: see `story.py` and `fu_dura.py MARKS` (clearance OK for every mark and walk).
 

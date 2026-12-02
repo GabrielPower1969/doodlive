@@ -566,3 +566,21 @@ Mark how sure we are: **confirmed** (reproduced/fixed here) or **suspected** (li
   (a take that fits, else atempo ≤ 1.25), and `check.py` WARNs about a cut line (docs/I18N.md §7).
 - **Prevention:** answer timing questions with the model of the director that plays the pack (`voice_fit.py`), not with
   raw `timeline.json` times. A claim about what the phone plays is grade D until a phone has played it.
+
+## 2026-12-02 — L64 · The bowing crowd read as clay pots on the phone (furnace S02–S04)
+- **Symptom:** in the A53 demo the seven bowing people behind the king looked like red and green pots: a round body,
+  a brown ball for a head, nothing else.
+- **Cause:** a "person" built from two lumps and a sphere has no human silhouette at phone size. The parts that make
+  one readable were missing: a head with hair or headwear on a skin face, arms with hands on the ground, folded legs
+  and feet, a belt. They also wore the friends' blue and green, so the extras looked like the friends.
+- **Fix:** `crowd_body` in `pipeline/fu_dura.py` makes each one from the cast's own David body. It imports
+  `model/<who>.glb`, pitches the bones into a kneel on the heels and a low bow, and puts the wrists on the page with a
+  two-bone reach. Each face's region is read from `id_characters_2x` (votes at the UV centre and toward the corners).
+  The mesh is decimated to 3k triangles. Robes are crowd colours and never blue, green or purple.
+- **Second pitfall, found on the way:** in the furnace GLBs the robe below the waist carries chest and shoulder
+  weights, up to 0.7 at the hem (measured in Blender on `shadrach.glb`). Bending the chest forward therefore swings the
+  skirt up behind like a sail. The crowd moves those weights to the hips before posing. **The shipped characters still
+  carry them:** a clip that bends the chest far will lift their hems. Not fixed; check it before giving a robed
+  character a deep bow.
+- **Prevention:** extras who must read as people are posed David bodies, not primitives. Before any pose that bends
+  the torso, check that the skirt below the waist is weighted only to the hips and legs.

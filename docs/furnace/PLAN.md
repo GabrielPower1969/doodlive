@@ -47,7 +47,8 @@ Checks: `sheet_furnace.py signature` (title band NCC 0.33 < 0.6), the look audit
    and vanishes when the friends walk out.
 7. **No herald; the king reads his own order** (fu_04): the cast budget goes to the three friends' distinct looks, and
    a king proclaiming is funnier and clearer than a fifth printed person.
-8. **The bowing crowd is a set prop**, seven small people with their foreheads to the ground (hidden until S02), so
+8. **The bowing crowd is a set prop**, six people kneeling and bowing low (hidden until S02; posed David bodies since
+   2026-12-02, the first lumps read as pots on the phone, LESSONS L64), so
    "everybody bowed" is seen without more printed characters; they are not mocked by anyone.
 9. **Closing line from Isaiah 43:2** ("when you walk through the fire, you will not be burned"), marked with its verse,
    spoken by Shadrach to the child: it ties the story to the child's own hard times. Everything else is Daniel 3.
