@@ -113,6 +113,7 @@ def check(sid):
     for lang in ("zh", "en"):
         miss = [l["id"] for l in lines if not any(exists(f"{audio}/voice/{lang}/{l['id']}.{e}") for e in ("wav", "mp3"))]
         rep("FAIL" if miss else "PASS", f"voice {lang}", f"no clip for {miss}" if miss else "")
+    voice_fit(sid, reg.get("engine", "story"))
 
     paint = reg.get("paint", {})
     need = [f"assets/{sid}/model/{c}.glb" for c in reg.get("cast", []) if c not in paint]
@@ -126,6 +127,28 @@ def check(sid):
                                                 "regions.json", "template.json")] + [f"print/{sid}-A4.png"]
     miss = [p for p in need if not exists(p)]
     rep("FAIL" if miss else "PASS", "sheet", f"missing {miss}" if miss else "")
+
+
+def voice_fit(sid, engine):
+    """WARN when a voice clip would be cut by the next line as the app plays it (tools/story/voice_fit.py, docs/I18N.md §7)."""
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "tools", "story"))
+        import voice_fit as F
+    except ImportError as e:                       # numpy missing in this python: skip, never fail the build on it
+        rep("WARN", "voice fit", f"not measured ({e})"); return
+    cut, stretch = [], []
+    for lang in F.LANGS:
+        r = F.fit(sid, lang, "app", engine)
+        if r is None:
+            continue
+        cut += [f"{lang} {o['id']} {o['over']:.1f}s" for o in r["over"]]
+        stretch.append(r["stretch"])
+    how = "re-timed to the clips" if engine == "story" else "authored times"
+    if cut:
+        rep("WARN", "voice fit", f"speech cut by the next line ({how}): {', '.join(cut)}")
+    else:
+        rep("PASS", "voice fit", how + (f", play {min(stretch):+.0f}..{max(stretch):+.0f} s vs authored"
+                                       if engine == "story" and stretch else ""))
 
 
 def main(argv):

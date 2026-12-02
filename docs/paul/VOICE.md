@@ -60,9 +60,11 @@ Checks `[A · report-<lang>.json, scratch loudness pass, 2026-12-02]`:
   pl_36 島 (heard ティマ).
 - pt pl_19 "comia" (heard "caminha"), pl_32 "Ele está" (heard "Eu está"), pl_34 Públio (heard "Pudlio"), pl_09 "zarpar".
 - Sounds whisper cannot check: the skipper's laugh in pl_08 and the wind (Ouuuh / Huuu / Fuuu) in pl_10, all languages.
-- **Cut short in the app.** `DGDirector.Say` stops the voice when the next line starts, and the timeline is timed on zh/en.
-  Speech past the next line's start (D: from the code and clip lengths, not heard on a phone): ja 19 lines (worst pl_05
-  4.4 s, pl_23 2.8 s, pl_19 2.7 s, pl_37 2.5 s, pl_14 / pl_15 2.1 s), pt 11 (**pl_08 5.4 s**, pl_20 2.6 s, pl_10 1.7 s),
-  de 10 (pl_08 3.2 s, pl_04 1.5 s), es 6 (pl_09 1.8 s), fr 3 (pl_24 1.3 s). Older packs have the same (peter ja 17 lines).
+- **Not cut in the app** (corrected 2026-12-02). An earlier note here listed up to 21 lines per language that
+  `DGDirector.Say` would cut, measured against the authored line times. This pack plays on StoryDirector, which
+  re-times the play to the installed clips (StoryRetime), so a longer line moves the next one later:
+  `tools/story/voice_fit.py` finds no cut line in any language `[A · measured]`. Recorded on the A53 in ja: pl_05
+  (12.7 s) plays to its end and pl_06 starts 0.7 s later. The cost is a longer play: ja 319 s against zh 265 s
+  (+55 s), pt 300 s (docs/I18N.md §7).
 - Same person across lines and the four men apart: paul (05 07 15 16 20 26 33 35 38), julius (04 09 18 24), skipper
   (08 11 17 22), publius (28 30 32 34); gabriel (14) once. Each line is designed again from the description.

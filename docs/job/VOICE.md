@@ -56,9 +56,10 @@ Checks `[A · report-<lang>.json, scratch loudness pass, 2026-12-02]`:
 - ja jb_08 大風 (heard 東風), jb_25 子ライオン (heard クライオン), jb_33 前の (heard アエの), jb_26 馬より (see above).
 - de jb_14 "trösten" (heard "trasten"); de jb_03 runs 1.8x the English length (Job sounds slow?). fr jb_01 "d'Outs".
 - Bildad's "Hmpf" (jb_18, jb_34) and Eliphaz's stammer (jb_30) in every language: short sounds, not words.
-- **Cut short in the app.** `DGDirector.Say` stops the voice when the next line starts, and the timeline is timed on zh/en.
-  Speech past the next line's start (D: from the code and clip lengths, not heard on a phone): ja 21 lines (worst jb_25
-  2.7 s, jb_03 / jb_05 / jb_21 2.6 s, jb_09 2.5 s, jb_26 2.4 s, jb_17 / jb_20 / jb_23 2.1 s), pt 9 (jb_26 2.7 s, jb_25
-  1.9 s), de 7 (jb_03 2.8 s), es 6 (jb_33 2.4 s), fr 5 (worst 0.7 s). Older packs have the same (peter ja 17 lines).
+- **Not cut in the app** (corrected 2026-12-02). An earlier note here listed up to 21 lines per language that
+  `DGDirector.Say` would cut, measured against the authored line times. This pack plays on StoryDirector, which
+  re-times the play to the installed clips (StoryRetime), so a longer line moves the next one later:
+  `tools/story/voice_fit.py` finds no cut line in any language `[A · measured]`. The cost is a longer
+  play: ja 334 s against zh 282 s (+52 s), pt 291 s (docs/I18N.md §7).
 - Same person across lines: job (03 09 10 13 20 21 27 28 31 35), god (04 23 24 25 26 29), eliphaz (15 17 30); each line is
   designed again from the description, so the voice can drift.

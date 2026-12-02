@@ -76,9 +76,10 @@ Checks `[A · report-<lang>.json, scratch loudness pass, 2026-12-02]`:
   "maior").
 - Stammers and sounds: fr nt_05 "Qui… qui es-tu ?", es nt_22 "Chis…" is a shush (heard "Cheese"), nt_23 shepherd's
   "Oh là là" / "Wow" lines run about 2x the English length in fr and ja.
-- **Cut short in the app.** `DGDirector.Say` stops the voice when the next line starts, and the timeline is timed on zh/en.
-  Speech past the next line's start (D: from the code and clip lengths, not heard on a phone): ja 18 lines (worst nt_34
-  3.1 s, nt_24 2.3 s, nt_16 1.5 s, nt_12 / nt_14 1.4 s), pt 11 (nt_28 2.4 s, nt_22 1.3 s, nt_17 1.2 s), es 4 (nt_24 2.2 s),
-  de 5 (nt_09 1.6 s, nt_06 1.5 s), fr 6 (nt_01 1.4 s, nt_23 1.0 s). Older packs have the same (peter ja 17 lines).
+- **Not cut in the app** (corrected 2026-12-02). An earlier note here listed up to 21 lines per language that
+  `DGDirector.Say` would cut, measured against the authored line times. This pack plays on StoryDirector, which
+  re-times the play to the installed clips (StoryRetime), so a longer line moves the next one later:
+  `tools/story/voice_fit.py` finds no cut line in any language `[A · measured]`. The cost is a longer
+  play: ja 263 s against zh 222 s (+41 s), pt 236 s (docs/I18N.md §7).
 - Same person across lines: VoiceDesign has no fixed speaker, each line is designed again from the description. Check
   mary (nt_05 07 09 19 34), joseph (12 15 17 20), shepherd (22 23 28 29), gabriel (04 06 08 11 24 25 27) in each language.

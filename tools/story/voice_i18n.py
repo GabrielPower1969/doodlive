@@ -11,6 +11,14 @@ Each line: up to --takes takes (different seeds). A take is checked by transcrib
 length against the English clip; the first take that passes is kept, otherwise the one with the fewest wrong words.
 A line already done with the same text and voice is skipped (sources-<lang>.json), so the script can be stopped and
 re-run at any time. Arabic is not handled: Qwen3-TTS has no Arabic, the app shows Arabic subtitles only.
+
+Slots (docs/I18N.md §7). The voice stops when the next line starts. Story packs (engine "story") never cut a voice:
+StoryDirector re-times the play to the installed clips (StoryRetime), so their lines have no slot. David & Goliath
+(engine "dg") plays its authored times, so there a line's speech must end GAP s before the next line: the first take
+that passes AND fits with at most SOFT_TEMPO speed-up is kept (sped up that little); otherwise the passing take that
+needs the least speed-up (atempo, pitch kept, at most MAX_TEMPO), trying up to --fit-takes seeds before giving up.
+`slot`, `tempo` and `over` go into report-<lang>.json. A finished line that overruns its slot is redone on the next
+run (once per slot value). tools/story/voice_fit.py measures every pack the way the app plays it.
 """
 import argparse, hashlib, json, os, re, shutil, sys, tempfile, time, unicodedata
 
@@ -27,12 +35,26 @@ except ImportError:
 sys.path.insert(0, HERE)
 import voice as V          # noqa: E402  (audio helpers, FX chains, Qwen loader, whisper)
 import tts_lock           # noqa: E402
+import voice_fit as FIT   # noqa: E402  (speech end of a clip; which engine plays which pack)
 
 CFG = json.load(open(os.path.join(HERE, "voice_i18n.json"), encoding="utf-8"))
 CROWDS = {"crowd", "people", "friends", "servants", "reapers"}
 ACCENT_RE = re.compile(r"\s*(Clear\s+)?(clear\s+)?[Ss]tandard (American|British) English\.?|\s*Standard American English[^.]*\.|\s*普通话标准。?")
 OK_ERR = {"ja": 0.6}        # whisper writes kana as kanji and back: the character rate is noisy for Japanese
 OK_ERR_DEFAULT = 0.22
+MAX_TEMPO = 1.25            # fastest pitch-preserving speed-up (ffmpeg atempo) used to fit a slot
+SOFT_TEMPO = 1.10           # a take that fits with this little speed-up is kept (no new seeds: same performance)
+GAP = 0.15                  # a line's speech ends at least this long before the next line starts (engine "dg")
+ENGINES = FIT.engines()
+
+
+def slot_of(story, tl, line):
+    """Seconds the speech may last before the next line stops it, or None when the play is re-timed to the clips
+    (engine "story": StoryDirector loads the timeline through StoryRetime, so a longer clip moves the next line)."""
+    if ENGINES.get(story, "story") != "dg":
+        return None
+    later = [l["t"] for l in tl["lines"] if l["t"] > line["t"]]
+    return round(min(later) - line["t"] - GAP, 2) if later else None
 
 
 def stories_in_order():
@@ -84,13 +106,22 @@ def en_sec(story, lid):
     return V.duration(p) if os.path.exists(p) else None
 
 
-def render(story, line, lang, text, design, fx, takes, tmp):
+def shape(raw, fx, out, tempo=1.0):
+    """Trim, the role's FX chain, padding; atempo first, so an FX tail (offstage echo) is not sped up.
+    Returns (seconds, speech end), the speech end measured at the level the clip will have after V.normalise."""
+    speed = f"atempo={tempo:.3f}," if tempo > 1.0 else ""
+    V.ffmpeg("-i", raw, "-af", f"{speed}{V.TRIM},{V.FX.get(fx, V.FX['plain'])},{V.PAD}", "-ac", "1", out)
+    return V.duration(out), FIT.clip_info(out, round(V.LUFS_TTS - V.loudness(out)[0], 1))[1]
+
+
+def render(story, line, lang, text, design, fx, takes, tmp, slot=None, fit_takes=0):
     accent = CFG["accent"][lang]
     note = (line.get("dir") or "").strip()
     instruct = f"{design} {accent}" + (f" This line: {note}" if note else "")
     ref_sec = en_sec(story, line["id"])
-    best = None
-    for k in range(takes):
+    ok_err = OK_ERR.get(lang, OK_ERR_DEFAULT)
+    cands, limit, k = [], takes, 0
+    while k < limit:
         key = hashlib.sha1(json.dumps([V.QWEN_DESIGN, instruct, lang, text, k]).encode()).hexdigest()[:16]
         raw = os.path.join(V.TAKE_CACHE, f"qwen_i18n_{key}.wav")
         if not os.path.exists(raw):
@@ -98,18 +129,37 @@ def render(story, line, lang, text, design, fx, takes, tmp):
             V.tts_qwen(text, None, instruct, lang, raw + ".tmp.wav", seed=k, model=V.QWEN_DESIGN)
             os.replace(raw + ".tmp.wav", raw)
         shaped = os.path.join(tmp, f"{lang}_{line['id']}_t{k}.wav")
-        V.ffmpeg("-i", raw, "-af", f"{V.TRIM},{V.FX.get(fx, V.FX['plain'])},{V.PAD}", "-ac", "1", shaped)
-        sec = V.duration(shaped)
+        sec, speech = shape(raw, fx, shaped)
         hyp = transcribe(shaped, lang)
         e = err_rate(text, hyp, lang)
         too_long = ref_sec is not None and sec > 2.2 * ref_sec + 2.0      # a runaway take (babbling, repeats)
-        score = e + (1.0 if too_long else 0.0)
-        cand = dict(take=k, sec=round(sec, 2), err=round(e, 3), asr=hyp, file=shaped, tooLong=too_long, score=score)
-        print(f"   {lang} {line['id']} take {k}: err {e:.2f} {sec:.1f}s" + (" TOO LONG" if too_long else "") + f"  {hyp[:70]}")
-        if best is None or score < best["score"]:
-            best = cand
-        if e <= OK_ERR.get(lang, OK_ERR_DEFAULT) and not too_long:
+        need = speech / slot if slot else 1.0                              # speed-up this take needs to fit its slot
+        cand = dict(take=k, sec=round(sec, 2), err=round(e, 3), asr=hyp, file=shaped, raw=raw, tooLong=too_long,
+                    score=e + (1.0 if too_long else 0.0), ok=e <= ok_err and not too_long, need=need)
+        cands.append(cand)
+        print(f"   {lang} {line['id']} take {k}: err {e:.2f} {sec:.1f}s" + (" TOO LONG" if too_long else "")
+              + (f" speech {speech:.2f}/{slot:.2f}s" if slot else "") + f"  {hyp[:70]}")
+        if cand["ok"] and need <= SOFT_TEMPO:
             break
+        k += 1
+        pool = [c for c in cands if c["ok"]] or cands
+        if k == limit and slot and limit < fit_takes and not any(c["need"] <= MAX_TEMPO for c in pool):
+            limit = fit_takes                  # no take fits even at the speed-up cap: try more seeds
+    passing = [c for c in cands if c["ok"]]
+    best = min(passing, key=lambda c: (max(SOFT_TEMPO, c["need"]), c["score"])) if passing else \
+        min(cands, key=lambda c: (c["score"], max(SOFT_TEMPO, c["need"])))     # ties: the earliest take
+    best["tempo"] = 1.0
+    if slot and best["need"] > 1.0:
+        tempo = min(MAX_TEMPO, best["need"] * 1.02)
+        fast = os.path.join(tmp, f"{lang}_{line['id']}_t{best['take']}_x{tempo:.2f}.wav")
+        sec, speech = shape(best["raw"], fx, fast, tempo)
+        hyp = transcribe(fast, lang)
+        e = err_rate(text, hyp, lang)
+        print(f"   {lang} {line['id']} take {best['take']} x{tempo:.2f}: err {e:.2f} speech {speech:.2f}/{slot:.2f}s  {hyp[:70]}")
+        best.update(file=fast, sec=round(sec, 2), err=round(e, 3), asr=hyp, tempo=round(tempo, 3), need=speech / slot)
+    if slot:
+        best["slot"] = slot
+        best["over"] = round(max(0.0, (best["need"] - 1.0) * slot), 2)
     return best
 
 
@@ -120,6 +170,8 @@ def main():
     ap.add_argument("--takes", type=int, default=3)
     ap.add_argument("--max-try", type=int, default=0, help="stop after this many takes (0 = --takes); not part of the "
                     "line's signature, so lowering it to save time does not redo finished lines")
+    ap.add_argument("--fit-takes", type=int, default=8, help="seeds to try for a line that does not fit its slot even "
+                    "at the MAX_TEMPO speed-up (engine \"dg\" only)")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--progress", default="")
     a = ap.parse_args()
@@ -177,17 +229,25 @@ def main():
                     design, fx = role_voice(story, role)
                     sig = hashlib.sha1(json.dumps([text, design, fx, a.takes]).encode()).hexdigest()[:12]
                     wav, mp3 = f"{out}/{lid}.wav", f"{out}/{lid}.mp3"
-                    if not a.force and sources.get(lid, {}).get("sig") == sig and os.path.exists(wav):
-                        continue
+                    slot = slot_of(story, tl, line)
+                    if not a.force and sources.get(lid, {}).get("sig") == sig and os.path.exists(wav) and not (
+                            slot and sources[lid].get("fitSlot") != slot and FIT.clip_info(wav)[1] > slot):
+                        continue                   # done; or overrunning but already fitted to this slot as well as it goes
                     progress("running", f"{story} {lang} {lid}")
-                    best = render(story, line, lang, text, design, fx, min(a.takes, a.max_try or a.takes), tmp)
+                    best = render(story, line, lang, text, design, fx, min(a.takes, a.max_try or a.takes), tmp, slot,
+                                  a.fit_takes)
                     V.normalise(best["file"], wav, mp3, "expressive")
                     sources[lid] = {"sig": sig, "source": f"tts:qwen_design:{role}", "take": best["take"]}
                     report[lid] = {k: best[k] for k in ("take", "sec", "err", "asr", "tooLong")}
+                    if slot:
+                        best["over"] = round(max(0.0, FIT.clip_info(wav)[1] - slot), 2)   # the levelled clip, measured
+                        sources[lid].update(fitSlot=slot, tempo=best["tempo"])
+                        report[lid].update({k: best[k] for k in ("slot", "tempo", "over")})
                     report[lid]["text"] = text
                     json.dump(sources, open(src_p, "w"), ensure_ascii=False, indent=1)
                     json.dump(report, open(rep_p, "w"), ensure_ascii=False, indent=1)
-            bad = [k for k, v in report.items() if v["err"] > OK_ERR.get(lang, OK_ERR_DEFAULT) or v["tooLong"]]
+            bad = [k for k, v in report.items() if v["err"] > OK_ERR.get(lang, OK_ERR_DEFAULT) or v["tooLong"]
+                   or v.get("over", 0) > 0]
             print(f"== {story} {lang}: {len(report)} lines, {len(bad)} to listen to: {', '.join(bad)}")
             progress("running", f"{story} {lang} done")
     progress("finished")

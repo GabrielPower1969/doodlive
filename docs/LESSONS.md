@@ -550,3 +550,19 @@ Mark how sure we are: **confirmed** (reproduced/fixed here) or **suspected** (li
   fingerprint baked into the .app (`strings Data/resources.assets`) instead of the log.
 - **Prevention:** `--console` only on a phone nobody is using, and never under `timeout`. A launch is refused
   (`Locked`) while the phone is locked; an install works locked.
+
+## 2026-12-02 — L63 · "Translated voices are cut off": measured against the authored timeline, not the one the phone plays
+- **Symptom:** a check of the fr/de/ja/es/pt clips against `timeline.json` (speech end vs the next line's `t`) found 546
+  cut lines (ja 17–21 per pack in peter, nativity, paul and job, up to 5.3 s), and three `docs/<id>/VOICE.md` listed
+  them as cut in the app.
+- **Cause:** the next line's `t` in `timeline.json` is the authored time. Story packs play on StoryDirector, which loads
+  the timeline through `StoryRetime.Load` with the clips installed for the play's language (`VoiceBank.Resolve`); every
+  line is anchored to the previous line's end, so a longer clip moves the next line (and the acting, music and shots)
+  later. In the app no story-pack line is cut. Only David & Goliath (DGDirector, `DGTimeline.Load`, no re-timing) plays
+  its authored times: 10 lines there were really cut (de 3, ja 4, es 2, pt 1), ja dg_02 by 1.8 s, heard on the A53.
+- **Fix:** `tools/story/voice_fit.py` models the app (re-timed for engine "story", authored for "dg"). It was checked
+  against the phone: the device log gave `StoryRetime paul: 286.56 s -> 319.33 s` for ja, as the model predicted, and in
+  a recording the clip starts matched the model to 0.01 s. `voice_i18n.py` now fits David & Goliath lines to their slot
+  (a take that fits, else atempo ≤ 1.25), and `check.py` WARNs about a cut line (docs/I18N.md §7).
+- **Prevention:** answer timing questions with the model of the director that plays the pack (`voice_fit.py`), not with
+  raw `timeline.json` times. A claim about what the phone plays is grade D until a phone has played it.
