@@ -116,18 +116,22 @@ namespace DoodLive
 
         static float Smooth(float t) { t = Mathf.Clamp01(t); return t * t * (3f - 2f * t); }
 
-        /// <summary>Day sky, moved toward dusk (warm tint) or night (cool tint) by the stage tint, then darkened by dims.</summary>
+        /// <summary>Day sky, moved toward dusk (warm tint) or night (cool tint) as far as the stage tint darkens the stage,
+        /// then darkened by dims. StoryTintStage.Tint already carries its level. Scale: sunset_glow (1, .86, .66) is full
+        /// dusk and night (.46, .54, .90) full night; mild tints only lean (dawn_glow ~0.3 dusk, sea_wind / hail ~0.3 night,
+        /// the golden hour ~0.15 dusk). A first version sent any cool tint to full night: sea_wind turned day two slate.</summary>
         static void Palette(out Color top, out Color hor, out Color gnd)
         {
             top = DesignTokens.FilmSkyTop; hor = DesignTokens.FilmSkyHorizon; gnd = DesignTokens.FilmGround;
-            float lvl = StoryTintStage.Level;
-            if (lvl > 0.001f)
+            if (StoryTintStage.Level > 0.001f)
             {
                 Color t = StoryTintStage.Tint;
-                float warm = Mathf.Clamp01((t.r - t.b) * 3f);   // sunset_glow (1, .86, .66) -> 1; night (.46, .54, .90) -> 0
-                top = Color.Lerp(top, Color.Lerp(DesignTokens.FilmNightTop, DesignTokens.FilmDuskTop, warm), lvl);
-                hor = Color.Lerp(hor, Color.Lerp(DesignTokens.FilmNightHorizon, DesignTokens.FilmDuskHorizon, warm), lvl);
-                gnd = Color.Lerp(gnd, Color.Lerp(DesignTokens.FilmNightGround, DesignTokens.FilmDuskGround, warm), lvl);
+                float dark = 1f - (0.30f * t.r + 0.59f * t.g + 0.11f * t.b);
+                float warm = Mathf.Clamp01((t.r - t.b) * 3f);
+                float dusk = Mathf.Clamp01(dark / 0.12f) * warm, night = Mathf.Clamp01(dark / 0.44f) * (1f - warm);
+                top = Color.Lerp(Color.Lerp(top, DesignTokens.FilmDuskTop, dusk), DesignTokens.FilmNightTop, night);
+                hor = Color.Lerp(Color.Lerp(hor, DesignTokens.FilmDuskHorizon, dusk), DesignTokens.FilmNightHorizon, night);
+                gnd = Color.Lerp(Color.Lerp(gnd, DesignTokens.FilmDuskGround, dusk), DesignTokens.FilmNightGround, night);
             }
             float dim = StoryFxStage.Dim;
             if (dim > 0.001f)
