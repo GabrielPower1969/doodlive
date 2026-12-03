@@ -1,5 +1,24 @@
 {
- "_doc": "Face decal per clip (docs/saul/CONTRACT.md §3-4, from pipeline/sa_characters.py CLIP_EXPRESSION). Integration-owned; read by tools/story/pack.py. StorySetup loads docs/saul/design/faces/<cast id>_<face>.png. Lead decision at staging: Saul's idle (and default) is 'kind', not 'angry': he idles only after he has changed (S05-S13); before that the timeline keeps him marching, fuming or falling.",
+ "_doc": "Face decal per clip (docs/saul/CONTRACT.md §4; pipeline/sa_characters.py SA_CLIP_EXPRESSION, written by `faces`). Read by tools/story/pack.py. StorySetup loads docs/saul/design/faces/<cast id>_<face>.png.",
+ "ananias": {
+  "default": "gentle",
+  "clips": {
+   "idle": "gentle",
+   "walk": "gentle",
+   "talk": "talk",
+   "kneel_pray": "gentle",
+   "kneel_look_up": "look_up",
+   "startle": "fright",
+   "nervous": "gulp",
+   "tiptoe": "gulp",
+   "knock": "gulp",
+   "hands_on": "brave",
+   "pour": "joy",
+   "listen": "joy",
+   "cheer": "joy",
+   "wave": "joy"
+  }
+ },
  "saul": {
   "default": "kind",
   "clips": {
@@ -25,25 +44,6 @@
    "hug": "laugh",
    "wave": "kind",
    "cheer": "laugh"
-  }
- },
- "ananias": {
-  "default": "gentle",
-  "clips": {
-   "idle": "gentle",
-   "walk": "gentle",
-   "talk": "talk",
-   "kneel_pray": "gentle",
-   "kneel_look_up": "look_up",
-   "startle": "fright",
-   "nervous": "gulp",
-   "tiptoe": "gulp",
-   "knock": "gulp",
-   "hands_on": "brave",
-   "pour": "joy",
-   "listen": "joy",
-   "cheer": "joy",
-   "wave": "joy"
   }
  },
  "barnabas": {

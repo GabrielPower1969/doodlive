@@ -8,6 +8,8 @@ assets/library.json (written there from assets/<id>/manifest.json by merge_packs
   "cover": {"render": {"light": "night", "frame": 40, "cam": {"pos": [x, h, z], "look": [x, h, z], "lens": 40},
             "cast": [{"id": "mary", "clip": "mary_kneel", "frame": 60, "at": [x, z], "y": 0, "face": [x, z] | yawDeg,
                       "expr": "love"}], "show": ["star"], "glows": [[[x, h, z], watts, [r, g, b]]], "emit": ["star"]}}
+  optional per cast member: "paint": "extras_paint.png" (a fixed-paint figure: its own texture in model/, no page),
+  "hide": ["letters", "bread"] (hand-prop meshes <id>_<name> the timeline keeps hidden at that moment)
 
 Design coordinates (art-width units, +z toward the viewer, h up); Blender (x, -z, h). Run by tools/story/make_covers.py
 (which composites the sky and writes assets/<id>/cover.png + Resources/Covers/<id>.png), or by hand:
@@ -78,7 +80,7 @@ sc.render.film_transparent = True
 sc.view_settings.view_transform = "Standard"
 
 
-def page_mat(name, unpainted, amt, uvn, decal=None, rough=0.78, emit=0.0):
+def page_mat(name, unpainted, amt, uvn, decal=None, rough=0.78, emit=0.0, image=None):
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; nt.nodes.clear(); L = nt.links
     out = nt.nodes.new("ShaderNodeOutputMaterial"); bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
@@ -88,7 +90,7 @@ def page_mat(name, unpainted, amt, uvn, decal=None, rough=0.78, emit=0.0):
             bs.inputs[k].default_value = 0.25
     L.new(bs.outputs[0], out.inputs[0])
     uv0 = nt.nodes.new("ShaderNodeUVMap"); uv0.uv_map = uvn[0]
-    t0 = nt.nodes.new("ShaderNodeTexImage"); t0.image = img; L.new(uv0.outputs[0], t0.inputs[0])
+    t0 = nt.nodes.new("ShaderNodeTexImage"); t0.image = image or img; L.new(uv0.outputs[0], t0.inputs[0])
     sep = nt.nodes.new("ShaderNodeSeparateColor"); L.new(t0.outputs[0], sep.inputs[0])
     m1 = nt.nodes.new("ShaderNodeMath"); m1.operation = "MINIMUM"; L.new(sep.outputs[0], m1.inputs[0]); L.new(sep.outputs[1], m1.inputs[1])
     m2 = nt.nodes.new("ShaderNodeMath"); m2.operation = "MINIMUM"; L.new(m1.outputs[0], m2.inputs[0]); L.new(sep.outputs[2], m2.inputs[1])
@@ -163,7 +165,12 @@ if SET:
 for c in cfg.get("cast", []):
     objs = import_glb(os.path.join(A, "anim", c["id"] + ".glb"))
     dec = os.path.join(FACES, f"{c['id']}_{c.get('expr', '')}.png")
-    m = page_mat("c_" + c["id"], [0.97, 0.95, 0.90], 0.9, uv_names(objs), dec if os.path.exists(dec) else None, rough=0.72)
+    paint = bpy.data.images.load(os.path.join(A, "model", c["paint"])) if c.get("paint") else None   # fixed-paint extras
+    m = page_mat("c_" + c["id"], [0.97, 0.95, 0.90], 0.0 if paint else 0.9, uv_names(objs),
+                 dec if os.path.exists(dec) else None, rough=0.72, image=paint)
+    for o in objs:                                      # hand props the timeline would hide ("hide": mesh suffixes)
+        if o.type == "MESH" and o.name.split("_", 1)[-1] in c.get("hide", []):
+            o.hide_render = True
     piv = bpy.data.objects.new("piv_" + c["id"], None); sc.collection.objects.link(piv)
     for o in objs:
         if o.type == "MESH":

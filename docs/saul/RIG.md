@@ -1,5 +1,7 @@
 # Saul Sees the Light! — rigs (Characters role)
 
+> **Superseded 2026-12-04 by the David-way rebuild** — see docs/saul/PLAN.md "David-way rebuild" and pipeline/sa_characters.py (David body, three-views: docs/saul/design/turnaround/). The text below describes the old lathe-tube ("friend") bodies and is kept as history.
+
 Built by `pipeline/sa_characters.py` (`python3 pipeline/sa_characters.py all`: faces, build + extras, proof, preview,
 uvcheck, posetest, verify, compose). Models: `assets/saul/model/{ananias,saul,barnabas,judas,priest,tallguard,shortguard,peter}.glb`
 (character-local, no animations), `characters.blend` (the cast at their sheet slots, the extras off the page at

@@ -63,6 +63,14 @@ Barnabas is the widest (big body, mantle): his A-pose hands must stay inside +0.
 
 ## 3. Skeletons
 
+> **2026-12-04, the David-way rebuild (supersedes this section where they differ):** all eight are David & Goliath's
+> David body (`pipeline/sa_characters.py`): the dg bones + `fingers/fingerTips/thumb L/R`, no `eyelids` bone (blinks are
+> face decals), no cloth bones (`cloak1`, `mantle1`, `cloth1` are gone: the cloak and mantle are skinned to the torso).
+> Props: `letters`, `bread` (handR), `jug` (Ananias, handR), `bread` (Judas, handR), `lantern` (tall guard, handR); the
+> basket bone `basket` is a child of the **root**, placed by the basket clips; the ropes are four rigid segments on bones
+> `rope1..4` (children of `basket`) that `sa_animate.py bake_clip` lays along rim -> `ropeTop` and scales to the rope
+> length, so `saul/basket` still shows and hides basket and ropes together. Peter's `bucket` bone is gone (unused).
+
 Humans (all eight): the kit's contract bones, A-pose, facing +Z:
 `root hips spine chest neck head jaw shoulderL/R upperArmL/R forearmL/R handL/R thighL/R shinL/R footL/R toeL/R
 fingersL fingersR eyelids`. Extras:

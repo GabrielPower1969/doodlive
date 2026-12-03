@@ -601,3 +601,31 @@ Mark how sure we are: **confirmed** (reproduced/fixed here) or **suspected** (li
 - **Prevention:** never hard-code a colour behind the stage. A story that needs darkness or dusk asks for the `night`
   or `sunset_glow` tint, and the sky follows it. `make_covers.cover()` auto-crops by finding the OLD brown, so it only
   works on recordings made before 2026-12-03.
+
+## 2026-12-04 — L66 · Robes tore, a mantle printed as torn cloth, a black notch under a beard (saul David-way rebuild)
+- **Symptom:** on the new saul sheet Barnabas's cream mantle had a jagged, torn-looking edge at his shoulder and at his
+  right hip, and the demo-coloured model showed white zigzags there. Separately, the robes and cloaks of Saul,
+  Ananias, Barnabas, Judas and the priest carried chest / neck / shoulder weights up to 0.61-0.77 below the waist
+  (measured in Blender on the built GLBs), the L64 "sail" waiting for the first bow or crouch.
+- **Cause:** the mantle is one closed band (`band_loop`) with one width. Made broad (0.0215) it folded over itself
+  where it crosses the shoulder top, and from the front hip it cut straight through the body to the back, so the
+  front projection drew the fold and the cut as a ragged outline. The hem weights come from nt's garment weight
+  function (`wt0` includes chest, neck and shoulders; the skirt function only moves part of it to the thighs), so every
+  David-way pack built on nt_characters.py has them.
+- **Fix:** `sa_mantle` is an open strip with a width per point (narrow 0.010-0.012 over the shoulder, broad on the
+  chest and back) and three extra points that go round the right side at the hip. `skirt_off_chest` (in
+  `pipeline/sa_characters.py`, run inside the build) moves the chest / neck / shoulder / upper-arm weights of every
+  non-arm vertex below the spine head to the spine (near the waist) and the hips (lower), then limits to 4 and
+  normalises.
+- **Found on the A53 (first test build, 23d03aa9-dirty.20261203-2058):** (1) Saul's `sit_look_up` (one knee up, one
+  leg out) tore his robe and cloak hems into red and blue strips: neighbouring hem vertices hang on different thighs
+  and shins, and the legs went far apart. Both knees up was no better: the thighs under a long robe are not modelled
+  (`leg_hide`), so bare shins stuck out of a robe that stayed on the ground. Cross-legged (jb_animate's `cross_legs`,
+  as `sit_pray`) reads well. (2) A black notch under Saul's short beard: the neck below the chin projects onto the
+  sheet where the beard and collar outlines merge into a dark block wider than 7 px, which the line eraser keeps
+  (L59's rule). `flat_collar` gives the neck under the chin the skin texel and the garment's neck lip its own texel.
+- **Prevention:** a band that crosses a shoulder or wraps round the body needs a width per point and points round the
+  side; look at the printed sheet, not only the shaded model. For the hem weights, call `skirt_off_chest` (or the
+  same rule) in every pack's build; nativity, paul, job, creation and furnace still have them (not changed here).
+  A character in a long robe sits cross-legged, kneels or sits on a seat with both feet down; never one leg up and
+  one out. Check every seated clip with the textured render (`tools/story/render_cover.py` + COVER_CFG), not grey.

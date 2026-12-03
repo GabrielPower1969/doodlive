@@ -12,6 +12,9 @@ gateway reveals, arch and the two open doors), `torch1` `torch2` (in iron holder
 Right = the desert `road` (porch -> right side -> front -> the gate), `rocks` (+ bushes), `milestone`, `palm`,
 Jerusalem's `priestPorch` and `jerusalemHouse` (child `jerusalemDoor`, open, dark inside). The rest of the floor is
 `ground` (extra node). Back edge reliefs: `hills` (behind Damascus) and `jerusalemWall`.
+THE WHOLE A4 PAGE IS GROUND (the David way, LESSONS L51 / L54; 2026-12-04): `pageGround` covers the rest of the page
+(x -0.62..0.62, z -1.51..+0.244: the margins, the title band, the four markers and the back half of the paper) with the
+same sand as the printed ground, in gentle dunes, so no white paper and no black marker shows round the set.
 Contract: docs/saul/CONTRACT.md §6. Nodes, measured clearances, deviations: docs/saul/SET.md.
 
 Coordinates. Design / glTF (x, h, z): art-width units, page = XZ plane at h = 0, +z toward the viewer, +x right,
@@ -180,7 +183,8 @@ PATHS = [   # story.py straight moves between consecutive marks of one actor
 ]
 # mark changes this set needs from the lead: none (all applied in story.py at staging)
 PROPOSED = {}
-TERRAIN = {"ground", "road", "straightStreet"}
+TERRAIN = {"ground", "road", "straightStreet", "pageGround"}
+PAGE_RECT = (-0.62, 0.62, -1.51, 0.244)            # the whole A4 page (art-width units)
 HARD_PTS = [(v[0], v[1]) for v in MARKS.values()]
 HARD_SEGS = [((MARKS[a][0], MARKS[a][1]), (MARKS[b][0], MARKS[b][1])) for _, ls in PATHS for a, b in zip(ls[:-1], ls[1:])]
 SOFT_SEGS = []
@@ -192,7 +196,7 @@ COLOURS = {
     "wallStone": "#D9C08A", "window": "#3A2E2A", "wood": "#8A5A32",
     "plaster": "#F3E6C9", "floor": "#C9A97A", "roof": "#EBD2A6", "column": "#EFE4C8", "synDoor": "#3E8E86",
     "limestone": "#E9D6A8", "doorway": "#3A2E2A",
-    "ground": "#DCC79A", "road": "#E8C98A", "street": "#E8DCC0",
+    "ground": "#DCC79A", "road": "#E8C98A", "street": "#E8DCC0", "sand": "#DCC79A",
     "straw": "#D8B26E", "bread": "#C98A4A", "jar": "#C46A3E", "mat": "#8E5A8C", "wellStone": "#C9C0B0",
     "rock": "#B9AFA2", "leaf": "#6E9A48",
     "hills": "#B9A86E", "jwall": "#E6D2A2", "iron": "#4A4A4A",
@@ -807,6 +811,55 @@ def build_ground(root):
     return street, road, ground
 
 
+def build_page_ground(root):
+    """`pageGround` (2026-12-04, the David way): ONE mesh over the whole page rectangle with the floor rectangle cut out
+    (the floor keeps its printed plan drawing). h 0.0008 + gentle dunes that grow away from the floor: <= 0.003 within
+    0.12 of it (the margins and the front strip stay nearly flat), up to 0.014 far behind the back reliefs. No drawing
+    of its own: every face takes one clean texel of the printed ground (CONSTS pageGround: ground / ground), so it is
+    the colour the child gave the ground."""
+    x0, x1, z0, z1 = PAGE_RECT
+    outer = _resample(np.array([(x0, z1), (x1, z1), (x1, z0), (x0, z0)]), 0.03)
+    hole = np.array([(FLOOR[0], FLOOR[3]), (FLOOR[1], FLOOR[3]), (FLOOR[1], FLOOR[2]), (FLOOR[0], FLOOR[2])])
+    hole_r = _resample(hole, 0.02)
+    verts, edges = [], []
+    for ol in (outer, hole_r):
+        b = len(verts)
+        verts += [Vector((float(x), float(z))) for x, z in ol]
+        edges += [(b + i, b + (i + 1) % len(ol)) for i in range(len(ol))]
+    allo = np.concatenate([outer, hole_r])
+    for j, z in enumerate(np.arange(z0 + 0.015, z1 - 0.005, 0.03)):
+        for x in np.arange(x0 + 0.015 + (j % 2) * 0.015, x1 - 0.005, 0.03):
+            p = np.array([x, z])
+            if FLOOR[0] - 0.005 < x < FLOOR[1] + 0.005 and FLOOR[2] - 0.005 < z < FLOOR[3] + 0.005:
+                continue
+            if np.min(np.hypot(*(allo - p).T)) > 0.010:
+                verts.append(Vector((float(p[0]), float(p[1]))))
+    vs, es, fs, ov, oe, of = delaunay_2d_cdt(verts, edges, [], 0, 1e-7, True)
+    V = np.array([(v.x, v.y) for v in vs])
+
+    def relief(x, z):
+        dx = max(FLOOR[0] - x, 0.0, x - FLOOR[1]); dz = max(FLOOR[2] - z, 0.0, z - FLOOR[3])
+        d = math.hypot(dx, dz)
+        near = min(1.0, d / 0.12); far = min(1.0, max(0.0, (d - 0.15) / 0.35))
+        n = 0.5 + 0.30 * math.sin(7.0 * x + 1.1) * math.sin(6.0 * z + 0.2) + 0.20 * math.sin(13 * x - 9 * z + 2.0)
+        return (0.003 * near + 0.011 * far) * min(1.0, max(0.0, n))
+    mb = MB(); idx = {}
+    for f in fs:
+        if len(f) != 3:
+            continue
+        c = V[list(f)].mean(0)
+        if FLOOR[0] < c[0] < FLOOR[1] and FLOOR[2] < c[1] < FLOOR[3]:
+            continue
+        q = []
+        for i in f:
+            if i not in idx:
+                x, z = V[i]
+                idx[i] = mb.v(x, 0.0008 + relief(x, z), z)
+            q.append(idx[i])
+        mb.fo(q, "sand", UP, True)
+    return make_obj("pageGround", mb, root, origin=(0.0, 0.0, -0.95), smooth_angle=40)
+
+
 # ============================================================================================ backdrop
 def hills_top(x):
     t = (x - FLOOR[0]) / (-WT - FLOOR[0])
@@ -883,9 +936,9 @@ def P_RSIDE(k):
 
 def _chars_proposal():
     """CONTRACT §2 start slots; boxes guessed from the heights until regions_characters.json exists"""
-    return {"ananias": {"sheetX": -0.32, "sheetY": 0.015, "height": 0.33, "box": [-0.455, 0.015, -0.185, 0.345]},
-            "saul": {"sheetX": 0.0, "sheetY": 0.015, "height": 0.37, "box": [-0.135, 0.015, 0.135, 0.385]},
-            "barnabas": {"sheetX": 0.32, "sheetY": 0.015, "height": 0.39, "box": [0.18, 0.015, 0.46, 0.405]}}
+    return {"ananias": {"sheetX": -0.335, "sheetY": 0.015, "height": 0.324, "box": [-0.465, 0.015, -0.205, 0.34]},
+            "saul": {"sheetX": 0.0, "sheetY": 0.015, "height": 0.366, "box": [-0.147, 0.015, 0.147, 0.385]},
+            "barnabas": {"sheetX": 0.33, "sheetY": 0.015, "height": 0.375, "box": [0.18, 0.015, 0.481, 0.395]}}
 
 
 def _chars():
@@ -931,6 +984,7 @@ LIME, WOOD, JARX = ("jerusalem", "limestone"), ("wall", "wood"), ("props", "jar"
 CONSTS = {"ananiasHouse": {"limestone": LIME, "plaster": ("street", "plaster"), "wood": WOOD, "jar": JARX,
                            "mat": ("props", "mat"), "roof": ("jerusalem", "roof")},
           "ground": {"ground": ("ground", "ground")},
+          "pageGround": {"sand": ("ground", "ground")},
           "judasHouse": {"limestone": LIME, "wood": WOOD, "roof": ("jerusalem", "roof")},
           "judasDoor": {"wood": WOOD},
           "cityWall": {"wallStone": ("wall", "wallStone")},
@@ -948,7 +1002,7 @@ PROP_ANCHORS = {"saul/letters": ("street", "column"), "saul/bread": ("props", "b
                 "judas/bread": ("props", "bread"), "saul/basket": ("props", "straw"),
                 "ananias/jug": ("props", "jar"), "tallguard/lantern": ("props", "jar")}
 RS = [1]
-ORDER = ["ground", "straightStreet", "road", "cityWall", "cityGate", "torch1", "torch2", "wallWindow", "ananiasHouse",
+ORDER = ["pageGround", "ground", "straightStreet", "road", "cityWall", "cityGate", "torch1", "torch2", "wallWindow", "ananiasHouse",
          "synagogue", "judasHouse", "judasDoor", "prayerMat", "breadBasket", "waterJar", "well", "rocks", "milestone",
          "palm", "priestPorch", "jerusalemHouse", "jerusalemDoor", "jerusalemWall", "hills"]
 HIDDEN = []
@@ -1159,6 +1213,7 @@ def mode_build():
     root = link(bpy.data.objects.new("damascus", None))
     objs = {}
     objs["straightStreet"], objs["road"], objs["ground"] = build_ground(root)
+    objs["pageGround"] = build_page_ground(root)
     wall, gate, window, torches = build_city_wall(root)
     objs.update(cityWall=wall, cityGate=gate, wallWindow=window, torch1=torches[0], torch2=torches[1])
     objs["ananiasHouse"] = build_ananias(root)
@@ -1283,6 +1338,7 @@ def write_design(objs, tris, total, hmax, const, hard, info, tex, phard, pmarg):
         "nodes": {n: [round(c, 4) for c in D(objs[n].matrix_world.translation)] for n in ORDER},
         "footprints": {
             "floor": [FLOOR[0], FLOOR[2], FLOOR[1], FLOOR[3]],
+            "pageGround": {"page": list(PAGE_RECT), "hole": "the floor", "texel": "ground / ground (one clean texel)"},
             "cityWall": {"x": [-WT, WT], "z": [WALL_Z0, -0.02], "body": WALL_BODY, "top": MERLON_TOP,
                          "towers": {"centres": [list(TOWER_C), list(TOWER2_C)], "r": TOWER_R, "top": TOWER_TOP},
                          "anchor": [TOWER_C[0], TOWER_TOP, TOWER_C[1]]},
@@ -1606,7 +1662,8 @@ def mode_preview():
 # ============================================================================================ verify
 NEED = ["damascus", "cityWall", "cityGate", "torch1", "torch2", "wallWindow", "straightStreet", "ananiasHouse",
         "synagogue", "judasHouse", "judasDoor", "prayerMat", "breadBasket", "waterJar", "well", "road", "rocks",
-        "milestone", "palm", "priestPorch", "jerusalemHouse", "jerusalemDoor", "jerusalemWall", "hills", "ground"]
+        "milestone", "palm", "priestPorch", "jerusalemHouse", "jerusalemDoor", "jerusalemWall", "hills", "ground",
+        "pageGround"]
 
 
 def mode_verify():

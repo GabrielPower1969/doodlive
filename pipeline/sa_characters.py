@@ -1,225 +1,86 @@
 """Saul Sees the Light! (story pack `saul`): characters ananias, saul, barnabas (printed) + judas, priest, tallguard,
-shortguard, peter (fixed paint, not on the sheet) — meshes, rigs, weights, UVs, face decals, previews, GLBs.
+shortguard, peter (not printed: fixed paint `model/extras_paint.png`). Contract: docs/saul/CONTRACT.md §2-§4, look:
+docs/saul/DESIGN.md §1, three-views: docs/saul/design/turnaround/ (NOTES.md, the drawings, compare.jpg).
 
-Contract: docs/saul/CONTRACT.md §1-§4 (ids, sizes, sheet slots, bone names, props), look: docs/saul/DESIGN.md §1 and
-§3, notes for Animation: docs/saul/RIG.md.
+The David way (owner 2026-11-30, docs/LESSONS.md L51 / L54 / L55 / L59-L61; rebuilt 2026-12-04, the old lathe-tube
+"balloon" bodies are gone): every person is David & Goliath's David body (`pipeline/dg_build.py`: one continuous skin,
+elbows, knees, calves, palm + four fingers + thumb), built at David's size with new clothes on that body, then scaled
+uniformly by k BEFORE UVs. Method (pipeline/pl_characters.py's, the closest pack: Paul is Saul twenty years on): this
+script runs `pipeline/nt_characters.py` (The First Christmas, with its 2026-12-02 detail pass) in its own namespace with
+literal patches applied in memory (asserted, so a change upstream fails loudly). Reused as is: the k-scaling, the
+clothing helpers (garment_rows / build_garment with cloth folds, rolled hems and cuff bands / belt_band / cap_shell /
+drape / head_band / beard_shell / strand_hair / tube_path / box), the one-sided UV pass (the back of every part is one
+colour) and the FLAT + FALLBACK flat-part pass (reads the previous build's ID render: run `build` twice). New here: the
+pack constants, eight builders, the phone-size face decals with this pack's expressions (Saul's face carries the
+change: angry -> blind -> kind), the hidden hand props (letters, bread, jug, lantern) and Saul's basket with its four
+rope segments (bones rope1..rope4 under `basket`; the clip places them between the rim and `ropeTop`, the window).
 
-Reuse, never fork (CONTRACT §2, R5): this script runs pipeline/rs_characters.py (He Is Risen!) in its own namespace
-(definitions only, the way story_kit.include works; `_run_risen` below). rs_characters.py runs ls_characters.py, which
-runs mi_characters.py, the same way, so every Real Miracles / The King Who Serves / He Is Risen! definition is ours:
-  * peter: He Is Risen!'s `build_peter_rs` = the Miracles `build_peter`, unchanged, `bucket` mesh dropped (bone kept);
-    fixed paint (his front ID render on a virtual page becomes part of model/extras_paint.png, Miracles demo colours);
-  * every other man is the Miracles friend body (`build_friend`, unchanged) with this pack's costume parts on top:
-    - saul: short dark hair, short neat beard, deep-red robe to the shins, wide brown belt with a pouch, dark-blue
-      travel cloak over both shoulders and down the back (cloak1); props letters / bread (handR) and the basket rig
-      (bone basket from hips, bone ropeTop from root, mesh saul_ropes skinned to both);
-    - ananias: small and round, bald with a grey fringe and round beard, small brown cap, moss-green robe to the
-      ankles, mustard shawl over both shoulders; prop jug (handR);
-    - barnabas: big, black curly hair, full black beard, terracotta robe to the shins, wide dark-green sash, cream mantle
-      over the left shoulder (mantle1);
-    - judas: short brown beard, striped blue-and-white head cloth, sand tunic, brown apron-sash; prop bread (handR);
-    - priest: long white beard, white turban, white robe to the ankles, blue over-robe with a gold hem band;
-    - tallguard / shortguard: a comic pair in grey-blue tunics with rust sashes and travel bags on the back; the tall
-      one long and thin with a tall pointed cap and a thin moustache (prop lantern, handR), the short one round with a
-      flat cap and a bushy black beard.
-  The robe-length change re-runs the kit `build_robe` with the friend's own numbers and a lower hem (`_long_robe`).
-None of mi_*.py / ls_*.py / rs_*.py / story_kit is edited. Face decals: Peter's existing drawings are copied
-(Miracles: jolly talk shock laugh; He Is Risen!: sad); everything else is drawn with the same patched Miracles drawing
-code (the friend base look; Judas's and the guards' group expressions use the same parameters as the earlier packs'
-group drawings, re-coloured brows).
+The basket bone is a child of the root: the basket clips place it (sa_animate.py). Printed props take their colour from the set's printed regions (design.json set.propAnchors: the bread from the bread
+basket, the jug from the water jar, the scroll from the synagogue column, the basket from the straw): one texel each.
 
-Run (repo root):
-  python3 pipeline/sa_characters.py all                                           # everything below, in order
-  python3 pipeline/sa_characters.py faces                                         # face decal PNGs (needs Pillow)
-  blender -b --factory-startup --python-exit-code 1 --python pipeline/sa_characters.py -- build    # cast + extras
-  blender ... -- extras        # the five extras only (run by build)
-  python3 pipeline/sa_characters.py proof                                         # $SA_WORK/uvproof.png
-  blender ... -- preview       # lit demo-palette renders
-  blender ... -- uvcheck       # models wearing uvproof.png
-  blender ... -- posetest      # bend / blink / jaw / cloth, props shown, the basket at the window and lowered
-  blender ... -- verify        # re-import GLBs, check bones / parents / budget / heights / rope skin
-  python3 pipeline/sa_characters.py compose                                       # preview_*.png contact sheets
-Blender: $BLENDER, else `blender` on PATH, else /Applications/Blender.app. Intermediate renders go to $SA_WORK
-(default /tmp/saul_characters/work). SA_ONLY=saul (comma list) builds a subset of the printed cast (debug only).
+Run from the repo root:
+  python3 pipeline/sa_characters.py design      # assets/saul/design.json: characters, palette, faceDecals, sheet
+  python3 pipeline/sa_characters.py faces       # docs/saul/design/faces/<ch>_<expr>.png (PIL, 512 px) + faces.json
+  python3 pipeline/sa_characters.py build       # Blender: printed GLBs, characters.blend, ID render (+ compose); twice
+  python3 pipeline/sa_characters.py extras      # Blender: the five extras (twice) -> model/<id>.glb + extras_paint.png
+  python3 pipeline/sa_characters.py previews    # docs/saul/design/preview_<ch>.png (front, 3/4, side, back)
+  python3 pipeline/sa_characters.py verify      # re-import every printed GLB (bones, tris, UV sets)
+  python3 pipeline/sa_characters.py all
+Work files: $SA_WORK/chars (default /tmp/saul_work/chars). One Blender at a time.
 """
-import sys, os, json, math, random, shutil, struct
+import json, math, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SA_WORK = os.environ.get("SA_WORK", "/tmp/saul_characters/work")
-os.environ["RS_WORK"] = SA_WORK          # rs (and through it ls, mi) create their WORK folder at import: keep it in ours
-os.environ["LS_WORK"] = SA_WORK
-RS_PATH = os.path.join(HERE, "rs_characters.py")
-RS_FACES = os.path.join(ROOT, "docs/risen/design/faces")
-RS_SRC = open(RS_PATH, encoding="utf-8").read()
-SA_FILE = os.path.abspath(__file__)
+NT_PATH = os.path.join(HERE, "nt_characters.py")
+SA_EXTRAS_RUN = os.environ.get("SA_EXTRAS") == "1"           # the extras' own build (not printed)
+SA_WORK_ROOT = os.environ.get("SA_WORK", "/tmp/saul_work")
 
-
-def _run_risen():
-    """Run pipeline/rs_characters.py in this module's namespace (it runs ls, which runs mi, the same way): every
-    definition becomes ours. Its mode dispatch only runs under __main__, so nothing is built; outside Blender it stops
-    with SystemExit after its Pillow part (caught)."""
-    g = globals()
-    keep = {k: g.get(k) for k in ("__name__", "__file__", "__doc__")}
-    g["__name__"] = "rs_characters"; g["__file__"] = RS_PATH
-    try:
-        exec(compile(RS_SRC, RS_PATH, "exec"), g)
-    except SystemExit:
-        pass
-    finally:
-        g.update(keep)
-
-
-_run_risen()
-_RS = {k: globals()[k] for k in ("build_peter_rs", "rs_face_params", "draw_faces", "compose", "pose_test")
-       if k in globals()}
-_ls_build_character = build_character                                   # noqa: F821 (ls / mi, run above)
-__file__ = SA_FILE
-
-# ---------------------------------------------------------------------------------------------- this pack
-MODEL = os.path.join(ROOT, "assets/saul/model")
-FACES = os.path.join(ROOT, "docs/saul/design/faces")
-WORK = SA_WORK
-ENV = "SA_"
-PAGE_MATERIAL = "sa_page"
-BLEND = os.path.join(MODEL, "characters.blend")
-DESIGN_JSON = os.path.join(ROOT, "assets/saul/design.json")
-for d in (MODEL, FACES, WORK):
-    os.makedirs(d, exist_ok=True)
-
-CHARS = ("ananias", "saul", "barnabas")             # printed cast, sheet order left -> right
+PRINTED = ("ananias", "saul", "barnabas")
 EXTRAS = ("judas", "priest", "tallguard", "shortguard", "peter")
-MEN = CHARS + EXTRAS[:4]                             # the friend-body men (everyone but Peter)
-DISCIPLES = (); WOMEN = (); FRIENDS = (); SELLERS = (); QUADS = (); FISH = ()
-HUMANS = CHARS + EXTRAS
-EXTRA_BONES = {"saul": ["cloak1", "letters", "bread", "basket", "ropeTop"], "ananias": ["jug"],
-               "barnabas": ["mantle1"], "judas": ["bread"], "priest": [], "tallguard": ["lantern"],
-               "shortguard": [], "peter": ["cloth1", "bucket"]}
-EXTRA_PARENTS = {"cloak1": "chest", "letters": "handR", "bread": "handR", "basket": "hips", "ropeTop": "root",
-                 "jug": "handR", "mantle1": "chest", "lantern": "handR", "cloth1": "head", "bucket": "handR"}
-TOWEL_PARENT = {}
-CLOTH_BEND = {"cloak1": 25, "mantle1": 20, "cloth1": -30}     # pose test: swing of the cloth bone (deg about X)
-
-
-def bone_list(ch):
-    return CONTRACT_BONES + EXTRA_BONES[ch]                             # noqa: F821
-
-
-PROPS = {"saul": {"letters": False, "bread": False, "basket": False}, "ananias": {"jug": False}, "barnabas": {},
-         "judas": {"bread": False}, "priest": {}, "tallguard": {"lantern": False}, "shortguard": {}, "peter": {}}
-CONTRACT_HEIGHT = {"ananias": 0.33, "saul": 0.37, "barnabas": 0.39, "judas": 0.35, "priest": 0.36, "tallguard": 0.41,
-                   "shortguard": 0.30, "peter": 0.38}
-BUDGET = {"saul": 27000, "ananias": 25000, "barnabas": 25000, "judas": 18000, "priest": 18000, "tallguard": 18000,
-          "shortguard": 18000, "peter": 18000}
-DEFAULT_SHEET = {"ananias": (-0.32, 0.015), "saul": (0.0, 0.015), "barnabas": (0.32, 0.015)}
-# the extras: virtual page for their own ID render (three A-poses at +-0.34 never touch, C2; the rest on a 2nd row)
-EXTRA_PAGE = {"judas": (-0.34, 0.015), "priest": (0.0, 0.015), "tallguard": (0.34, 0.015),
-              "shortguard": (-0.20, 0.58), "peter": (0.20, 0.58)}
-EXTRA_BLEND = {"judas": (0.80, 0.0), "priest": (1.00, 0.0), "tallguard": (1.20, 0.0), "shortguard": (1.40, 0.0),
-               "peter": (1.60, 0.0)}
-FRIEND_PAGE = EXTRA_PAGE; FRIEND_BLEND = EXTRA_BLEND
-EXTRAS_PAINT = os.path.join(MODEL, "extras_paint.png")
-FRIEND_PAINT = EXTRAS_PAINT
-WING_TOP = 0.0
-# the basket rig (CONTRACT §3): rig-local design units
-BASKET_D, BASKET_H = 0.10, 0.08                      # across, high
-BASKET_DROP = 0.050                                  # basket floor = hips head - this (Saul crouched inside)
-ROPE_TOP = (-0.065, 0.235, 0.0)                      # ropeTop head: the window when Saul stands at BASKET_DOWN
-WALL_FACE_X = -0.065                                 # the wall's outside face, rig-local at BASKET_DOWN facing +Z
-
-# ---------------------------------------------------------------------------------------------- palette (DESIGN §3)
-_SANDAL = "#7A4E2E"
-PALETTE = {
-    "saul": {"skin": "#D2A07A", "hair": "#3E2A1E", "tunic": "#B23A3A", "cloak": "#2F4A7A", "belt": "#8A5A32",
-             "sandals": _SANDAL, "letters": "#F1E3C4", "bread": "#C98A4A", "basket": "#D8B26E"},
-    "ananias": {"skin": "#E0AE8A", "hair": "#A8A8A0", "cap": "#7A5532", "tunic": "#6E8F4E", "shawl": "#D9A93A",
-                "sandals": _SANDAL, "jug": "#C46A3E"},
-    "barnabas": {"skin": "#B87C56", "hair": "#2A2420", "tunic": "#D9773A", "mantle": "#F1E3C4", "belt": "#3E6B4A",
-                 "sandals": _SANDAL},
-    "judas": {"skin": "#C8946C", "hair": "#5A3A26", "tunic": "#E2C89A", "cloth": "#4A78B0", "stripes": "#FFFFFF",
-              "belt": "#8A6A4A", "apron": "#8A6A4A", "sandals": _SANDAL, "bread": "#C98A4A"},
-    "priest": {"skin": "#D6A27A", "hair": "#ECEAE2", "tunic": "#F4F2EA", "overrobe": "#3D5FA0", "hem": "#E2B44A",
-               "turban": "#F4F2EA", "sandals": _SANDAL},
-    "tallguard": {"skin": "#C99268", "hair": "#2A2018", "tunic": "#7F93A8", "belt": "#B4502F", "cap": "#D9A93A",
-                  "bags": "#8A6A4A", "sandals": _SANDAL, "lantern": "#C46A3E"},
-    "shortguard": {"skin": "#C08A62", "hair": "#1E1814", "tunic": "#7F93A8", "belt": "#B4502F", "cap": "#7A5532",
-                   "bags": "#8A6A4A", "sandals": _SANDAL},
-    "peter": dict(_MI["PALETTE"]["peter"]),                              # noqa: F821
+ALL_CHARS = PRINTED + EXTRAS
+# heights kept near the staged contract (CONTRACT §2: 0.33 / 0.37 / 0.39 ...): David's 0.30 x k (+ hair / caps)
+SA_K = {"ananias": 1.08, "saul": 1.22, "barnabas": 1.25, "judas": 1.15, "priest": 1.17, "tallguard": 1.22,
+        "shortguard": 0.99, "peter": 1.24}
+SA_SLOT = {"ananias": (-0.335, 0.015), "saul": (0.0, 0.015), "barnabas": (0.33, 0.015),
+           # extras: their place in extras_paint.png (art-rect space), two rows
+           "judas": (-0.33, 0.015), "priest": (0.0, 0.015), "peter": (0.33, 0.015),
+           "tallguard": (-0.20, 0.46), "shortguard": (0.20, 0.46)}
+SA_PALETTE = {   # DESIGN.md §3, checked against the three-views (docs/saul/design/turnaround/NOTES.md)
+    "saul": {"skin": "#D9A07A", "hair": "#3E2A1E", "robe": "#B23A3A", "cloak": "#2F4A7A", "belt": "#8A5A32"},
+    "ananias": {"skin": "#E8B08A", "beard": "#B4B2AA", "cap": "#7A5532", "robe": "#6E8F4E", "shawl": "#D9A93A"},
+    "barnabas": {"skin": "#C98F66", "hair": "#2A2420", "robe": "#D9773A", "mantle": "#F1E3C4", "sash": "#3E6B4A"},
+    "judas": {"skin": "#D9A07A", "hair": "#6B4226", "tunic": "#E2C89A", "headcloth": "#4A78B0", "band": "#F4F2EA",
+              "apron": "#8A6A4A", "bread": "#C98A4A"},
+    "priest": {"skin": "#E2B08E", "hair": "#F2F0EA", "robe": "#EDE6D2", "overrobe": "#3D5FA0", "gold": "#E2B44A",
+               "turban": "#FAF8F2"},
+    "tallguard": {"skin": "#D9A07A", "hair": "#2A201C", "tunic": "#7F93A8", "sash": "#B4502F", "cap": "#D9A93A",
+                  "lantern": "#C46A3E"},
+    "shortguard": {"skin": "#C98F66", "hair": "#2A201C", "tunic": "#7F93A8", "sash": "#B4502F", "cap": "#7A5532"},
+    "peter": {"skin": "#C98F66", "hair": "#231A16", "tunic": "#B4502F", "vest": "#D9C29A", "waist": "#5A3A26",
+              "headcloth": "#6E8AA6"},
 }
-REGION_NAMES.update({                                                    # noqa: F821
-    "tunic": ("长袍", "robe"), "cloak": ("披风", "travel cloak"), "belt": ("腰带", "belt / sash"),
-    "shawl": ("披肩", "shawl"), "cap": ("帽子", "cap"), "mantle": ("外披", "mantle"), "letters": ("书信", "letters"),
-    "bread": ("饼", "bread"), "basket": ("筐子和绳子", "basket and ropes"), "jug": ("水罐", "jug"),
-    "lantern": ("灯笼", "lantern"), "overrobe": ("外袍", "over-robe"), "hem": ("金边", "gold hem"),
-    "turban": ("头巾", "turban"), "cloth": ("头巾", "head cloth"), "stripes": ("条纹", "stripes"),
-    "apron": ("围裙", "apron"), "bags": ("行李", "travel bags")})
-REGION_NAMES["hair"] = ("头发和胡子", "hair and beard")                  # noqa: F821
-# fixed-colour parts: UV1 points at a swatch in a corner of every decal of that character; UV0 anchored (detail lines)
-_SW = {"sandals": (0.955, 0.925, 0.995, 0.995)}
-SWATCHES = {"saul": dict(_SW), "ananias": dict(_SW), "barnabas": dict(_SW),
-            "peter": dict(_MI["SWATCHES"]["peter"])}                     # noqa: F821
-ANCHORS = {"saul": {"sandals": "saul.tunic"}, "ananias": {"sandals": "ananias.tunic"},
-           "barnabas": {"sandals": "barnabas.tunic"}, "peter": dict(_MI["ANCHORS"]["peter"])}   # noqa: F821
-# hidden props are not printed: they sample a printed region (CONTRACT §3; "set.<region>" = the set's drawings, read
-# from assets/saul/model/set_id_2x.* + design.json; design.json set.propAnchors wins). The character fallbacks are the
-# nearest printed colour while the set is not built yet.
-PROP_ANCHORS = {
-    "saul": {"letters": ["set.synagogue", "set.synagogueColumns", "set.columns", "barnabas.mantle"],
-             "bread": ["set.breadBasket", "ananias.shawl"],
-             "basket": ["set.breadBasket", "ananias.shawl"]},
-    "ananias": {"jug": ["set.waterJar", "set.pots", "barnabas.tunic"]},
-}
-PART_ANCHORS = {ch: {(p, "skin"): f"{ch}.FACE" for p in ("handL", "handR", "legL", "legR", "kneeL", "kneeR",
-                                                          "armL", "armR")} for ch in CHARS}
-
-# ---------------------------------------------------------------------------------------------- bodies
-# the Miracles friend body: one head size for all (one face layout), k = body length (skull top 0.354 k), bodyX = width
-FRIEND = {
-    "saul": dict(k=1.035, bodyX=0.96, belly=0.0, hair="short", robe=0.064),      # young, lean, 0.37
-    "ananias": dict(k=0.890, bodyX=1.26, belly=1.0, hair="fringe", robe=0.030),  # small, round, old, 0.33 with the cap
-    "barnabas": dict(k=1.086, bodyX=1.05, belly=0.0, hair="curly", robe=0.066),  # big, broad, 0.39
-    "judas": dict(k=0.930, bodyX=1.04, belly=0.0, hair="short", robe=None),      # homely, 0.35 with the head cloth
-    "priest": dict(k=0.950, bodyX=0.98, belly=0.0, hair="fringe", robe=0.030),   # old, 0.36 with the turban
-    "tallguard": dict(k=1.055, bodyX=0.78, belly=0.0, hair="cap", robe=None),    # long and thin, 0.41 with the cap
-    "shortguard": dict(k=0.837, bodyX=1.32, belly=1.0, hair="short", robe=None),  # short and round, 0.30 with the cap
-}
-for _f, _v in FRIEND.items():
-    _k = _v["k"]
-    _sp = scaled(KING, _k, _k, height=CONTRACT_HEIGHT[_f], **_FHEAD)   # noqa: F821
-    _sp["chin"] = _sp["top"] - _FH; _sp["hw"] = 0.0219                  # noqa: F821
-    _sp["shoulder"] = (_sp["shoulder"][0] * _v["bodyX"], _sp["shoulder"][1])
-    _sp["hipX"] = _sp["hipX"] * min(1.25, _v["bodyX"])
-    if _f in ("ananias", "shortguard"):
-        _sp["handDims"] = {a: x * 1.08 for a, x in _sp["handDims"].items()}
-    if _f == "barnabas":                              # big hands; arms a little shorter so the A-pose fits the slot
-        _sp["handDims"] = {a: x * 1.14 for a, x in _sp["handDims"].items()}
-        _sp["hand"] *= 1.04; _sp["upperArm"] *= 0.90; _sp["forearm"] *= 0.90
-    if _f == "tallguard":                             # lanky: longer arms, long nose (mesh only)
-        _sp["upperArm"] *= 1.06; _sp["forearm"] *= 1.06
-        _sp["nose_long"] = 0.60; _sp["noseH"] *= 1.40; _sp["nose_w"] = 1.0
-    if _f == "ananias":                               # a round button nose
-        _sp["nose_w"] = 1.30; _sp["noseH"] *= 1.15
-    SPEC[_f] = _sp                                                      # noqa: F821
-EYE.update({c: (0.405, 0.320, 0.222) for c in MEN})                    # noqa: F821
-
-# ---------------------------------------------------------------------------------------------- expressions (DESIGN §1)
-EXPRESSIONS = {
+SA_REGION_NAMES = {"skin": ("皮肤", "skin"), "hair": ("头发和胡子", "hair and beard"), "beard": ("胡子和头发", "beard and hair"),
+                   "robe": ("长袍", "robe"), "cloak": ("斗篷", "travel cloak"), "belt": ("皮带", "belt"),
+                   "cap": ("小帽", "cap"), "shawl": ("披肩", "shawl"), "mantle": ("披巾", "mantle"),
+                   "sash": ("腰带", "sash"), "tunic": ("外衣", "tunic"), "headcloth": ("头巾", "head cloth"),
+                   "band": ("头带", "band"), "apron": ("围裙", "apron"), "bread": ("饼", "bread"),
+                   "overrobe": ("外袍", "over-robe"), "gold": ("金边", "gold trim"), "turban": ("头巾", "turban"),
+                   "lantern": ("灯笼", "lantern"), "vest": ("背心", "vest"), "waist": ("腰布", "waist cloth")}
+SA_EXPRESSIONS = {
     "saul": ["angry", "shout", "shock", "look_up", "blind", "pray", "see", "kind", "talk", "laugh", "chew", "whisper"],
     "ananias": ["gentle", "talk", "look_up", "fright", "gulp", "brave", "joy", "whisper"],
     "barnabas": ["happy", "talk", "laugh", "kind"],
     "judas": ["happy", "talk", "amazed", "laugh"],
     "priest": ["grave", "talk"],
-    "tallguard": ["happy", "talk", "amazed", "shock", "puff", "sleepy", "asleep", "puzzled"],
-    "shortguard": ["happy", "talk", "amazed", "shock", "puff", "sleepy", "asleep", "puzzled"],
-    "peter": ["jolly", "talk", "shock", "laugh", "sad", "afraid"],
+    "tallguard": ["happy", "talk", "amazed", "shock", "puff", "puzzled"],
+    "shortguard": ["happy", "talk", "amazed", "shock", "puff", "sleepy", "asleep"],
+    "peter": ["jolly", "talk", "shock", "laugh", "afraid"],
 }
-COPIED = {"peter": [("mi", ["jolly", "talk", "shock", "laugh"]), ("rs", ["sad"])]}
-NEW_EXPRESSIONS = {ch: list(EXPRESSIONS[ch]) for ch in MEN}
-NEW_EXPRESSIONS["peter"] = ["afraid"]
-DEFAULT_EXPR = {"saul": "angry", "ananias": "gentle", "barnabas": "happy", "judas": "happy", "priest": "grave",
-                "tallguard": "happy", "shortguard": "happy", "peter": "jolly"}
-CLIP_EXPRESSION = {   # suggestion for Animation / Integration (clip -> decal), CONTRACT §4 clip names
-    "saul": {"idle": "angry", "walk": "kind", "march": "angry", "angry_talk": "shout", "take_letters": "angry",
+SA_DEFAULT = {"saul": "kind", "ananias": "gentle", "barnabas": "happy", "judas": "happy", "priest": "grave",
+              "tallguard": "happy", "shortguard": "happy", "peter": "jolly"}
+SA_CLIP_EXPRESSION = {   # = the staged faces.json (2026-11-18), unchanged
+    "saul": {"idle": "kind", "walk": "kind", "march": "angry", "angry_talk": "shout", "take_letters": "angry",
              "fall_down": "shock", "sit_look_up": "look_up", "get_up_blind": "blind", "walk_blind": "blind",
              "sit_pray": "pray", "see_again": "see", "kneel": "pray", "eat_bread": "chew", "preach": "talk",
              "talk": "talk", "basket_wait": "whisper", "basket_down": "whisper", "basket_out": "whisper",
@@ -227,8 +88,7 @@ CLIP_EXPRESSION = {   # suggestion for Animation / Integration (clip -> decal), 
     "ananias": {"idle": "gentle", "walk": "gentle", "talk": "talk", "kneel_pray": "gentle", "kneel_look_up": "look_up",
                 "startle": "fright", "nervous": "gulp", "tiptoe": "gulp", "knock": "gulp", "hands_on": "brave",
                 "pour": "joy", "listen": "joy", "cheer": "joy", "wave": "joy"},
-    "barnabas": {"idle": "happy", "walk": "happy", "talk": "talk", "laugh": "laugh", "wave": "happy",
-                 "arm_round": "kind"},
+    "barnabas": {"idle": "happy", "walk": "happy", "talk": "talk", "laugh": "laugh", "wave": "happy", "arm_round": "kind"},
     "judas": {"idle": "happy", "listen": "happy", "laugh": "laugh", "wave": "happy", "offer_bread": "happy"},
     "priest": {"idle": "grave", "give_letters": "talk"},
     "tallguard": {"idle": "happy", "walk": "happy", "walk_puff": "puff", "puff": "puff", "shrug": "puzzled",
@@ -239,1074 +99,1145 @@ CLIP_EXPRESSION = {   # suggestion for Animation / Integration (clip -> decal), 
                    "wave": "happy"},
     "peter": {"idle": "jolly", "peek_afraid": "afraid", "hug": "laugh", "wave": "jolly"},
 }
-
-
-def face_file(ch, ex):
-    return os.path.join(FACES, f"{ch}_{ex}.png")
-
-
-# ---------------------------------------------------------------------------------------------- face drawings
-# The patched Miracles draw_faces (exec'd by ls_characters.py) looks up ls_face_params, LS_LOOK, LS_FACE_CHARS,
-# ls_draw_exprs, ls_face_hook, ls_overview_cells and ls_face_base at call time: this pack rebinds them.
-LS_LOOK = {
-    "saul": dict(bcol=(40, 26, 18, 255), iris=(84, 56, 36), bw=0.076, nose=0.040, blush=0.31),
-    "ananias": dict(bcol=(150, 148, 140, 255), iris=(96, 72, 48), bw=0.072, nose=0.046, blush=0.33),
-    "barnabas": dict(bcol=(26, 20, 16, 255), iris=(70, 50, 34), bw=0.066, nose=0.044, blush=0.31),
-    "judas": dict(bcol=(78, 54, 34, 255), iris=(92, 62, 40), bw=0.056, nose=0.040, blush=0.31),
-    "priest": dict(bcol=(206, 204, 196, 255), iris=(88, 76, 60), bw=0.064, nose=0.042, blush=0.30),
-    "tallguard": dict(bcol=(52, 38, 26, 255), iris=(92, 62, 40), bw=0.046, nose=0.046, blush=0.31),
-    "shortguard": dict(bcol=(22, 16, 12, 255), iris=(80, 56, 38), bw=0.070, nose=0.044, blush=0.32),
-}
-LS_FACE_CHARS = ("saul", "ananias", "barnabas", "judas", "priest", "tallguard", "shortguard", "peter")
-
-
-def sa_face_params(base):
-    """This pack's drawings: Saul, Ananias, Barnabas, the priest (new), Judas and the guards (the friend group drawings
-    + the guards' new ones), Peter `afraid`. All start from the Miracles friend base look (base("friend", <no ex>))."""
-    def look(key):
-        E, Bp, Bl, Br, M, o = base("friend", "_base")
-        if key == "saul":            # thick dark brows carry the change of heart
-            Bp.update(thick=1.45); o.update(bl=60, crow=0)
-        elif key == "ananias":       # old, rosy cheeks, bushy grey brows
-            Bp.update(thick=1.40, raise_=0.070); o.update(bl=175, crow=2)
-        elif key == "barnabas":
-            Bp.update(thick=1.20); o.update(bl=120, crow=2)
-        elif key == "priest":        # old, calm, heavier lids; never sinister
-            E.update(lid=0.18, tilt=0.0); Bp.update(thick=1.15, arch=0.20); o.update(bl=40, crow=2)
-        elif key == "tallguard":
-            Bp.update(thick=0.85); o.update(bl=70)
-        elif key == "shortguard":
-            Bp.update(thick=1.35); o.update(bl=130)
-        return E, Bp, Bl, Br, M, o
-
-    def group(key, ex, E, Bp, Bl, Br, M, o):
-        """The friend group drawings (Miracles / The King Who Serves / He Is Risen! parameters) + the guards' new ones."""
-        if ex == "happy":
-            E.update(top=0.84); Bp.update(arch=0.40); M.update(kind="smile", wd=0.086)
-        elif ex == "talk":
-            M.update(kind="open", wd=0.076, jaw=0.08)
-        elif ex == "amazed":
-            E.update(top=1.32, bot=1.10, pupil=0.36, lid=0.06, tilt=0.0); Bp.update(raise_=0.120, arch=0.64)
-            M.update(kind="o", wd=0.062, jaw=0.30); o.update(bl=max(o["bl"], 100), crow=0)
-        elif ex == "laugh":
-            E.update(mode="happy"); Bp.update(raise_=0.090, arch=0.55); M.update(kind="grin", wd=0.104, jaw=0.26)
-            o.update(bl=max(o["bl"], 150), crow=2)
-        elif ex == "shock":
-            E.update(top=1.45, bot=1.25, pupil=0.28, lid=0.04, tilt=0.0)
-            Bp.update(raise_=0.140, arch=0.74, outer=0.020); M.update(kind="wobbly", wd=0.090, jaw=0.30)
-            o.update(crow=0, special=["sweat"])
-        elif ex == "puff":           # red cheeks, mouth open panting, eyes squeezed
-            E.update(mode="closed"); Bp.update(inner=0.050, raise_=0.085, arch=0.04, outer=-0.020)
-            M.update(kind="shout", wd=0.094, jaw=0.42); o.update(bl=235, crow=0, crs=False, special=["sweat"])
-        elif ex == "sleepy":         # eyes half closed, a smile
-            E.update(top=0.30, bot=0.80, look=(0.0, -0.35), lid=0.30); Bp.update(raise_=0.052, arch=0.22)
-            M.update(kind="smile", wd=0.074)
-        elif ex == "asleep":         # eyes shut, mouth open
-            E.update(mode="closed"); Bp.update(raise_=0.050, arch=0.16); M.update(kind="o", wd=0.056, jaw=0.24)
-            o.update(crs=False)
-        elif ex == "puzzled":        # one brow up, mouth to one side
-            E.update(top=0.98, look=(-0.40, 0.35)); Bl = dict(inner=-0.030, raise_=0.050, arch=0.08)
-            Br = dict(raise_=0.120, arch=0.62); M.update(kind="smirk", wd=0.072, side=-1.0); o.update(crow=0)
-        return E, Bp, Bl, Br, M, o
-
-    def fp(key, ex):
-        if key == "peter":
-            if ex != "afraid":
-                return base(key, ex)
-            E, Bp, Bl, Br, M, o = base("peter", "talk")     # eyes round, brows up, mouth small and wobbly
-            E.update(top=1.30, bot=1.16, pupil=0.32, lid=0.05, tilt=0.0, look=(0.35, 0.0))
-            Bp.update(inner=0.060, raise_=0.115, arch=0.22, outer=-0.010)
-            M.update(kind="wobbly", wd=0.066, jaw=0.05); o.update(bl=60, crow=0, special=["sweat"])
-            return E, Bp, Bl, Br, M, o
-        if key not in MEN:
-            return base(key, ex)
-        E, Bp, Bl, Br, M, o = look(key)
-        if key == "saul":
-            if ex == "angry":        # brows down hard, mouth a tight line
-                E.update(top=0.80, bot=0.86, tilt=0.0); Bp.update(inner=-0.058, raise_=0.040, arch=0.04, outer=0.012)
-                M.update(kind="flat", wd=0.060); o.update(bl=40)
-            elif ex == "shout":      # brows down, mouth open square ("March!")
-                E.update(top=0.96, tilt=0.0); Bp.update(inner=-0.062, raise_=0.040, arch=0.04, outer=0.012)
-                M.update(kind="shout", wd=0.092, jaw=0.46); o.update(bl=90)
-            elif ex == "shock":
-                E.update(top=1.45, bot=1.25, pupil=0.28, lid=0.04, tilt=0.0)
-                Bp.update(raise_=0.140, arch=0.72, outer=0.020); M.update(kind="o", wd=0.060, jaw=0.32)
-            elif ex == "look_up":    # eyes up, a small O, brows soft
-                E.update(top=1.10, look=(0.0, 0.95), pupil=0.48); Bp.update(inner=0.020, raise_=0.095, arch=0.40)
-                M.update(kind="o", wd=0.044, jaw=0.12); o.update(bl=70)
-            elif ex == "blind":      # eyes gently closed, brows a little raised, a calm mouth
-                E.update(mode="closed"); Bp.update(inner=0.020, raise_=0.086, arch=0.30)
-                M.update(kind="soft", wd=0.060); o.update(crs=False, bl=50)
-            elif ex == "pray":       # eyes closed, a small peaceful mouth
-                E.update(mode="closed"); Bp.update(inner=0.012, raise_=0.066, arch=0.26)
-                M.update(kind="small", wd=0.052); o.update(crs=False, bl=70)
-            elif ex == "see":        # eyes wide open and shining, a big open smile
-                E.update(top=1.30, bot=1.10, pupil=0.42, lid=0.06, wet=True); Bp.update(raise_=0.120, arch=0.60)
-                M.update(kind="grin", wd=0.104, jaw=0.22); o.update(bl=120, crow=1)
-            elif ex == "kind":       # default from S08: brows relaxed and lifted, a warm closed smile
-                E.update(top=0.80, bot=0.80, look=(0.05, -0.08)); Bp.update(inner=0.020, raise_=0.074, arch=0.34)
-                M.update(kind="soft", wd=0.076); o.update(crow=2, bl=90)
-            elif ex == "talk":
-                Bp.update(raise_=0.068, arch=0.34); M.update(kind="open", wd=0.074, jaw=0.08)
-            elif ex == "laugh":
-                E.update(mode="happy"); Bp.update(raise_=0.090, arch=0.55); M.update(kind="grin", wd=0.104, jaw=0.26)
-                o.update(bl=140, crow=2)
-            elif ex == "chew":       # cheeks round, eyes smiling
-                E.update(mode="happy"); Bp.update(raise_=0.074, arch=0.46); M.update(kind="small", wd=0.060)
-                o.update(bl=200, crow=2)
-            elif ex == "whisper":    # lips rounded, eyes sparkling
-                E.update(top=1.04, pupil=0.46, wet=True, look=(0.30, 0.10)); Bp.update(raise_=0.082, arch=0.46)
-                M.update(kind="o", wd=0.040, jaw=0.05); o.update(bl=80)
-            return E, Bp, Bl, Br, M, o
-        if key == "ananias":
-            if ex == "gentle":
-                E.update(top=0.78, bot=0.80, look=(0.0, -0.05)); Bp.update(inner=0.020, arch=0.30)
-                M.update(kind="soft", wd=0.072)
-            elif ex == "talk":
-                M.update(kind="open", wd=0.072, jaw=0.08)
-            elif ex == "look_up":    # rapt, in the light
-                E.update(top=1.12, look=(0.0, 0.95), pupil=0.48, wet=True); Bp.update(inner=0.020, raise_=0.095, arch=0.42)
-                M.update(kind="o", wd=0.046, jaw=0.14)
-            elif ex == "fright":     # eyes huge, mouth a wobbly zigzag, brows right up ("THAT Saul?!")
-                E.update(top=1.50, bot=1.30, pupil=0.26, lid=0.04, tilt=0.0)
-                Bp.update(raise_=0.150, arch=0.76, outer=0.030); M.update(kind="wobbly", wd=0.086, jaw=0.32)
-                o.update(special=["sweat"], crow=0)
-            elif ex == "gulp":       # eyes squeezed, cheeks puffed
-                E.update(mode="closed"); Bp.update(inner=0.060, raise_=0.090, arch=0.04, outer=-0.030)
-                M.update(kind="small", wd=0.046); o.update(bl=235, crs=False)
-            elif ex == "brave":      # chin up, a small determined smile
-                E.update(top=0.92, look=(0.0, 0.25), tilt=0.0); Bp.update(inner=-0.016, raise_=0.064, arch=0.20)
-                M.update(kind="smile", wd=0.062)
-            elif ex == "joy":
-                E.update(mode="happy"); Bp.update(raise_=0.090, arch=0.55); M.update(kind="grin", wd=0.100, jaw=0.20)
-            elif ex == "whisper":
-                E.update(top=1.04, pupil=0.46, look=(0.30, 0.10)); Bp.update(raise_=0.082, arch=0.44)
-                M.update(kind="o", wd=0.040, jaw=0.05)
-            return E, Bp, Bl, Br, M, o
-        if key == "barnabas":
-            if ex == "happy":        # a wide smile (default)
-                E.update(top=0.82, bot=0.78); M.update(kind="grin", wd=0.100, jaw=0.10); o.update(bl=140)
-            elif ex == "talk":
-                Bp.update(raise_=0.070, arch=0.40); M.update(kind="open", wd=0.082, jaw=0.10)
-            elif ex == "laugh":
-                E.update(mode="happy"); Bp.update(raise_=0.090, arch=0.55); M.update(kind="grin", wd=0.110, jaw=0.28)
-                o.update(bl=160, crow=3)
-            elif ex == "kind":
-                E.update(top=0.76, bot=0.80, look=(0.05, -0.10)); Bp.update(inner=0.020, raise_=0.068, arch=0.30)
-                M.update(kind="soft", wd=0.078); o.update(bl=110)
-            return E, Bp, Bl, Br, M, o
-        if key == "priest":
-            if ex == "grave":        # eyes calm, mouth straight (not a villain)
-                E.update(top=0.82, bot=0.86); Bp.update(raise_=0.052, arch=0.16)
-                M.update(kind="flat", wd=0.062)
-            elif ex == "talk":
-                E.update(top=0.86); Bp.update(raise_=0.056, arch=0.18); M.update(kind="open", wd=0.066, jaw=0.07)
-            return E, Bp, Bl, Br, M, o
-        return group(key, ex, E, Bp, Bl, Br, M, o)      # judas, tallguard, shortguard
-    return fp
-
-
-ls_face_params = sa_face_params
-
-
-def ls_draw_exprs(ch):
-    return NEW_EXPRESSIONS.get(ch, [])
-
-
-def ls_face_base(ch):
-    return PALETTE[ch].get("skin")
-
-
-def ls_overview_cells():
-    return [(ch, ex) for ch in CHARS + EXTRAS for ex in EXPRESSIONS[ch]]
-
-
-def ls_face_hook(ch, ex, img, T):
-    return False
-
-
-def draw_faces():
-    """Copy Peter's existing decals (Miracles, He Is Risen!), then draw the new ones (patched Miracles drawing code)."""
-    copied = []
-    for ch, srcs in COPIED.items():
-        for src_pack, exprs in srcs:
-            src_dir = MI_FACES if src_pack == "mi" else RS_FACES             # noqa: F821
-            for ex in exprs:
-                shutil.copy(os.path.join(src_dir, f"{ch}_{ex}.png"), face_file(ch, ex)); copied.append(f"{ch}_{ex}")
-    made = _mi_draw_faces()                                                  # noqa: F821
-    print("faces copied:", len(copied), "| drawn:", len(made))
-    _overview()                                                              # noqa: F821
-    return made
-
-
-FIT_VIEWS = (("basket_wait", "basket at the window (basket_wait height), front; stand-in wall face + window"),
-             ("basket_wait_side", "basket at the window, from the right (S11 camera side)"),
-             ("basket_down", "basket lowered to the ground: ropes stretched to ropeTop, front"),
-             ("basket_down_side", "basket lowered, from the right"),
-             ("saul_letters", "Saul: letters shown in the right hand"), ("saul_bread", "Saul: bread shown"),
-             ("ananias_jug", "Ananias: jug shown in the right hand"),
-             ("tallguard_lantern", "tall guard: lantern shown"), ("judas_bread", "Judas: bread shown"),
-             ("guards_pair", "the guards side by side (0.41 / 0.30)"),
-             ("saul_seated", "Saul seated on the ground (test pose): lowest point"),
-             ("pair_hug", "Saul / Peter at 0.10 (rest poses facing each other)"))
-
-
-if not IN_BLENDER:                                                           # noqa: F821
-    if __name__ == "__main__":
-        mode = sys.argv[1] if len(sys.argv) > 1 else "faces"
-
-        def blender_bin():
-            return os.environ.get("BLENDER") or shutil.which("blender") or "/Applications/Blender.app/Contents/MacOS/Blender"
-
-        def run_all():
-            import subprocess
-            draw_faces()
-            subprocess.run([blender_bin(), "-b", "--factory-startup", "--python-exit-code", "1", "--python", SA_FILE,
-                            "--", "build"], check=True, stdout=subprocess.DEVNULL)
-            proof()                                                          # noqa: F821
-            for m in ("preview", "uvcheck", "posetest", "verify"):
-                subprocess.run([blender_bin(), "-b", "--factory-startup", "--python-exit-code", "1", "--python", SA_FILE,
-                                "--", m], check=True, stdout=subprocess.DEVNULL)
-            compose()                                                        # noqa: F821
-            v = json.load(open(os.path.join(WORK, "verify.json")))
-            for ch, i in v.items():
-                print(ch, "bonesMatch", i["bonesMatch"], "parentsOK", i.get("parentsOK"), "actions", i["actions"],
-                      "tris", i["tris"], "budget", i["budget"], "uvOrderOK", i.get("uvOrderOK"),
-                      "maxInf", i.get("maxInfluences"), "height", i["heightTop"], "err%", i["heightErrPct"],
-                      "minY", i["minY"], *(("ropes", i["ropes"]) if "ropes" in i else ()))
-        {"faces": draw_faces, "compose": compose, "proof": proof, "all": run_all}[mode]()   # noqa: F821
-    raise SystemExit(0)
-
-# =============================================================================================== Blender part
-ONLY = [c for c in os.environ.get("SA_ONLY", "").split(",") if c] or list(CHARS)
-SHEET, ART_H, SHEET_SRC, PROP_UV = sheet_positions()                       # noqa: F821
-SET_PROP_ANCHORS = set_prop_anchors()                                       # noqa: F821
-REGIONS_KEY = "sa_regions"
-
-
-def is_hidden_prop(o):
-    """Kit rule (PROPS[ch][part] is False) + Saul's ropes, which show and hide with the basket."""
-    ch, _, part = o.name.partition("_")
-    if ch == "saul" and part == "ropes":
-        return True
-    return PROPS.get(ch, {}).get(part) is False
-
-
-# =============================================================================================== costume helpers
-def _drop(C, *names):
-    C.parts = [p for p in C.parts if p["name"] not in names]
-
-
-def _friend(C, belt=True):
-    """The Miracles friend body, unchanged; then: the hanging belt end has no bone of its own in this pack (belt1 ->
-    hips, mesh dropped; as The King Who Serves), the curly hair's red head band is not part of any costume here."""
-    _MI["build_friend"](C)                                                  # noqa: F821
-    _rename_bone(C, "belt1", "hips")                                        # noqa: F821
-    _drop(C, "beltEnd")
-    if not belt:
-        _drop(C, "beltA")
-    if "band1" in C.B:
-        _rename_bone(C, "band1", "head")                                    # noqa: F821
-        _drop(C, "band")
-
-
-def _long_robe(C, hem_k):
-    """Rebuild the friend robe with a lower hem (hem_k * k): the friend's own rows, sleeves and fold numbers (as
-    build_friend calls build_robe), only the cut moves down. The friend's knee tubes stay inside."""
-    ch = C.ch; fs = FRIEND[ch]; bx = fs["bodyX"]
-    s = C.s; S = C.S; k = s["k"]; wy = s["waistY"]; chestY = s["chestY"]
-    _drop(C, "tunic")
-    RT = cut_rows(scale_rows(KING_ROBE, k, k * bx), hem_k * k)              # noqa: F821
-    if fs["belly"]:
-        yb = wy - 0.016 * S
-        RT = [(y, hw * (1 + 0.04 * math.exp(-((y - chestY) / 0.025) ** 2)) + 0.0060 * S * math.exp(-((y - yb) / 0.034) ** 2),
-               zf + 0.0200 * S * math.exp(-((y - yb) / 0.040) ** 2),
-               zb - 0.0030 * S * math.exp(-((y - yb) / 0.034) ** 2)) for y, hw, zf, zb in RT]
-    sleeve_t = [(0.004, 0.0126 * min(1.15, bx)), (0.014, 0.0124 * min(1.15, bx)), (0.026, 0.0120 * min(1.15, bx)),
-                (0.036, 0.0118 * min(1.15, bx))]
-    build_robe(C, RT, sleeve_t, None, nf=10, fold_amp=0.0012, sleeve_fold=0.0005, reg="tunic", name="tunic", N=30,
-               step=0.0072)                                                 # noqa: F821
-    C.tunic_rows = C.robe_rows
-
-
-def _drape(C, name, reg, a_cols, y_bot, y_top, off, wfn, NV=6, solid=0.0011, plumb_y=None, regfn=None):
-    """A cloth panel draped on the robe (kit mantle_point: pushed out of the sleeves, hanging plumb below plumb_y):
-    columns at angles a_cols (0 = front, + toward +X = the character's left), rows from y_bot(a) up to y_top(a)."""
-    S = C.S; cg = Cage(); grid = []                                         # noqa: F821
-    for a in a_cols:
-        col = []
-        for j in range(NV + 1):
-            v = j / NV
-            y = lerp(y_bot(a), y_top(a), v)                                 # noqa: F821
-            col.append(cg.add(mantle_point(C, (a / (2 * math.pi)) % 1.0, y, off(a, v), plumb_y=plumb_y), wfn))  # noqa: F821
-        grid.append(col)
-    for i in range(len(a_cols) - 1):
-        for j in range(NV):
-            cg.face((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]), regfn(i, j) if regfn else reg, 0)
-    C.add(name, cg, subdiv=0, solidify=solid * S)
-    return grid
-
-
-def _cloth_weights(C, top_bones, bone, skirt=0.0):
-    """Top on the torso bones, lower back on the cloth bone, below the hips partly on the legs (skirt weights)."""
-    S = C.S; s = C.s; chestY, hipY = s["chestY"], s["hipY"]
-    wtop = C.w(top_bones)
-    wcl = C.w([bone], blend=0.012 * S) if bone else None
-    wsk = skirt_weights(C) if skirt else None                               # noqa: F821
-
-    def wfn(p):
-        w = wtop(p)
-        if wcl:
-            t = smoothstep(chestY + 0.004 * S, chestY - 0.024 * S, p.y) * smoothstep(-0.2, -0.6, math.cos(math.atan2(p.x, p.z)))  # noqa: F821
-            if t > 0:
-                w = mixw((w, 1 - t), (wcl(p), t))                           # noqa: F821
-        if wsk and p.y < hipY:
-            u = skirt * smoothstep(hipY, hipY - 0.05 * S, p.y)              # noqa: F821
-            w = mixw((w, 1 - u), (wsk(p), u))                               # noqa: F821
-        return w
-    return wfn
-
-
-def _wide_belt(C, reg, half, pouch=False):
-    """A wide band at the waist (>= 6 mm on the print), kit waist_band; Saul's has a small pouch on the right hip."""
-    s = C.s; S = C.S; bw = s["waistY"] - 0.012 * S
-    waist_band(C, "belt", reg, bw - half * S, bw + half * S, 0.0012 * S, bulge=0.0010 * S)   # noqa: F821
-    if pouch:
-        hw, zf, zb = table(C.robe_rows, bw)                                 # noqa: F821
-        top = shell_point(C.robe_rows, bw - half * S, -1.15, 0.0030 * S)    # noqa: F821 (the right hip: -X)
-        wp = C.w(["hips"])
-        cg = Cage()                                                         # noqa: F821
-        blob(cg, top + V(-0.0015 * S, -0.0075 * S, 0.0010 * S), 0.0060 * S, 0.0070 * S, 0.0042 * S, wp, reg, 0, NU=8, NV=5)  # noqa: F821
-        C.add("pouch", cg, subdiv=0, piece_as="belt")
-
-
-def _cap_lathe(C, name, reg, base_y, prof, N=18, tilt=0.0, ex=0.0030, ef=0.0026, eb=0.0034, subdiv=1, regfix=None):
-    """Head gear (kit head_lathe; prof dy in design units at S = 1). subdiv=0 (the extras, 18k budget): the profile is
-    doubled by linear interpolation and N raised by a third instead."""
-    cg = Cage(); wfn = C.w(["head"]); S = C.S                               # noqa: F821
-    if not subdiv:
-        dense = [prof[0]]
-        for a, b in zip(prof, prof[1:]):
-            if b[1] > 0:
-                dense.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))
-            dense.append(b)
-        prof = dense; N = int(N * 4 / 3) // 2 * 2
-    n0 = len(cg.f)
-    head_lathe(C, base_y, [(dy * S, k) for dy, k in prof], N, wfn, reg, 0, cg, extra_x=ex * S, extra_f=ef * S,
-               extra_b=eb * S, tilt=tilt)                                   # noqa: F821
-    if regfix:
-        for i in range(n0, len(cg.f)):
-            cg.reg[i] = regfix(i - n0, N)
-    C.add(name, cg, subdiv=subdiv)
-
-
-def _hide_hair_under(C, y):
-    """Drop the hair faces that a cap / cloth / turban covers completely (budget; never seen)."""
-    for p in C.parts:
-        if p["name"] == "hair":
-            drop_faces(p["cage"], lambda c: c.y > y)                        # noqa: F821
-
-
-def _bags(C):
-    """Saul's travel bags on a guard's back: a big sack and a small one at the hip (fixed paint)."""
-    s = C.s; S = C.S; rr = C.robe_rows
-    cg = Cage(); wc = C.w(["chest", "spine"]); wh = C.w(["hips"])           # noqa: F821
-    c1 = shell_point(rr, s["chestY"] - 0.010 * S, math.pi + 0.15, 0.0100 * S)   # noqa: F821
-    blob(cg, c1, 0.0180 * S, 0.0200 * S, 0.0110 * S, wc, "bags", 0, NU=10, NV=6)   # noqa: F821
-    c2 = shell_point(rr, s["hipY"] + 0.004 * S, math.pi - 0.9, 0.0080 * S)      # noqa: F821
-    blob(cg, c2, 0.0110 * S, 0.0130 * S, 0.0080 * S, wh, "bags", 0, NU=8, NV=5)    # noqa: F821
-    C.add("bags", cg, subdiv=0)
-
-
-# =============================================================================================== props
-def _hand_frame(C, side="R"):
-    A = C.arm[side]; gp = grip_point(C, side)                               # noqa: F821
-    ax = A["dh"].copy(); up = A["Np"].copy()
-    across = V(0, 0, 1).cross(ax).normalized()                              # noqa: F821
-    return A, gp, ax, up, across
-
-
-def add_letters(C):
-    """A rolled scroll tied with a cord, 0.06 long, across the right fist (hidden)."""
-    S = C.S; A, gp, ax, up, across = _hand_frame(C)
-    C.B["letters"] = (gp.copy(), gp + ax * 0.012 * S, "handR")
-    cg = Cage(); c = gp + up * 0.0020 * S                                   # noqa: F821
-    L_ = 0.060; n = 7
-    path = [c + across * (L_ * (i / (n - 1) - 0.5)) for i in range(n)]
-    rad = [0.0072, 0.0068, 0.0064, 0.0064, 0.0064, 0.0068, 0.0072]
-    tube(cg, path, rad, 10, None, "letters", 0, ref=ax)                     # noqa: F821
-    ring = [c + across * 0.004 + (ax * math.cos(2 * math.pi * j / 10) + up * math.sin(2 * math.pi * j / 10)) * 0.0070
-            for j in range(11)]
-    tube(cg, ring, [0.0011] * len(ring), 5, None, "letters", 0, ref=across, cap0=False, cap1=False)   # noqa: F821
-    C.add("letters", cg, subdiv=0, rigid="letters")
-
-
-def add_bread(C, owner):
-    """A round flat loaf, 0.05 across, lying on the right palm (hidden)."""
-    S = C.S; A, gp, ax, up, across = _hand_frame(C)
-    C.B["bread"] = (gp.copy(), gp + ax * 0.012 * S, "handR")
-    cg = Cage()                                                             # noqa: F821
-    zax = ax.cross(up).normalized()
-    M = Matrix((ax, up, zax)).transposed()                                  # noqa: F821
-    c = gp + up * 0.0080 + ax * 0.004
-    blob(cg, c, 0.0250, 0.0085, 0.0250, None, "bread", 0, NU=14, NV=6, ax=M)   # noqa: F821
-    C.add("bread", cg, subdiv=0, rigid="bread")
-
-
-def add_jug(C):
-    """Ananias's terracotta water jug with one handle, 0.06 high, hanging from the right hand by its handle (hidden)."""
-    S = C.S; gp = grip_point(C, "R")                                        # noqa: F821
-    C.B["jug"] = (gp.copy(), gp + V(0, -0.030, 0), "handR")                 # noqa: F821
-    cg = Cage()                                                             # noqa: F821
-    jc = gp + V(0, -0.064, 0.0)                                             # noqa: F821
-    prof = [(0.0, 0.0100), (0.005, 0.0150), (0.018, 0.0180), (0.032, 0.0150), (0.044, 0.0090), (0.052, 0.0075),
-            (0.059, 0.0092), (0.0560, 0.0072)]
-    _clay_lathe(cg, jc, prof, 12, "jug")                                    # noqa: F821
-    hp = [jc + V(0, 0.050, -0.0085), gp + V(0, 0.000, -0.0025), jc + V(0, 0.030, -0.0190)]   # noqa: F821
-    hp = [cr_open(hp, t / 6) for t in range(7)]                             # noqa: F821
-    tube(cg, hp, [(0.0020, 0.0015)] * len(hp), 6, None, "jug", 0, ref=V(1, 0, 0))   # noqa: F821
-    C.add("jug", cg, subdiv=0, rigid="jug")
-
-
-def add_lantern(C):
-    """The tall guard's small clay lantern on a cord, hanging below the right fist (hidden)."""
-    S = C.S; gp = grip_point(C, "R")                                        # noqa: F821
-    C.B["lantern"] = (gp.copy(), gp + V(0, -0.025, 0), "handR")             # noqa: F821
-    cg = Cage()                                                             # noqa: F821
-    lc = gp + V(0, -0.058, 0.0)                                             # noqa: F821
-    prof = [(0.0, 0.0060), (0.004, 0.0120), (0.014, 0.0140), (0.024, 0.0125), (0.030, 0.0080), (0.034, 0.0050),
-            (0.036, 0.0030)]
-    rings = lathe_y(cg, lc, prof, 12, None, "lantern", 0)                   # noqa: F821
-    pth = [lc + V(0.0030, 0.036, 0.0), gp + V(0.0006, -0.004, 0.0), lc + V(-0.0030, 0.036, 0.0)]   # noqa: F821
-    pth = [cr_open(pth, t / 6) for t in range(7)]                           # noqa: F821
-    tube(cg, pth, [(0.0010, 0.0010)] * len(pth), 5, None, "lantern", 0, ref=V(0, 0, 1))   # noqa: F821
-    C.add("lantern", cg, subdiv=0, rigid="lantern")
-
-
-def add_basket_rig(C):
-    """CONTRACT §3: bone `basket` (hips; mesh saul_basket, a round woven basket 0.10 across, 0.08 high; Saul crouches
-    inside with the basket floor BASKET_DROP below the hips head), bone `ropeTop` (root, fixed at ROPE_TOP) and two ropes
-    from the rim to the window (saul_ropes: rigid on `basket` while building; skinned to basket + ropeTop after the
-    build, `_skin_ropes`)."""
-    s = C.s; hipY = s["hipY"]
-    y0 = hipY - BASKET_DROP; R = BASKET_D / 2
-    c0 = V(0, y0, 0)                                                        # noqa: F821
-    C.B["basket"] = (c0.copy(), c0 + V(0, BASKET_H, 0), "hips")             # noqa: F821
-    top = V(*ROPE_TOP)                                                      # noqa: F821
-    C.B["ropeTop"] = (top.copy(), top + V(0, 0.020, 0), "root")             # noqa: F821
-    cg = Cage(); N = 24                                                     # noqa: F821
-    # outer wall with woven ridges, a rolled rim, the inner wall and the floor
-    prof = [(0.000, R * 0.80)]
-    for i in range(9):
-        t = i / 8; y = 0.006 + t * (BASKET_H - 0.010)
-        prof.append((y, R * (0.90 + 0.10 * math.sin(min(1.0, t * 1.6) * math.pi / 2)) + (0.0008 if i % 2 else -0.0004)))
-    outer = lathe_y(cg, c0, prof, N, None, "basket", 0, top_pole=False, bot_pole=False)   # noqa: F821
-    cg.fan(list(reversed(outer[0])), c0.copy(), None, "basket", 0)       # flat bottom at the basket floor
-    rim = [cg.ring([c0 + V(math.sin(2 * math.pi * j / N) * (R + dr), BASKET_H + dy, math.cos(2 * math.pi * j / N) * (R + dr))
-                    for j in range(N)], None) for dr, dy in ((0.0030, -0.003), (0.0034, 0.0005), (0.0, 0.0030),
-                                                             (-0.0034, 0.0005), (-0.0030, -0.003))]   # noqa: F821
-    cg.bridge(outer[-1], rim[0], "basket", 0)
-    for a, b in zip(rim, rim[1:]):
-        cg.bridge(a, b, "basket", 0)
-    inner = [cg.ring([c0 + V(math.sin(2 * math.pi * j / N) * r, y, math.cos(2 * math.pi * j / N) * r) for j in range(N)], None)
-             for y, r in ((BASKET_H - 0.003, R - 0.0030), (0.010, R * 0.80 - 0.0020))]   # noqa: F821
-    cg.bridge(rim[-1], inner[0], "basket", 0)
-    cg.bridge(inner[0], inner[1], "basket", 0)
-    cg.fan(inner[1], c0 + V(0, 0.010, 0), None, "basket", 0)                # noqa: F821
-    C.add("basket", cg, subdiv=0, rigid="basket")
-    # two ropes: from the rim on the wall side (toward -X) up to the window; rings kept horizontal so the rope stays round
-    # when the clip lowers the basket (linear skinning of a translation keeps the ring offsets)
-    cg = Cage(); C.rope_t = []                                              # noqa: F821
-    NS, NR, r = 10, 6, 0.0018
-    for sz in (1, -1):
-        a = math.radians(-90 + sz * 42)
-        p0 = c0 + V(math.sin(a) * (R + 0.0010), BASKET_H + 0.001, math.cos(a) * (R + 0.0010))   # noqa: F821
-        p1 = top + V(0.003, -0.002, sz * 0.007)                             # noqa: F821
-        rings = []
-        for i in range(NS + 1):
-            t = i / NS; p = p0.lerp(p1, t)
-            rings.append(cg.ring([p + V(math.cos(2 * math.pi * j / NR) * r, 0, math.sin(2 * math.pi * j / NR) * r)
-                                  for j in range(NR)], None))               # noqa: F821
-            C.rope_t += [t] * NR
-        for a_, b_ in zip(rings, rings[1:]):
-            cg.bridge(a_, b_, "basket", 0)
-        for rr_, pp, tt in ((rings[0], p0, 0.0), (rings[-1], p1, 1.0)):
-            cg.fan(rr_, pp, None, "basket", 0); C.rope_t.append(tt)
-    C.add("ropes", cg, subdiv=0, rigid="basket")
-
-
-def _skin_ropes(rig):
-    """saul_ropes: from a rigid child of bone `basket` to a skinned mesh (basket at the rim ends, ropeTop at the window
-    ends, linear in between) parented to the rig object (the glTF exporter skins only object-parented meshes; the GLB
-    node is moved back under the `basket` joint by `_ropes_under_basket`)."""
-    o = bpy.data.objects.get("saul_ropes")                                  # noqa: F821
-    C = _ROPE_CTX.get("saul")
-    if not o or C is None:
-        return
-    mw = o.matrix_world.copy()
-    o.parent_type = 'OBJECT'; o.parent_bone = ""
-    o.matrix_parent_inverse = Matrix.Identity(4)                            # noqa: F821
-    bpy.context.view_layer.update()                                         # noqa: F821
-    o.matrix_world = mw
-    ga = o.vertex_groups.new(name="basket"); gt = o.vertex_groups.new(name="ropeTop")
-    assert len(o.data.vertices) == len(C.rope_t), (len(o.data.vertices), len(C.rope_t))
-    for v, t in zip(o.data.vertices, C.rope_t):
-        if t < 1.0:
-            ga.add([v.index], 1.0 - t, 'REPLACE')
-        if t > 0.0:
-            gt.add([v.index], t, 'REPLACE')
-    m = o.modifiers.new("Armature", 'ARMATURE'); m.object = rig
-    bpy.context.view_layer.update()                                         # noqa: F821
-
-
-def _ropes_under_basket(path):
-    """Move the skinned node saul_ropes under the `basket` joint node in the GLB (glTF: a skinned mesh node's own
-    transform is ignored, so the picture does not change), so StoryDirector's prop `saul/basket` (every renderer under
-    the bone `basket`) shows and hides the ropes with the basket."""
-    d = open(path, "rb").read()
-    n0 = struct.unpack("<I", d[12:16])[0]
-    j = json.loads(d[20:20 + n0])
-    rest = d[20 + n0:]
-    names = {nd.get("name"): i for i, nd in enumerate(j["nodes"])}
-    ri, bi = names.get("saul_ropes"), names.get("basket")
-    if ri is None or bi is None:
-        return False
-    for nd in j["nodes"]:
-        if "children" in nd and ri in nd["children"]:
-            nd["children"].remove(ri)
-            if not nd["children"]:
-                del nd["children"]
-    for sc_ in j.get("scenes", []):
-        if ri in sc_.get("nodes", []):
-            sc_["nodes"].remove(ri)
-    j["nodes"][bi].setdefault("children", []).append(ri)
-    js = json.dumps(j, separators=(",", ":")).encode()
-    js += b" " * ((4 - len(js) % 4) % 4)
-    out = struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js) + len(rest)) + struct.pack("<I", len(js)) + b"JSON" + js + rest
-    open(path, "wb").write(out)
-    return True
-
-
-# =============================================================================================== the men
-def build_saul(C):
-    """Young man of about thirty: short dark hair, short neat beard, deep-red robe to the shins, wide brown leather belt
-    with a pouch on the right hip, dark-blue travel cloak over both shoulders and down the back (cloak1)."""
-    _friend(C, belt=False)
-    s = C.s; S = C.S; k = s["k"]
-    nb, wy, chestY, hipY = s["neckBase"], s["waistY"], s["chestY"], s["hipY"]
-    _extra_beard(C, "neat")                                                 # noqa: F821
-    L = C.L; H = C.H
-    moustache(C, "moustache", L["mouth"] + 0.092 * H, 0.52 * s["hw"], 0.03 * H, 0.0, 0.0014 * S, reg="hair", off=0.0014)  # noqa: F821
-    C.parts[-1]["piece_as"] = "beard"
-    _long_robe(C, FRIEND["saul"]["robe"])
-    _wide_belt(C, "belt", 0.0150, pouch=True)
-    # travel cloak: round the back over both shoulders, front edges at the chest, the back down to the calves
-    p_top = shell_point(C.robe_rows, nb - 0.008 * S, math.pi, 0.004 * S)    # noqa: F821
-    p_bot = shell_point(C.robe_rows, hipY - 0.010 * S, math.pi, 0.008 * S)  # noqa: F821
-    C.B["cloak1"] = (p_top, p_bot, "chest")
-    wfn = _cloth_weights(C, ["chest", "shoulderL", "shoulderR", "spine"], "cloak1", skirt=0.25)
-    cols = [0.66 + (2 * math.pi - 1.32) * i / 17 for i in range(18)]
-    calf = 0.080 * k
-
-    def ybot(a):
-        f = smoothstep(0.30, -0.80, math.cos(a))                            # noqa: F821
-        return lerp(chestY - 0.010 * S, calf, f ** 0.8)                      # noqa: F821
-
-    def ytop(a):
-        return nb - 0.0015 * S
-
-    def off(a, v):
-        return (0.0034 + 0.0020 * (1 - v)) * S
-    _drape(C, "cloak", "cloak", cols, ybot, ytop, off, wfn, NV=10, solid=0.0011, plumb_y=hipY)
-    add_letters(C); add_bread(C, "saul"); add_basket_rig(C)
-    _ROPE_CTX["saul"] = C
-
-
-_ROPE_CTX = {}
-
-
-def build_ananias(C):
-    """Small, round older man: bald with a grey fringe and round beard (friend `fringe`), a small brown round cap, a
-    moss-green robe to the ankles, a mustard shawl over both shoulders; no belt (the shawl covers the waist)."""
-    _friend(C, belt=False)
-    s = C.s; S = C.S; L = C.L; H = C.H
-    nb, wy, chestY = s["neckBase"], s["waistY"], s["chestY"]
-    _cap_lathe(C, "cap", "cap", L["eye"] + 0.40 * H,
-               [(-0.0035, 1.04), (0.0, 1.07), (0.0060, 1.02), (0.0120, 0.86), (0.0165, 0.60), (0.0190, 0.30), (0.0198, 0.0)],
-               N=18, tilt=math.radians(12), ex=0.0022, ef=0.0018, eb=0.0024)
-    _long_robe(C, FRIEND["ananias"]["robe"])
-    wfn = _cloth_weights(C, ["chest", "shoulderL", "shoulderR", "spine"], None)
-    cols = [0.26 + (2 * math.pi - 0.52) * i / 19 for i in range(20)]
-
-    def ybot(a):
-        f = smoothstep(0.30, -0.80, math.cos(a))                            # noqa: F821
-        return lerp(wy - 0.022 * S, chestY - 0.034 * S, f)                  # noqa: F821
-
-    def off(a, v):
-        return (0.0030 + 0.0016 * (1 - v)) * S
-    _drape(C, "shawl", "shawl", cols, ybot, lambda a: nb - 0.0015 * S, off, wfn, NV=7, solid=0.0011)
-    add_jug(C)
-
-
-def build_barnabas(C):
-    """Big, broad, warm: black curly hair, full black beard, terracotta robe to the shins, a wide dark-green sash, a cream
-    mantle over the left shoulder, round the back to the right hip (mantle1)."""
-    _friend(C, belt=False)
-    s = C.s; S = C.S; k = s["k"]
-    nb, wy, chestY, hipY, shY = s["neckBase"], s["waistY"], s["chestY"], s["hipY"], s["shoulder"][1]
-    _extra_beard(C, "short")                                                # noqa: F821
-    _long_robe(C, FRIEND["barnabas"]["robe"])
-    _wide_belt(C, "belt", 0.0140)
-    p_top = shell_point(C.robe_rows, nb - 0.010 * S, 2.6, 0.004 * S)        # noqa: F821
-    p_bot = shell_point(C.robe_rows, hipY - 0.020 * S, 3.4, 0.006 * S)      # noqa: F821
-    C.B["mantle1"] = (p_top, p_bot, "chest")
-    wfn = _cloth_weights(C, ["chest", "shoulderL", "spine"], "mantle1", skirt=0.35)
-    cols = [0.30 + (4.05 - 0.30) * i / 19 for i in range(20)]
-
-    def ybot(a):
-        return lerp(hipY - 0.012 * S, 0.135 * k, smoothstep(1.4, 3.0, a))    # noqa: F821
-
-    def ytop(a):
-        return lerp(nb - 0.0015 * S, wy - 0.004 * S, smoothstep(3.25, 4.05, a))   # noqa: F821
-
-    def off(a, v):
-        return (0.0036 + 0.0018 * (1 - v)) * S
-    _drape(C, "mantle", "mantle", cols, ybot, ytop, off, wfn, NV=9, solid=0.0011, plumb_y=hipY)
-
-
-def build_judas(C):
-    """Homely householder: short brown beard, striped blue-and-white head cloth, sand tunic, brown apron-sash."""
-    _friend(C)
-    s = C.s; S = C.S; L = C.L; H = C.H; k = s["k"]; wy, hipY = s["waistY"], s["hipY"]
-    _extra_beard(C, "short")                                                # noqa: F821
-    _cap_lathe(C, "headcloth", "cloth", L["brow"] + 0.16 * H,
-               [(-0.0070, 1.10), (-0.0010, 1.15), (0.0080, 1.12), (0.0170, 1.00), (0.0240, 0.78), (0.0290, 0.48),
-                (0.0310, 0.20), (0.0314, 0.0)], N=24, tilt=math.radians(-8), ex=0.0032, ef=0.0020, eb=0.0050,
-               regfix=lambda i, N: "stripes" if ((i % N) // 2) % 2 else "cloth", subdiv=0)
-    _hide_hair_under(C, L["brow"] + 0.16 * H + 0.008 * S)
-    hemT = 0.100 * k
-    wfn = skirt_weights(C)                                                  # noqa: F821
-    cols = [-0.95 + 1.90 * i / 7 for i in range(8)]
-    _drape(C, "apron", "apron", cols, lambda a: hemT + 0.014 * S, lambda a: wy - 0.004 * S,
-           lambda a, v: (0.0034 + 0.0012 * (1 - v)) * S, wfn, NV=5, solid=0.0010)
-    add_bread(C, "judas")
-
-
-def build_priest(C):
-    """Old, calm, grave: long white beard, white cloth turban, white robe to the ankles, blue over-robe (open at the
-    front) with a gold hem band. No breastplate."""
-    _friend(C, belt=False)
-    s = C.s; S = C.S; L = C.L; H = C.H; k = s["k"]; nb = s["neckBase"]
-    _drop(C, "beard", "moustache")                                          # the fringe's round beard -> a long one
-    top = [(0.00, L["mouth"] - 0.085 * H), (0.035, L["mouth"] - 0.07 * H), (0.07, L["mouth"] + 0.0 * H),
-           (0.10, L["nose"] - 0.06 * H), (0.15, L["nose"] - 0.01 * H), (0.20, L["eye"] - 0.16 * H), (0.245, L["eye"] - 0.04 * H)]
-    bot = [(0.00, L["chin"] - 0.62 * H), (0.06, L["chin"] - 0.58 * H), (0.12, L["chin"] - 0.42 * H),
-           (0.17, L["chin"] - 0.10 * H), (0.21, L["mouth"] - 0.04 * H), (0.245, L["nose"] - 0.06 * H)]
-
-    def bthick(uu, y, v):
-        t = lerp(0.0048, 0.0030, smoothstep(0.05, 0.24, uu)) * S * smoothstep(0.0, 0.20, v)   # noqa: F821
-        if uu < 0.06 and y > L["mouth"] - 0.10 * H:
-            t *= 0.35
-        return t + 0.0005 * S
-
-    def bwave(u, y):
-        return 0.0005 * S * math.cos(2 * math.pi * u * 18)
-    build_beard(C, top, bot, bthick, bwave, 0.245, L["chin"] - 0.62 * H, reg="hair", NU=11, NV=9)   # noqa: F821
-    C.parts[-1]["piece_as"] = "beard"
-    moustache(C, "moustache", L["mouth"] + 0.092 * H, 0.60 * s["hw"], 0.07 * H, 0.0, 0.0018 * S, reg="hair", off=0.0016)  # noqa: F821
-    C.parts[-1]["piece_as"] = "beard"
-    _cap_lathe(C, "turban", "turban", L["brow"] + 0.22 * H,
-               [(-0.0050, 1.08), (0.0010, 1.16), (0.0085, 1.18), (0.0160, 1.12), (0.0220, 0.96), (0.0265, 0.66),
-                (0.0288, 0.30), (0.0292, 0.0)], N=20, tilt=math.radians(-4), ex=0.0040, ef=0.0026, eb=0.0050,
-               subdiv=0)
-    _hide_hair_under(C, L["brow"] + 0.22 * H + 0.006 * S)
-    _long_robe(C, FRIEND["priest"]["robe"])
-    _drop(C, "kneeL", "kneeR")                                              # inside the ankle-length robe (budget)
-    wfn = skirt_weights(C)                                                  # noqa: F821
-    cols = [0.34 + (2 * math.pi - 0.68) * i / 21 for i in range(22)]
-    yb = 0.098 * k
-
-    def off(a, v):
-        return (0.0032 + 0.0010 * (1 - v)) * S
-    _drape(C, "overrobe", "overrobe", cols, lambda a: yb + 0.010 * S, lambda a: nb - 0.0015 * S, off, wfn, NV=8,
-           solid=0.0010)
-    _drape(C, "hemband", "hem", cols, lambda a: yb, lambda a: yb + 0.0105 * S,
-           lambda a, v: (0.0040 + 0.0004 * (1 - v)) * S, wfn, NV=2, solid=0.0010)
-
-
-def build_tallguard(C):
-    """Long and thin: long neck and nose, thin moustache, tall pointed cloth cap, grey-blue tunic, rust sash, travel
-    bags on the back; the lantern (handR, hidden). No weapons."""
-    _friend(C)
-    s = C.s; S = C.S; L = C.L; H = C.H
-    _drop(C, "cap")                                                         # the friend cap -> a taller one
-    cb = L["brow"] + 0.26 * H
-    _cap_lathe(C, "cap", "cap", cb - 0.06 * H,
-               [(-0.0060, 1.06), (0.0, 1.10), (0.0043, 1.06), (0.0107, 0.92), (0.0178, 0.74), (0.0249, 0.54),
-                (0.0313, 0.36), (0.0362, 0.20), (0.0391, 0.08), (0.0401, 0.0)], N=18, tilt=math.radians(14),
-               ex=0.0036, ef=0.0030, eb=0.0040, subdiv=0)
-    moustache(C, "moustache", L["mouth"] + 0.092 * H, 0.62 * s["hw"], 0.06 * H, 0.0, 0.0011 * S, reg="hair", off=0.0014)  # noqa: F821
-    C.parts[-1]["piece_as"] = "beard"
-    _bags(C)
-    add_lantern(C)
-
-
-def build_shortguard(C):
-    """Short and round: big round face, bushy black beard, flat round cap, grey-blue tunic, rust sash, big belly, a bag."""
-    _friend(C)
-    s = C.s; L = C.L; H = C.H
-    _extra_beard(C, "short")                                                # noqa: F821
-    _cap_lathe(C, "cap", "cap", L["brow"] + 0.26 * H,
-               [(-0.0040, 1.06), (0.0, 1.10), (0.0050, 1.10), (0.0080, 1.00), (0.0100, 0.70), (0.0108, 0.0)], N=20,
-               tilt=math.radians(-6), ex=0.0030, ef=0.0024, eb=0.0030, subdiv=0)
-    _hide_hair_under(C, L["brow"] + 0.26 * H + 0.008 * C.S)
-    _bags(C)
-
-
-BUILDERS = {"saul": build_saul, "ananias": build_ananias, "barnabas": build_barnabas, "judas": build_judas,
-            "priest": build_priest, "tallguard": build_tallguard, "shortguard": build_shortguard,
-            "peter": _RS["build_peter_rs"]}
-
-
-def build_character(ch):
-    """The Miracles assembly (via The King Who Serves), then Saul's ropes become a skinned mesh."""
-    r = _ls_build_character(ch)
+PROP_PARTS = ("letters", "bread", "basket", "rope1", "rope2", "rope3", "rope4", "jug", "lantern")   # hidden hand props
+ROPE_SEG = 4                                    # rope segments (bones rope1..4 under `basket`)
+SA_TITLE = {"hanzi": "扫罗变了", "pinyin": "sǎo luó biàn le", "english": "Saul Sees the Light!", "box": 80, "gap": 16,
+            "cy": 110, "note": "box / gap / cy from tools/story/sheet_saul.py title-search (2026-11-18): worst NCC "
+                               "0.459 (risen-A4) against every other registered sheet"}
+
+
+def SA_CONSTANTS():
+    """runs inside nt_characters.py's source right after its constants (the hook patch below)"""
+    global SID, NT_ASSETS, NT_MODEL, NT_SHEET, NT_WORK, NT_DESIGN_JSON, FACE_DIR, NT_CHARS, K, SLOT, PALETTE, \
+        REGION_NAMES, EXPRESSIONS, DEFAULT_EXPR, CLIP_EXPRESSION, TRIS_MAX
+    SID = "saul"
+    NT_ASSETS = os.path.join(ROOT, "assets", SID)
+    NT_DESIGN_JSON = os.path.join(NT_ASSETS, "design.json")
+    FACE_DIR = os.path.join(ROOT, "docs", SID, "design", "faces")
+    if SA_EXTRAS_RUN:
+        NT_WORK = os.path.join(SA_WORK_ROOT, "chars", "extras")
+        NT_MODEL = os.path.join(SA_WORK_ROOT, "chars", "extras_model")
+        NT_SHEET = os.path.join(SA_WORK_ROOT, "chars", "extras_nosheet")      # no line art: fixed paint
+        NT_CHARS = EXTRAS
+    else:
+        NT_WORK = os.path.join(SA_WORK_ROOT, "chars")
+        NT_MODEL = os.path.join(NT_ASSETS, "model")
+        NT_SHEET = os.path.join(NT_ASSETS, "sheet")
+        NT_CHARS = PRINTED
+    for d in (NT_WORK, NT_MODEL):
+        os.makedirs(d, exist_ok=True)
+    K, SLOT, PALETTE, REGION_NAMES = SA_K, SA_SLOT, SA_PALETTE, SA_REGION_NAMES
+    EXPRESSIONS, DEFAULT_EXPR, CLIP_EXPRESSION = SA_EXPRESSIONS, SA_DEFAULT, SA_CLIP_EXPRESSION
+    TRIS_MAX = 40000
+
+
+# =============================================================================================== design.json
+HAND_R = (-0.1080, 0.1380, 0.0060)              # David space: in front of the open right palm (Paul's bread bone)
+BASKET_R, BASKET_H = 0.045, 0.060              # David space: 0.11 across, 0.073 high (final)
+ROPE_TOP_FINAL = (-0.065, 0.235, 0.0)           # final rig-local, CONTRACT §3 (the window end of the ropes)
+
+
+def bones_david_space(ch, dg):
+    """David's local bones, open hands both sides (right fingers mirror the left) + this pack's prop bones."""
+    B = json.loads(json.dumps(dg["characters"]["david"]["bonesLocal"]))
+    for n in ("slingCord1", "slingCord2", "slingPouch", "stone"):
+        B.pop(n)
+    for n in ("fingers", "fingerTips", "thumb"):
+        L = B[n + "L"]
+        B[n + "R"] = {"head": [-L["head"][0], L["head"][1], L["head"][2]], "tail": [-L["tail"][0], L["tail"][1], L["tail"][2]],
+                      "parent": L["parent"][:-1] + "R"}
+    hx, hy, hz = HAND_R
+    hand_prop = lambda: {"head": [hx, hy, hz], "tail": [hx, hy + 0.012, hz], "parent": "handR"}
     if ch == "saul":
-        _skin_ropes(r[1])
-    return r
+        B["letters"] = hand_prop(); B["bread"] = hand_prop()
+        B["basket"] = {"head": [0.0, 0.0, 0.0], "tail": [0.0, 0.020, 0.0], "parent": "root"}   # placed by the clips
+        k = SA_K["saul"]
+        rt = [v / k for v in ROPE_TOP_FINAL]
+        B["ropeTop"] = {"head": rt, "tail": [rt[0], rt[1] + 0.010, rt[2]], "parent": "root"}
+        rim = BASKET_H
+        for i in range(ROPE_SEG):                 # rest: a short stack above the rim on the wall (-x) side
+            y0 = rim + 0.004 * i
+            B[f"rope{i + 1}"] = {"head": [-BASKET_R + 0.004, y0, 0.0], "tail": [-BASKET_R + 0.004, y0 + 0.010, 0.0],
+                                 "parent": "basket"}
+    if ch in ("judas",):
+        B["bread"] = hand_prop()
+    if ch == "ananias":
+        B["jug"] = hand_prop()
+    if ch == "tallguard":
+        B["lantern"] = hand_prop()
+    return B
 
 
-# =============================================================================================== modes
-def _regions_note(rj):
-    rj["generatedBy"] = "pipeline/sa_characters.py"
-    rj["note"] = ("Per character: colourable regions (face attribute st_region), the mesh parts that carry them, demo "
-                  "colour, bbox on the sheet (x, y in art units, y up from the art rect bottom), and anchors (regions "
-                  "too small to colour, or with a fixed colour, take a constant UV inside a larger region and print as "
-                  "detail lines). ID render for the line art: id_characters_2x.png/.json. All three printed men are the "
-                  "Real Miracles friend body (pipeline/mi_characters.py build_friend, unchanged) with this pack's "
-                  "costume. The five extras are not printed (offSheet).")
-    if "saul" in rj.get("characters", {}):
-        rj["characters"]["saul"]["basketRig"] = {
-            "bones": {"basket": "hips", "ropeTop": "root"}, "meshes": {"saul_basket": "rigid on basket",
-                                                                       "saul_ropes": "skinned: basket + ropeTop"},
-            "basketFloorBelowHips": BASKET_DROP, "basketDiameter": BASKET_D, "basketHeight": BASKET_H,
-            "ropeTop": list(ROPE_TOP),
-            "note": "prop saul/basket shows and hides both (the GLB node saul_ropes sits under the basket joint); the "
-                    "ropes take the basket colour (anchor of region basket)"}
-
-
-def mode_build():
-    """The printed cast (the King Who Serves mode_build, generic for humans), then the extras in a fresh Blender."""
-    os.environ["LS_NO_EXTRAS"] = "1"
-    _LS["mode_build"]()                                                     # noqa: F821
-    rp = os.path.join(MODEL, "regions_characters.json")
-    rj = json.load(open(rp)); _regions_note(rj)
-    json.dump(rj, open(rp, "w"), indent=1, ensure_ascii=False)
-    gp = os.path.join(MODEL, "saul.glb")
-    if os.path.exists(gp):
-        print("ropes under basket:", _ropes_under_basket(gp))
-    import subprocess
-    subprocess.run([bpy.app.binary_path, "-b", "--factory-startup", "--python-exit-code", "1", "--python", SA_FILE,
-                    "--", "extras"], check=True)                            # noqa: F821
-
-
-def friend_paint_material():
-    """sa_extras_paint: Principled BSDF with model/extras_paint.png on UV0 (embedded in the extras' GLBs)."""
-    m = bpy.data.materials.get("sa_extras_paint") or bpy.data.materials.new("sa_extras_paint")   # noqa: F821
-    m.use_nodes = True
-    nt = m.node_tree; b = nt.nodes.get("Principled BSDF")
-    b.inputs["Roughness"].default_value = 0.8
-    img = bpy.data.images.load(EXTRAS_PAINT, check_existing=True)          # noqa: F821
-    t = nt.nodes.get("paint") or nt.nodes.new("ShaderNodeTexImage"); t.name = "paint"; t.image = img
-    uvn = nt.nodes.get("uv0") or nt.nodes.new("ShaderNodeUVMap"); uvn.name = "uv0"; uvn.uv_map = "UVMap"
-    nt.links.new(uvn.outputs["UV"], t.inputs["Vector"]); nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
-    return m
-
-
-EXTRA_LOOK = {"judas": "short brown beard, striped blue-and-white head cloth, sand tunic, brown apron-sash; bread (handR, "
-                       "hidden)",
-              "priest": "long white beard, white turban, white robe to the ankles, blue over-robe with a gold hem band",
-              "tallguard": "long and thin, tall mustard pointed cap, thin moustache, grey-blue tunic, rust sash, travel "
-                           "bags on the back; lantern (handR, hidden)",
-              "shortguard": "short and round, flat brown cap, bushy black beard, grey-blue tunic, rust sash, a bag",
-              "peter": "the Real Miracles Peter, unchanged (rust-red tunic, sand vest, dark-brown waist cloth, blue-grey "
-                       "head cloth, curly black hair and beard); bucket bone kept, no mesh"}
-
-
-def mode_extras():
-    """The five extras: built on a virtual page (EXTRA_PAGE), front ID render (props shown, so they get a colour) ->
-    painted texture model/extras_paint.png, UV0 remapped into that texture, GLBs, then appended to characters.blend
-    (rigs at EXTRA_BLEND, off the page). (He Is Risen!'s mode_extras with this pack's paths.)"""
-    global ONLY
-    bpy.ops.wm.read_factory_settings(use_empty=True)                        # noqa: F821
-    ONLY = list(EXTRAS)
-    SHEET.update({f: list(EXTRA_PAGE[f]) for f in EXTRAS})
-    built = {}
-    for ch in EXTRAS:
-        C, rig, body, props, rep = build_character(ch)
-        built[ch] = (C, rig, body, props)
-        print(f"[{ch}] tris={tri_count([body] + props)} body={tri_count([body])}")   # noqa: F821
-    ids = id_render("extras_id_2x", hide_props=False)                       # noqa: F821
-    idp = os.path.join(WORK, "extras_id_2x.png")
-    tex = region_texels(idp, ids)                                           # noqa: F821
-    x0, y0, cw, chh, W, H = make_friend_paint(idp, ids)                     # noqa: F821
-    for o in all_meshes():                                                  # noqa: F821
-        uv0 = o.data.uv_layers["UVMap"]
-        a = [0.0] * (2 * len(uv0.data)); uv0.data.foreach_get("uv", a)
-        for i in range(0, len(a), 2):
-            a[i] = (a[i] * W - x0) / cw; a[i + 1] = (a[i + 1] * H - y0) / chh
-        uv0.data.foreach_set("uv", a)
-    mat = friend_paint_material()
-    for o in all_meshes():                                                  # noqa: F821
-        me = o.data; me.materials.clear(); me.materials.append(mat)
-        me.polygons.foreach_set("material_index", [0] * len(me.polygons))
-        assert [u.name for u in me.uv_layers][:2] == ["UVMap", "decal"], o.name
-        me.uv_layers.active_index = 0; me.uv_layers["UVMap"].active_render = True
-    info = {}
-    for ch in EXTRAS:
-        C, rig, body, props = built[ch]
-        rig.location = (0, 0, 0); bpy.context.view_layer.update()           # noqa: F821
-        bpy.ops.object.select_all(action='DESELECT'); rig.select_set(True)  # noqa: F821
-        for o in rig.children: o.select_set(True)
-        bpy.context.view_layer.objects.active = rig                         # noqa: F821
-        bpy.ops.export_scene.gltf(filepath=os.path.join(MODEL, f"{ch}.glb"), use_selection=True, export_yup=True,
-                                  export_apply=False, export_skins=True, export_animations=False, export_def_bones=False,
-                                  export_texcoords=True, export_materials='EXPORT', export_morph=False,
-                                  export_image_format='AUTO')               # noqa: F821
-        rig.location = (EXTRA_BLEND[ch][0], 0, EXTRA_BLEND[ch][1])
-        info[ch] = {"height": CONTRACT_HEIGHT[ch], "paint": "assets/saul/model/extras_paint.png",
-                    "uv0": "paint texture", "look": EXTRA_LOOK[ch], "blendRigLocation": list(EXTRA_BLEND[ch]),
-                    "faceDecal": {"rectLocal": [round(v, 5) for v in C.F["rect"]], "px": 512, "default": DEFAULT_EXPR[ch],
-                                  "swatches": {k_: [round(x, 3) for x in v] for k_, v in SWATCHES.get(ch, {}).items()},
-                                  "files": {e: os.path.relpath(face_file(ch, e), ROOT) for e in EXPRESSIONS[ch]},
-                                  "clipExpression": CLIP_EXPRESSION[ch]},
-                    "blink": {"bone": "eyelids", "axis": "local Y (along the bone, pointing down)", "open": 1.0,
-                              "closed": C.lid["closedScale"]},
-                    "extraBones": {b: EXTRA_PARENTS[b] for b in EXTRA_BONES[ch]},
-                    "props": {b: {"bone": b, "mesh": f"{ch}_{b}", "node": f"{ch}/{b}", "shownByDefault": v}
-                              for b, v in PROPS[ch].items()},
-                    "colours": PALETTE[ch], "tris": tri_count([body] + props)}   # noqa: F821
-    bpy.context.view_layer.update()                                         # noqa: F821
-    tmp = os.path.join(WORK, "extras.blend")
-    sc()[REGIONS_KEY + "_extras"] = json.dumps(REGIONS)                     # noqa: F821
-    bpy.context.preferences.filepaths.save_version = 0                      # noqa: F821
-    bpy.ops.wm.save_as_mainfile(filepath=tmp, compress=True)                # noqa: F821
-    rp = os.path.join(MODEL, "regions_characters.json")
-    if os.path.exists(rp):
-        rj = json.load(open(rp)); rj["offSheet"] = info
-        rj["offSheetNote"] = ("the five extras: not printed; UV0 samples model/extras_paint.png (fixed demo-palette paint, "
-                              "one flat colour per region), face decal on UV1 like the cast")
-        json.dump(rj, open(rp, "w"), indent=1, ensure_ascii=False)
-    if os.path.exists(BLEND):
-        bpy.ops.wm.open_mainfile(filepath=BLEND)                            # noqa: F821
-        for o in [o for o in bpy.data.objects if o.name.startswith(tuple(f + "_" for f in EXTRAS))]:   # noqa: F821
-            bpy.data.objects.remove(o, do_unlink=True)                      # noqa: F821
-        with bpy.data.libraries.load(tmp, link=False) as (src, dst):        # noqa: F821
-            dst.objects = [n for n in src.objects if n.startswith(tuple(f + "_" for f in EXTRAS))]
-        for o in dst.objects:
-            sc().collection.objects.link(o)                                 # noqa: F821
-        sc()[REGIONS_KEY + "_extras"] = json.dumps(REGIONS)                 # noqa: F821
-        for im in bpy.data.images:                                          # noqa: F821
-            if os.path.basename(im.filepath) == "extras_paint.png":
-                im.filepath = "//extras_paint.png"
-                try:
-                    im.pack()
-                except Exception:                                           # noqa: BLE001
-                    pass
-        bpy.ops.wm.save_as_mainfile(filepath=BLEND, compress=True, relative_remap=True)   # noqa: F821
-    try:
-        os.remove(tmp)
-    except OSError:
-        pass
-    print("EXTRAS_REPORT", json.dumps({ch: {"tris": v["tris"]} for ch, v in info.items()}), json.dumps(tex["regionsNotSeen"]))
-    json.dump(PART_TRIS, open(os.path.join(WORK, "extras_parts.json"), "w"), indent=1)   # noqa: F821
-
-
-def mode_preview():
-    _LS["mode_preview"]()                                                   # noqa: F821
-
-
-def mode_uvcheck():
-    _LS["mode_uvcheck"]()                                                   # noqa: F821
-
-
-# =============================================================================================== pose tests
-def pose_test(rig, ch, variant="a"):
-    """Miracles Peter: his own test. The friend men: The King Who Serves generic test (elbows, fingers, thigh + knee,
-    spine, head turn, jaw, blink) + every cloth bone swung."""
-    if ch == "peter":
-        return _MI["pose_test"](rig, ch, variant)                           # noqa: F821
-    pose_reset(rig)                                                         # noqa: F821
-    if variant == "none":
-        return
-    B = {b.name: (to_design(b.head_local), to_design(b.tail_local)) for b in rig.data.bones}   # noqa: F821
-    for side in "LR":
-        h, t = B["forearm" + side]; d = (t - h).normalized()
-        bend(rig, "forearm" + side, d.cross(V(0, 0, 1)) * -(1 if side == "L" else -1), 65 if side == "L" else 35)   # noqa: F821
-        h, t = B["hand" + side]; dh = (t - h).normalized()
-        hz = dh.cross(V(0, 0, 1)).normalized()                              # noqa: F821
-        bend(rig, "fingers" + side, hz * (1 if side == "L" else -1), 75)    # noqa: F821
-    bend(rig, "upperArmL", V(1, 0, 0), -45)                                 # noqa: F821
-    bend(rig, "thighL", V(1, 0, 0), -30); bend(rig, "shinL", V(1, 0, 0), 50)   # noqa: F821
-    bend(rig, "spine", V(1, 0, 0), 10); bend(rig, "head", V(0, 1, 0), 25); bend(rig, "jaw", V(1, 0, 0), 14)   # noqa: F821
-    rig.pose.bones["eyelids"].scale = (1, 6.0 if variant == "a" else C_LID_CLOSED.get(ch, 12.0), 1)   # noqa: F821
-    for eb in EXTRA_BONES[ch]:
-        if eb in CLOTH_BEND:
-            bend(rig, eb, V(1, 0, 0), CLOTH_BEND[eb])                       # noqa: F821
-    bpy.context.view_layer.update()                                         # noqa: F821
-
-
-def _crouch(rig, hips_dy):
-    """Test pose for the basket: hips up / down by hips_dy, thighs forward, shins folded back, arms on the rim."""
-    pose_reset(rig)                                                         # noqa: F821
-    rig.pose.bones["hips"].location = (0, hips_dy, 0)
-    for side, sg in (("L", 1), ("R", -1)):
-        bend(rig, "thigh" + side, V(1, 0, 0), -105)                         # noqa: F821
-        bend(rig, "shin" + side, V(1, 0, 0), 125)                           # noqa: F821
-        bend(rig, "foot" + side, V(1, 0, 0), -20)                           # noqa: F821
-        pose_rot(rig, "upperArm" + side, [(V(0, 0, 1), 10 * sg), (V(1, 0, 0), -20)])   # noqa: F821
-        bend(rig, "forearm" + side, V(1, 0, 0), -45)                        # noqa: F821
-    bend(rig, "spine", V(1, 0, 0), 12); bend(rig, "head", V(1, 0, 0), 14)   # noqa: F821
-    bpy.context.view_layer.update()                                         # noqa: F821
-
-
-def _pts(objs):
-    dg = bpy.context.evaluated_depsgraph_get(); out = []                    # noqa: F821
-    for o in objs:
-        ev = o.evaluated_get(dg); me = ev.to_mesh()
-        out += [to_design(o.matrix_world @ v.co) for v in me.vertices]     # noqa: F821
-        ev.to_mesh_clear()
+def SA_EXTRA_BONES(FINGER_BONES):
+    out = {ch: list(FINGER_BONES) for ch in ALL_CHARS}
+    out["saul"] = FINGER_BONES + ["letters", "bread", "basket", "ropeTop"] + [f"rope{i + 1}" for i in range(ROPE_SEG)]
+    out["judas"] = FINGER_BONES + ["bread"]
+    out["ananias"] = FINGER_BONES + ["jug"]
+    out["tallguard"] = FINGER_BONES + ["lantern"]
     return out
 
 
-def _stand_box(name, c, size, rgb=(0.72, 0.66, 0.60)):
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=to_bl(V(*c)))       # noqa: F821
-    o = bpy.context.active_object; o.name = name; o.scale = (size[0], size[2], size[1])
-    m = bpy.data.materials.new(name + "_m"); m.use_nodes = True             # noqa: F821
-    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = rgb + (1,)
-    o.data.materials.append(m)
-    return o
+def design_doc(final=True):
+    dg = dg_design()
+    z = json.load(open(os.path.join(ROOT, "assets/zacchaeus/design.json")))
+    out = json.load(open(NT_DESIGN_JSON)) if os.path.exists(NT_DESIGN_JSON) else {}
+    out.update({
+        "version": 1, "generatedBy": "pipeline/sa_characters.py design (characters, palette, faceDecals, sheet, lines); "
+                                     "the \"set\" key is written by pipeline/sa_damascus.py",
+        "artHeightUnits": 1.227, "lines": z["lines"], "units": dg["units"],
+        "restPose": {"armDegBelowHorizontal": 45.0, "facing": "+Z", "body": "David & Goliath's David (pipeline/dg_build.py), "
+                     "scaled by characters.<id>.k"},
+        "modelling": {"trisMax": {ch: TRIS_MAX for ch in ALL_CHARS}, "method": dg["modelling"]["method"]},
+        "characters": {ch: char_entry(ch, dg, final) for ch in ALL_CHARS},
+        "palette": {ch: PALETTE[ch] for ch in ALL_CHARS},
+        "faceDecals": {ch: {"rectLocal": rect_of(ch) if final else [-0.0175, 0.2425, 0.0175, 0.2775], "px": 512,
+                            "files": {e: f"docs/{SID}/design/faces/{ch}_{e}.png" for e in EXPRESSIONS[ch]},
+                            "clipExpression": CLIP_EXPRESSION[ch], "default": DEFAULT_EXPR[ch]} for ch in ALL_CHARS},
+        "props": {"saul": {p: {"bone": p, "mesh": f"saul_{p}", "hiddenByDefault": True} for p in
+                           ("letters", "bread", "basket")},
+                  "ananias": {"jug": {"bone": "jug", "mesh": "ananias_jug", "hiddenByDefault": True}},
+                  "judas": {"bread": {"bone": "bread", "mesh": "judas_bread", "hiddenByDefault": True}},
+                  "tallguard": {"lantern": {"bone": "lantern", "mesh": "tallguard_lantern", "hiddenByDefault": True}},
+                  "note": "saul/basket also carries the four rope segments (bones rope1..4 under basket, meshes "
+                          "saul_rope1..4); printed props take one texel of the set's printed region (set.propAnchors)"},
+    })
+    sheet = json.loads(json.dumps(z["sheet"]))
+    sheet["title"].update(SA_TITLE)
+    sheet["footer"]["lines"] = ["四个黑方块要完整拍进画面 · 不要涂到黑方块上", "使徒行传 9 · Acts 9"]
+    out["sheet"] = sheet
+    return out
 
 
-def mode_posetest():
-    imgs = preview_setup()                                                  # noqa: F821
-    cam = camera()                                                          # noqa: F821
-    present = [ch for ch in CHARS + EXTRAS if bpy.data.objects.get(f"{ch}_rig")]   # noqa: F821
-    try:
-        rj = json.load(open(os.path.join(MODEL, "regions_characters.json")))
-        for ch in present:
-            src = rj["characters"].get(ch) or rj.get("offSheet", {}).get(ch)
-            C_LID_CLOSED[ch] = src["blink"]["closed"]                       # noqa: F821
-    except Exception:                                                       # noqa: BLE001
-        pass
-    out = {}
-    for ch in present:
-        rig = bpy.data.objects[f"{ch}_rig"]                                 # noqa: F821
-        show([ch])                                                          # noqa: F821
-        Hh, hy0, Hd = char_frame(ch)                                        # noqa: F821
-        for var in ("a", "b"):
-            pose_test(rig, ch, var)
-            sc().render.resolution_x, sc().render.resolution_y = 640, 960  # noqa: F821
-            turntable(cam, Vector((rig.location.x, 0, rig.location.z + Hh * 0.5)), 20 if var == "a" else 70,
-                      Hh * 3.1, Hh * 0.18, 60)                              # noqa: F821
-            render(os.path.join(WORK, f"pose_{ch}_{var}.png"))              # noqa: F821
-        sc().render.resolution_x, sc().render.resolution_y = 540, 540      # noqa: F821
-        pose_test(rig, ch, "b")
-        turntable(cam, Vector((rig.location.x, 0, rig.location.z + hy0)), 25, Hd * 4.2, Hd * 0.1, 60)   # noqa: F821
-        render(os.path.join(WORK, f"pose_{ch}_closed.png"))                 # noqa: F821
-        pose_test(rig, ch, "none")
-    sc().render.resolution_x, sc().render.resolution_y = 960, 720          # noqa: F821
-    # ---- props shown in the hand
-    for ch, nm in (("saul", "letters"), ("saul", "bread"), ("ananias", "jug"), ("tallguard", "lantern"),
-                   ("judas", "bread")):
-        if ch not in present:
+def mode_design():
+    out = design_doc(True)
+    for ch in EXTRAS:                                 # not on the sheet: no sheet place, own paint texture
+        e = out["characters"][ch]
+        e.pop("sheetX", None); e.pop("sheetY", None)
+        e["paint"] = "extras_paint.png"
+        e["paintNote"] = "built at %s of extras_paint.png (art-rect UV space); pipeline/sa_characters.py extras" % (SLOT[ch],)
+    if os.path.exists(NT_DESIGN_JSON):                # merge with a concurrent writer of the "set" key
+        cur = json.load(open(NT_DESIGN_JSON))
+        if "set" in cur:
+            out["set"] = cur["set"]
+    os.makedirs(NT_ASSETS, exist_ok=True)
+    json.dump(out, open(NT_DESIGN_JSON, "w"), ensure_ascii=False, indent=1)
+    print("design.json:", {ch: (out["characters"][ch]["height"], SLOT[ch]) for ch in ALL_CHARS})
+
+
+# =============================================================================================== face decals (PIL)
+# nt's 2026-12-02 phone-size style (LESSONS L59: every stroke >= 14 px, every shape >= 24 px at 512 px), as the furnace
+# pack draws it, with this pack's expressions. All eight are men: no lashes, no lip colour.
+SA_BROW = {"saul": (40, 26, 20, 255), "ananias": (150, 148, 140, 255), "barnabas": (30, 24, 20, 255),
+           "judas": (84, 54, 34, 255), "priest": (200, 198, 190, 255), "tallguard": (34, 26, 22, 255),
+           "shortguard": (30, 24, 20, 255), "peter": (30, 22, 18, 255)}
+SA_BROW_W = {"ananias": (30, 38), "shortguard": (28, 36), "peter": (26, 34), "saul": (26, 34), "tallguard": (16, 20)}
+SA_IRIS = {"saul": (70, 44, 26), "ananias": (84, 60, 40), "barnabas": (62, 40, 24), "judas": (80, 54, 32),
+           "priest": (78, 62, 48), "tallguard": (66, 44, 28), "shortguard": (62, 40, 24), "peter": (66, 46, 30)}
+# expression -> eye mode, brow lift (px, - = up), brow tilt (+ = inner ends down: cross), mouth, cheeks, asym brow
+SA_EXPR = {
+    "kind": ("open", -6, -6, "smile", None, 0), "gentle": ("open", -8, -8, "smile", "rosy", 0),
+    "happy": ("open", -4, 0, "smile", None, 0), "jolly": ("open", -8, 0, "joy", None, 0),
+    "talk": ("open", -4, 0, "talk", None, 0), "angry": ("open", 14, 24, "tight", None, 0),
+    "shout": ("open", 14, 26, "shout", None, 0), "shock": ("wide", -26, 0, "o", None, 0),
+    "look_up": ("up", -18, -6, "small_o", None, 0), "blind": ("closed", -12, -6, "calm", None, 0),
+    "pray": ("closed", -4, -6, "small", None, 0), "see": ("wide", -22, -4, "joy", "joy", 0),
+    "laugh": ("happy", -10, 0, "joy", "joy", 0), "chew": ("happy", -6, 0, "chew", "joy", 0),
+    "whisper": ("open", -12, -4, "small_o", None, 0), "fright": ("wide", -30, -8, "zigzag", None, 0),
+    "gulp": ("squeeze", 4, 6, "puffed", "puff", 0), "brave": ("open", 4, 10, "firm", None, 0),
+    "joy": ("happy", -10, 0, "joy", "joy", 0), "amazed": ("wide", -22, 0, "o", None, 0),
+    "grave": ("open", 2, 4, "line", None, 0), "puff": ("open", -6, -6, "pant", "puff", 0),
+    "puzzled": ("open", 2, 6, "side", None, 1), "sleepy": ("half", 2, -4, "smile", None, 0),
+    "asleep": ("closed", 4, -2, "small_o", None, 0), "afraid": ("wide", -24, -10, "wobbly", None, 0),
+}
+
+
+def draw_face(ch, ex, path):
+    from PIL import Image, ImageDraw, ImageFilter, ImageChops
+    S = 4; W = 512 * S
+    im = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    ink = (44, 30, 22, 255)
+    brow_col = SA_BROW[ch]; iris = SA_IRIS[ch]
+    mode, lift, tilt, mouth, cheeks, asym = SA_EXPR[ex]
+
+    def P(x, y): return (x * S, y * S)
+
+    def layer():
+        return Image.new("RGBA", (W, W), (0, 0, 0, 0))
+
+    def line(d, pts, w, col=ink):
+        pts = [P(*p) for p in pts]
+        d.line(pts, fill=col, width=int(w * S), joint="curve")
+        for p in (pts[0], pts[-1]):
+            r = w * S / 2; d.ellipse((p[0] - r, p[1] - r, p[0] + r, p[1] + r), fill=col)
+
+    def taper(d, pts, w0, w1, col=ink):
+        acc = []
+        for a, b in zip(pts, pts[1:]):
+            n = max(2, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 1.5))
+            for i in range(n):
+                t = i / n; acc.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+        acc.append(pts[-1])
+        for i, (x, y) in enumerate(acc):
+            r = (w0 + (w1 - w0) * i / max(1, len(acc) - 1)) * S / 2
+            d.ellipse((x * S - r, y * S - r, x * S + r, y * S + r), fill=col)
+
+    def arc_pts(cx, cy, rx, ry, a0, a1, n=32):
+        return [(cx + rx * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cy + ry * math.sin(math.radians(a0 + (a1 - a0) * i / n)))
+                for i in range(n + 1)]
+
+    d = ImageDraw.Draw(im)
+    if cheeks:                                       # rosy (Ananias), joy, puffing red
+        blush = layer(); bd = ImageDraw.Draw(blush)
+        col = {"joy": (236, 112, 104, 120), "rosy": (236, 120, 110, 110), "puff": (226, 70, 60, 150)}[cheeks]
+        if ch == "ananias" and cheeks != "puff":
+            col = (236, 110, 100, 140)
+        grow = 12 if cheeks == "puff" else 0
+        for ex_ in (EYE_L, EYE_R):
+            bd.ellipse((*P(ex_ - 54 - grow, EYE_Y + 76 - grow), *P(ex_ + 54 + grow, EYE_Y + 122 + grow)), fill=col)
+        im.alpha_composite(blush.filter(ImageFilter.GaussianBlur(9 * S)))
+    elif ch == "ananias":
+        blush = layer(); bd = ImageDraw.Draw(blush)
+        for ex_ in (EYE_L, EYE_R):
+            bd.ellipse((*P(ex_ - 50, EYE_Y + 80), *P(ex_ + 50, EYE_Y + 120)), fill=(236, 120, 110, 95))
+        im.alpha_composite(blush.filter(ImageFilter.GaussianBlur(9 * S)))
+    d = ImageDraw.Draw(im)
+    for ex_, sx in ((EYE_L, 1), (EYE_R, -1)):
+        rx, ry = 66, (60 if mode == "wide" else 52)
+        cy = EYE_Y
+        if mode in ("open", "wide", "up", "half"):
+            eye = layer(); ed = ImageDraw.Draw(eye)
+            pts = []
+            for i in range(72):
+                a = 2 * math.pi * i / 72
+                c, s = math.cos(a), math.sin(a)
+                yy = ry * (s if s < 0 else 0.86 * s)
+                pts.append(P(ex_ + rx * math.copysign(abs(c) ** 0.85, c), cy + yy))
+            ed.polygon(pts, fill=(255, 255, 255, 255))
+            mask = eye.split()[3]
+            ir = 46 if mode != "wide" else 40           # large dark iris (L59 rule kept)
+            dy = {"up": -20, "half": 10}.get(mode, 4); ix = ex_ - sx * 3
+            irl = layer(); idr = ImageDraw.Draw(irl)
+            dark = tuple(int(v * 0.55) for v in iris)
+            idr.ellipse((*P(ix - ir, cy + dy - ir), *P(ix + ir, cy + dy + ir)), fill=(*dark, 255))
+            idr.ellipse((*P(ix - ir * 0.84, cy + dy - ir * 0.84), *P(ix + ir * 0.84, cy + dy + ir * 0.84)), fill=(*iris, 255))
+            lite = tuple(min(255, int(v * 1.35 + 30)) for v in iris)
+            idr.chord((*P(ix - ir * 0.7, cy + dy - ir * 0.2), *P(ix + ir * 0.7, cy + dy + ir * 0.8)), 0, 180, fill=(*lite, 255))
+            pr = ir * 0.48
+            idr.ellipse((*P(ix - pr, cy + dy - pr), *P(ix + pr, cy + dy + pr)), fill=(20, 14, 12, 255))
+            h1 = ir * (0.40 if ex in ("see", "whisper") else 0.34); hx, hy = ix + 0.36 * ir, cy + dy - 0.40 * ir
+            idr.ellipse((*P(hx - h1, hy - h1), *P(hx + h1, hy + h1)), fill=(255, 255, 255, 255))
+            h2 = ir * 0.15; hx, hy = ix - 0.40 * ir, cy + dy + 0.38 * ir
+            idr.ellipse((*P(hx - h2, hy - h2), *P(hx + h2, hy + h2)), fill=(255, 255, 255, 235))
+            eye.alpha_composite(Image.composite(irl, layer(), ImageChops.multiply(mask, irl.split()[3])))
+            if mode == "half":                                    # sleepy: heavy lids to the middle
+                lid = layer(); ld = ImageDraw.Draw(lid)
+                ld.rectangle((*P(ex_ - rx - 4, cy - ry - 4), *P(ex_ + rx + 4, cy + 2)), fill=(0, 0, 0, 255))
+                eye = Image.composite(layer(), eye, lid.split()[3])
+            im.alpha_composite(eye)
+            d = ImageDraw.Draw(im)
+            lid_y = cy + 2 if mode == "half" else cy
+            top = [(ex_ + rx * math.cos(math.radians(a)), lid_y + (ry if mode != "half" else ry * 0.1) * math.sin(math.radians(a)) - 2)
+                   for a in range(190, 351, 8)]
+            if mode == "half":
+                top = [(x, lid_y + 2 + 6 * math.sin(math.pi * i / (len(top) - 1))) for i, (x, _) in enumerate(top)]
+            if sx < 0:
+                top = top[::-1]
+            taper(d, top, 12, 22)
+            ox, oy = top[-1]
+            taper(d, [(ox, oy), (ox + sx * 14, oy - 9)], 18, 8)
+            low = [(ex_ + sx * rx * math.cos(math.radians(a)), cy + ry * 0.86 * math.sin(math.radians(a)) + 1) for a in range(60, 12, -8)]
+            taper(d, low, 4, 7, (110, 70, 52, 200))
+        elif mode == "happy":
+            pts = arc_pts(ex_, cy + 22, rx * 0.88, ry * 1.05, 200, 340)
+            taper(d, pts if sx > 0 else pts[::-1], 16, 20)
+        elif mode == "closed":                                    # calm closed lids (blind, praying, asleep): a soft
+            pts = arc_pts(ex_, cy - 6, rx * 0.86, ry * 0.62, 20, 160)   # downward curve, lashes at the outer end
+            taper(d, pts if sx < 0 else pts[::-1], 16, 22)
+            ox, oy = (pts[0] if sx > 0 else pts[-1])
+            taper(d, [(ox, oy), (ox + sx * 14, oy + 6)], 14, 8)
+        elif mode == "squeeze":                                   # gulp: eyes squeezed shut, > <
+            a = (ex_ - sx * 40, cy - 26); b = (ex_ + sx * 30, cy + 2); c = (ex_ - sx * 40, cy + 30)
+            taper(d, [a, b], 16, 22); taper(d, [b, c], 22, 16)
+    bw = SA_BROW_W.get(ch, (22, 28))
+    for ex_, sx in ((EYE_L, 1), (EYE_R, -1)):
+        up = -14 if (asym and sx > 0) else 0
+        pts = [(ex_ - sx * 58, BROW_Y + lift + up + 16 + tilt), (ex_ - sx * 18, BROW_Y + lift + up - 2 + tilt * 0.4),
+               (ex_ + sx * 30, BROW_Y + lift + up - 4), (ex_ + sx * 62, BROW_Y + lift + up + 10 - tilt * 0.5)]
+        if ch == "ananias":                                     # bushy grey brows: a second, lighter lock under
+            taper(d, [(x, y + 8) for x, y in pts], bw[1] - 6, bw[0] - 6, (186, 184, 176, 255))
+        taper(d, pts, bw[1], bw[0], brow_col)
+    sh = layer(); sd = ImageDraw.Draw(sh)
+    sd.ellipse((*P(232, 300), *P(280, 336)), fill=(150, 80, 60, 70))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7 * S)))
+    d = ImageDraw.Draw(im)
+    line(d, arc_pts(256, 316, 18, 10, 20, 160, 12), 7, (150, 92, 70, 190))
+    if ch == "tallguard":                                       # his thin moustache (drawn: too thin for a 3D part)
+        for sx in (1, -1):
+            taper(d, [(256 + sx * 8, 352), (256 + sx * 40, 356), (256 + sx * 70, 346), (256 + sx * 84, 332)], 16, 8,
+                  (34, 26, 22, 255))
+    mx, my = 256, MOUTH_Y
+    mouth_dark, tongue = (112, 34, 30, 255), (222, 108, 100, 255)
+    teeth = (250, 246, 240, 255)
+    if mouth == "talk":
+        d.ellipse((*P(mx - 50, my - 24), *P(mx + 50, my + 34)), fill=mouth_dark, outline=ink, width=9 * S)
+        d.ellipse((*P(mx - 30, my + 8), *P(mx + 30, my + 28)), fill=tongue)
+        d.rectangle((*P(mx - 30, my - 18), *P(mx + 30, my - 8)), fill=teeth)
+    elif mouth in ("o", "small_o", "pant"):
+        r = {"o": 34, "small_o": 22, "pant": 30}[mouth]
+        d.ellipse((*P(mx - r * 0.82, my - r), *P(mx + r * 0.82, my + r)), fill=mouth_dark, outline=ink, width=9 * S)
+        if mouth != "small_o":
+            d.ellipse((*P(mx - r * 0.45, my + r * 0.2), *P(mx + r * 0.45, my + r * 0.75)), fill=tongue)
+    elif mouth == "shout":                                      # "March!": a wide open square mouth, top teeth
+        d.rounded_rectangle((*P(mx - 62, my - 30), *P(mx + 62, my + 40)), radius=18 * S, fill=mouth_dark, outline=ink,
+                            width=9 * S)
+        d.rectangle((*P(mx - 46, my - 22), *P(mx + 46, my - 8)), fill=teeth)
+        d.ellipse((*P(mx - 32, my + 14), *P(mx + 32, my + 34)), fill=tongue)
+    elif mouth == "joy":
+        wd, hh = 74, 54
+        d.chord((*P(mx - wd, my - hh), *P(mx + wd, my + hh)), 0, 180, fill=mouth_dark, outline=ink, width=9 * S)
+        d.chord((*P(mx - wd * 0.55, my + hh * 0.25), *P(mx + wd * 0.55, my + hh * 0.95)), 0, 180, fill=tongue)
+        d.rectangle((*P(mx - wd * 0.86, my - 4), *P(mx + wd * 0.86, my + 9)), fill=teeth)
+        line(d, [(mx - wd, my), (mx + wd, my)], 9, ink)
+    elif mouth == "tight":                                      # angry: a thick tight line, corners down
+        taper(d, [(mx - 56, my + 18), (mx - 30, my + 6), (mx, my + 4), (mx + 30, my + 6), (mx + 56, my + 18)], 16, 16)
+    elif mouth == "line":                                       # grave: straight, calm
+        taper(d, [(mx - 46, my + 6), (mx, my + 4), (mx + 46, my + 6)], 15, 15)
+    elif mouth == "frown":
+        pts = arc_pts(mx, my + 34, 56, 30, 205, 335)
+        taper(d, pts[:len(pts) // 2 + 1], 14, 22); taper(d, pts[len(pts) // 2:], 22, 14)
+    elif mouth == "firm":
+        pts = arc_pts(mx, my - 22, 48, 24, 30, 150)
+        taper(d, pts[:len(pts) // 2 + 1], 14, 20); taper(d, pts[len(pts) // 2:], 20, 14)
+    elif mouth in ("calm", "small"):                            # blind / pray: a small peaceful closed smile
+        wdt = 44 if mouth == "calm" else 34
+        pts = arc_pts(mx, my - 16, wdt, 18, 30, 150)
+        taper(d, pts[:len(pts) // 2 + 1], 14, 18); taper(d, pts[len(pts) // 2:], 18, 14)
+    elif mouth == "chew":                                       # chewing: a wavy closed smile
+        taper(d, [(mx - 60, my - 4), (mx - 30, my + 10), (mx, my + 2), (mx + 30, my + 12), (mx + 60, my - 4)], 15, 15)
+    elif mouth == "puffed":                                     # gulp: cheeks full, lips pressed
+        taper(d, [(mx - 26, my + 4), (mx, my + 10), (mx + 26, my + 4)], 16, 16)
+    elif mouth == "zigzag":                                     # fright: a wobbly zigzag
+        taper(d, [(mx - 62, my + 10), (mx - 40, my - 6), (mx - 18, my + 12), (mx + 4, my - 6), (mx + 24, my + 12),
+                  (mx + 44, my - 6), (mx + 62, my + 10)], 14, 14)
+    elif mouth == "wobbly":                                     # afraid: small and wavy
+        taper(d, [(mx - 40, my + 8), (mx - 20, my - 2), (mx, my + 8), (mx + 20, my - 2), (mx + 40, my + 8)], 14, 14)
+    elif mouth == "side":                                       # puzzled: pushed to one side
+        taper(d, [(mx - 20, my + 10), (mx + 18, my + 6), (mx + 50, my - 8)], 15, 18)
+    else:   # smile
+        wdt = 74 if ex in ("happy",) else 64
+        pts = arc_pts(mx, my - 30, wdt, 36, 22, 158)
+        taper(d, pts[:len(pts) // 2 + 1], 14, 22); taper(d, pts[len(pts) // 2:], 22, 14)
+    im = im.resize((512, 512), Image.LANCZOS)
+    im.save(path)
+
+
+def mode_faces():
+    os.makedirs(FACE_DIR, exist_ok=True)
+    from PIL import Image
+    tiles = []
+    for ch in ALL_CHARS:
+        for ex in EXPRESSIONS[ch]:
+            p = os.path.join(FACE_DIR, f"{ch}_{ex}.png"); draw_face(ch, ex, p); tiles.append(p)
+    Wn = 8; sheet = Image.new("RGBA", (192 * Wn, 192 * ((len(tiles) + Wn - 1) // Wn)), (226, 186, 150, 255))
+    for i, p in enumerate(tiles):
+        sheet.alpha_composite(Image.open(p).resize((192, 192)), ((i % Wn) * 192, (i // Wn) * 192))
+    sheet.convert("RGB").save(os.path.join(FACE_DIR, "overview.png"))
+    faces = {"_doc": "Face decal per clip (docs/saul/CONTRACT.md §4; pipeline/sa_characters.py SA_CLIP_EXPRESSION, "
+                     "written by `faces`). Read by tools/story/pack.py. StorySetup loads docs/saul/design/faces/<cast id>_<face>.png."}
+    for ch in ALL_CHARS:
+        faces[ch] = {"default": DEFAULT_EXPR[ch], "clips": CLIP_EXPRESSION[ch]}
+    json.dump(faces, open(os.path.join(NT_ASSETS, "faces.json"), "w"), ensure_ascii=False, indent=1)
+    print("faces:", len(tiles))
+
+
+# =============================================================================================== extras + previews (python3)
+def mode_extras_compose():
+    """the extras' build -> model/<id>.glb and extras_paint.png (their ID render painted in their palette, a soft crayon
+    grain, colours bled outward so silhouette samples never reach the background)"""
+    import numpy as np
+    from PIL import Image
+    ew = os.path.join(SA_WORK_ROOT, "chars", "extras"); em = os.path.join(SA_WORK_ROOT, "chars", "extras_model")
+    src = json.load(open(os.path.join(ew, "id_2x.json")))
+    shutil.copy(os.path.join(ew, "id_2x.png"), os.path.join(em, "id_characters_2x.png"))
+    json.dump({"size": src["size"], "ids": src["ids"]}, open(os.path.join(em, "id_characters_2x.json"), "w"), indent=1)
+    a = np.asarray(Image.open(os.path.join(ew, "id_2x.png")).convert("RGBA")).astype(int)
+    kk = np.rint((a[..., 0] - 16) / 16) + 15 * np.rint((a[..., 1] - 16) / 16) + 225 * np.rint((a[..., 2] - 64) / 64)
+    kk = np.where(a[..., 3] > 127, kk, 0).astype(int)
+    h, w = kk.shape
+    out = np.zeros((h, w, 3), np.float32); got = kk > 0
+    for e in src["ids"]:
+        hx = SA_PALETTE[e["char"]].get(e["region"], "#cccccc").lstrip("#")
+        out[kk == e["id"]] = [int(hx[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    rng = np.random.default_rng(5)
+    n = rng.random((h, w)).astype(np.float32)
+    n = sum(np.roll(n, s, axis=1) for s in range(-4, 5)) / 9.0
+    out *= (1.0 - 0.06 * (n - 0.5))[..., None]
+    for _ in range(24):
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            sm = np.roll(got, (dy, dx), (0, 1)); sv = np.roll(out, (dy, dx), (0, 1))
+            take = sm & ~got
+            out[take] = sv[take]; got |= take
+    out[~got] = [0.94, 0.90, 0.82]
+    im = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).resize((1000, 1227), Image.BOX)
+    im.save(os.path.join(ROOT, "assets/saul/model/extras_paint.png"))
+    for ch in EXTRAS:
+        shutil.copy(os.path.join(em, f"{ch}.glb"), os.path.join(ROOT, "assets/saul/model", f"{ch}.glb"))
+    print("extras:", ", ".join(f"{ch}.glb" for ch in EXTRAS), "+ extras_paint.png", im.size)
+
+
+def mode_previews():
+    """docs/saul/design/preview_<ch>.png: front, 3/4, side, back (+ head close-up) side by side, 300 px each"""
+    from PIL import Image
+    out = os.path.join(ROOT, "docs", "saul", "design"); os.makedirs(out, exist_ok=True)
+    for ch in ALL_CHARS:
+        wdir = os.path.join(SA_WORK_ROOT, "chars", "extras" if ch in EXTRAS else "")
+        names = [f"prev_{ch}_{y}.png" for y in (0, 35, 90, 180)] + [f"prev_{ch}_head.png"]
+        ims = [Image.open(os.path.join(wdir, n)).convert("RGB").resize((300, 300)) for n in names
+               if os.path.exists(os.path.join(wdir, n))]
+        if not ims:
             continue
-        rig = bpy.data.objects[f"{ch}_rig"]                                 # noqa: F821
-        show([ch])                                                          # noqa: F821
-        for o in rig.children:
-            if o.name == f"{ch}_{nm}":
+        s = Image.new("RGB", (300 * len(ims), 300), (250, 246, 236))
+        for i, m in enumerate(ims):
+            s.paste(m, (300 * i, 0))
+        s.save(os.path.join(out, f"preview_{ch}.png"))
+    print("previews written:", out)
+
+
+# =============================================================================================== exec nt_characters.py
+NT_PATCHES = [   # (old, new, expected count) applied to nt_characters.py's source before it runs here
+    ('TRIS_MAX = 40000\n', 'TRIS_MAX = 40000\nSA_CONSTANTS()\n', 1),
+    ('def bones_david_space(ch, dg):', 'def _nt_bones_david_space(ch, dg):', 1),
+    ('def design_doc(final=True):', 'def _nt_design_doc(final=True):', 1),
+    ('def mode_design():', 'def _nt_mode_design():', 1),
+    ('def draw_face(ch, ex, path):', 'def _nt_draw_face(ch, ex, path):', 1),
+    ('def mode_faces():', 'def _nt_mode_faces():', 1),
+    ('if not IN_BLENDER:\n    if __name__ == "__main__":', 'if not IN_BLENDER:\n    if False:', 1),
+    ('    EXTRA_BONES = {"mary": FINGER_BONES,', '    EXTRA_BONES = SA_EXTRA_BONES(FINGER_BONES); _nt_extra = {"mary": FINGER_BONES,', 1),
+    ('    MIN_DEPTH = 9 ', '    FLAT, FALLBACK = SA_FLAT, SA_FALLBACK\n    MIN_DEPTH = 9 ', 1),
+    ('    NT_BUILDERS.update({"mary": build_mary, "joseph": build_joseph, "shepherd": build_shepherd, "magus": build_magus,\n'
+     '                        "baby": build_baby})', '    NT_BUILDERS.update(SA_BUILDERS())', 1),
+    ('    ONLY = os.environ.get("NT_ONLY")', '    ONLY = os.environ.get("SA_ONLY")', 1),
+    ('"pipeline/nt_characters.py', '"pipeline/sa_characters.py (via nt_characters.py)', None),
+    ('written by pipeline/nt_stable.py', 'written by pipeline/sa_damascus.py', 1),
+    ('The baby is drawn lying (head to -x). gabriel is not "\n                       "printed (fixed paint).',
+     'judas, priest, tallguard, shortguard, peter are not "\n                       "printed (fixed paint, extras_paint.png).', 1),
+    ('David-body characters (pipeline/nt_characters.py via dg_build.py)',
+     'David-body characters (pipeline/sa_characters.py via nt_characters.py and dg_build.py)', 1),
+    ("    ('{\"build\": mode_build, \"uvcheck\": mode_uvcheck, \"verify\": mode_verify}[MODE]()', '', 1),\n]",   # previews
+     "    ('{\"build\": mode_build, \"uvcheck\": mode_uvcheck, \"verify\": mode_verify}[MODE]()', '', 1),\n"   # aim at
+     "    ('tgt = Vector((x, 0, Hh * 0.52))', 'tgt = Vector((x, 0, Hh * 0.52 + info.get(\"sheetY\", 0.0)))', 1),\n]", 1),  # sheetY
+    ('    {"build": mode_build, "uvcheck": mode_uvcheck, "verify": mode_verify}[argv_[0] if argv_ else "build"]()',
+     '    SA_BEFORE_DISPATCH()\n    {"build": mode_build, "uvcheck": mode_uvcheck, "verify": mode_verify}[argv_[0] if argv_ else "build"]()', 1),
+]
+
+
+def patched_nt_source():
+    src = open(NT_PATH, encoding="utf-8").read()
+    for old, new, n in NT_PATCHES:
+        got = src.count(old)
+        assert got and (n is None or got == n), f"nt_characters.py changed: {old[:70]!r} found {got}x (expected {n})"
+        src = src.replace(old, new)
+    return src
+
+
+# ----------------------------------------------------------------------------------------------- Blender: builders
+# (defined before the exec; they call nt_characters.py / dg_build.py helpers, which exist by the time they run)
+_LIMBS = {"armL": "skin", "armR": "skin", "earL": "skin", "earR": "skin", "legL": "skin", "legR": "skin"}
+
+
+def _sand(reg):
+    return {"sandalL": reg, "sandalR": reg, "sandalStrapsL": reg, "sandalStrapsR": reg}
+
+
+SA_FLAT = {
+    "saul": dict(_LIMBS, **_sand("belt"), belt="belt", hair="hair", tassels="cloak", letters="skin", bread="belt",
+                 basket="belt", rope1="belt", rope2="belt", rope3="belt", rope4="belt", pouch="belt"),
+    "ananias": dict(_LIMBS, **_sand("cap"), cap="cap", belt="cap", beltEnds="cap", jug="cap", hair="beard"),
+    "barnabas": dict(_LIMBS, **_sand("hair"), sash="sash", sashEnds="sash", mantle="mantle", hair="hair"),
+    "judas": dict(_LIMBS, **_sand("apron"), headcloth="headcloth", band="band", apron="apron", apronEnd="apron",
+                  bread="bread"),
+    "priest": dict(_LIMBS, **_sand("gold"), hemTrim="gold", sash="gold", turban="turban", turbanBand="gold", hair="hair"),
+    "tallguard": dict(_LIMBS, **_sand("sash"), sash="sash", sashEnds="sash", cap="cap", lantern="lantern", hair="hair"),
+    "shortguard": dict(_LIMBS, **_sand("sash"), sash="sash", sashEnds="sash", cap="cap", hair="hair"),
+    "peter": dict(_LIMBS, **_sand("waist"), waist="waist", waistEnds="waist", band="headcloth", bandTails="headcloth", vest="vest",
+                  hair="hair"),
+}
+SA_FALLBACK = {("saul", "belt"): "robe", ("saul", "hair"): "cloak", ("ananias", "cap"): "robe",
+               ("ananias", "beard"): "shawl", ("barnabas", "sash"): "robe", ("barnabas", "hair"): "robe",
+               ("judas", "band"): "headcloth", ("judas", "apron"): "tunic", ("priest", "gold"): "overrobe",
+               ("priest", "hair"): "robe", ("tallguard", "sash"): "tunic", ("shortguard", "sash"): "tunic",
+               ("peter", "waist"): "tunic", ("peter", "headcloth"): "tunic", ("tallguard", "cap"): "tunic",
+               ("shortguard", "cap"): "tunic"}
+
+
+def sa_sandals(C, reg):
+    """David's sandals (soles + ankle strap + instep strap) in a given region (pl_characters.pl_sandals)"""
+    for s in "LR":
+        sd = 1 if s == "L" else -1
+        cg = Cage(); ws = C.w([("foot" + s, None), ("toe" + s, None), ("shin" + s, 0.006)])
+        bot = [leg_point_full(C, s, 0.0014, a) for a in [math.pi / 2 - 2 * math.pi * u for u in front_dense(12, 0.35)]]
+        cen = sum(bot, V()) / len(bot)
+        rr = []
+        for scl, y in ((0.78, 0.0000), (1.07, 0.0001), (1.09, 0.0010), (1.07, 0.0019), (0.80, 0.0021)):
+            rr.append(cg.ring([V(cen.x + (p.x - cen.x) * scl, y, cen.z + (p.z - cen.z) * scl) for p in bot], ws))
+        for a, b in zip(rr, rr[1:]):
+            cg.bridge(a, b, reg, 0)
+        cg.grid_cap(rr[0], ws, reg, 0); cg.grid_cap(rr[-1], ws, reg, 0)
+        C.add("sandal" + s, cg)
+        cg = Cage()
+        ank = [leg_point_full(C, s, 0.0175, 2 * math.pi * j / 24, 0.0004) for j in range(24)]
+        ac = sum(ank, V()) / len(ank)
+        band_loop(cg, ank, [(p - ac).normalized() for p in ank], [V(0, 1, 0)] * len(ank), 0.0011, 0.0006, ws, reg, 1)
+        loop = instep_loop(C, s, 0.45, 0.0005)
+        lc = sum(loop, V()) / len(loop)
+        nr = [(p - lc).normalized() for p in loop]
+        ax = rot_about(V(0, 0, 1), V(0, 1, 0), math.radians(6.0) * sd)
+        band_loop(cg, loop, nr, [ax] * len(loop), 0.0012, 0.0006, ws, reg, 1)
+        C.add("sandalStraps" + s, cg, subdiv=0)
+
+
+def sa_hair_band(C, name, reg, u0, u1, rim, top, thick, NU=28, NV=7, curls=0.0):
+    """an open band of hair round the sides and back of the head (pl_characters.pl_hair_band) + optional curl bumps"""
+    Hd = C.head; L = C.headL
+    cg = Cage(); wfn = C.w(["head"])
+    Hc = V(0, 0.270, L["zc"] - 0.001)
+    idx = []
+    for j in range(NV + 1):
+        t = j / NV; row = []
+        for i in range(NU + 1):
+            s = i / NU; u = lerp(u0, u1, s)
+            y = lerp(rim(u), top(u), t)
+            p = Hd.at(u % 1.0, min(y, L["top"] - 0.0002))
+            env = (math.sin(math.pi * t) ** 0.5) * (math.sin(math.pi * s) ** 0.30)
+            n = (p - Hc).normalized()
+            row.append(cg.add(p + n * (thick(u, y) * env - 0.0006 * (1 - env)), wfn))
+        idx.append(row)
+    for j in range(NV):
+        for i in range(NU):
+            cg.face((idx[j][i], idx[j][i + 1], idx[j + 1][i + 1], idx[j + 1][i]), reg, 0)
+    post = None
+    if curls:
+        def post(pts, nrm):
+            out = []
+            for p, n in zip(pts, nrm):
+                a = math.atan2(p.x, p.z - L["zc"])
+                g = math.cos(9 * a) * math.cos(2 * math.pi * p.y / 0.0050)
+                out.append(p + n * curls * max(0.0, g))
+            return out
+    C.add(name, cg, post=post)
+
+
+def sa_curly_beard(C, reg, length, thick_c, thick_s, amp=0.0008, period=0.0042):
+    """nt's beard_shell + round curls (the king's lock rows, gentler): Ananias, Barnabas, Peter, the short guard"""
+    beard_shell(C, "beard", reg, length=length, thick_c=thick_c, thick_s=thick_s)
+    pt = C.parts[-2] if C.parts[-1]["name"].endswith("Moustache") else C.parts[-1]
+    f0 = pt.get("post"); chin = C.headL["chin"]
+
+    def curls(pts, nrm):
+        pts = f0(pts, nrm) if f0 else pts
+        out = []
+        for p, n in zip(pts, nrm):
+            g = math.cos(2 * math.pi * (p.y - chin) / period) * math.cos(2 * math.pi * p.x / period)
+            out.append(p + n * amp * max(0.0, g) * smoothstep(chin + 0.006, chin - 0.002, p.y))
+        return out
+    pt["post"] = curls
+
+
+def sa_open_coat(C, name, reg, R, hem, open_ang=math.radians(31.5), off=0.0032, skirt_amount=0.50, shin=0.0,
+                 fold_amp=0.0011, n_folds=9):
+    """a sleeveless open coat over a garment (pl_characters.pl_open_coat: Paul's travel cloak): the garment's rows
+    pushed out, open arm holes, the front cut open, a rolled hem, thickness, folds below the waist"""
+    rows = [(y, hw + off, zf + off, zb - off) for y, hw, zf, zb in R if hem - 1e-6 <= y <= 0.2287 + 1e-6]
+    if rows[-1][0] > hem + 1e-6:
+        hw, zf, zb = table(R, hem)
+        rows.append((hem, hw + off, zf + off, zb - off))
+    ys = [0.2287, 0.2275, 0.2262] + [0.2262 - (0.2262 - 0.2040) * i / 4 for i in range(1, 5)]
+    nn = max(6, int((0.2040 - hem) / 0.006))
+    ys += [0.2040 - (0.2040 - hem) * i / nn for i in range(1, nn + 1)]
+    TT = resample_rows(rows, [y for y in ys if y <= rows[0][0] + 1e-9])
+    wt0 = C.w(["hips", "spine", "chest", ("neck", 0.008), ("shoulderL", 0.012), ("shoulderR", 0.012)])
+    sk = skirt_fn(C, hem, skirt_amount, shin)
+    cg = torso_shell(C, TT, 40, (0.2040, 0.2262), math.radians(36), {}, lambda p: sk(wt0(p), p), reg, e=2.5,
+                     lip_top=None, lip_bot=(0.96, 0.0002, 0.0035), direct=True)
+    s0 = se(math.sin(open_ang), 2.5)
+
+    def cull(p):
+        hw, zf, zb = table(TT, min(max(p.y, TT[-1][0]), TT[0][0]))
+        return p.z - (zf + zb) / 2 > 0.0 and abs(p.x) < s0 * hw
+
+    def folds(pts, nrm):
+        out = []
+        for p, n in zip(pts, nrm):
+            q = p.copy()
+            if p.y < 0.17:
+                a = math.atan2(p.x, p.z + 0.0005)
+                amp = fold_amp * smoothstep(0.17, hem + 0.02, max(p.y, hem + 0.002))
+                q += V(p.x, 0, p.z + 0.0005).normalized() * amp * math.cos(n_folds * a + 1.1)
+            out.append(q)
+        return out
+    C.add(name, cg, post=folds, cull=cull, solidify=0.0010, subdiv=0)
+    return TT
+
+
+def sa_blob(cg, c, rx, ry, rz, wfn, reg, pc=0, NU=12, NV=7):
+    rings = []
+    for j in range(1, NV):
+        th = math.pi * j / NV
+        rings.append(cg.ring([c + V(rx * math.sin(th) * math.cos(2 * math.pi * i / NU), ry * math.cos(th),
+                                    rz * math.sin(th) * math.sin(2 * math.pi * i / NU)) for i in range(NU)], wfn))
+    for a, b in zip(rings, rings[1:]):
+        cg.bridge(b, a, reg, pc)
+    cg.fan(rings[0], c + V(0, ry, 0), wfn, reg, pc)
+    cg.fan(list(reversed(rings[-1])), c + V(0, -ry, 0), wfn, reg, pc)
+
+
+def sa_sash_end(C, rows, y_top, x0, length, half_w=0.0050, name="sashEnd", reg="sash"):
+    """ONE broad hanging sash / apron end on the garment's front (fu_characters.sash_end, no fringe)"""
+    cg = Cage(); wb = C.w(["hips", "spine"])
+    sk = skirt_fn(C, rows[-1][0], 0.45, 0.0)
+    pp, nn = [], []
+    for i in range(6):
+        y = y_top - length * i / 5; x = x0 + 0.0010 * i
+        a = math.asin(max(-1.0, min(1.0, x / (table(rows, max(y, rows[-1][0]))[0] + 0.004))))
+        p = shell_point(rows, max(y, rows[-1][0]), a, 0.0024 + 0.0003 * i)
+        p = V(p.x, y, p.z)
+        if getattr(C, "fold", None):
+            p = p + C.fold(p) * 0.5
+        pp.append(p); nn.append((p - V(0, y, 0)).normalized())
+    strip(cg, pp, nn, [half_w * (1.0 + 0.06 * i) for i in range(6)], 0.0009, lambda p: sk(wb(p), p), reg, 1)
+    C.add(name, cg)
+
+
+def sa_head_tails(C, reg, name, y_band, n_off, length=0.026, half_w=0.0020, spread=0.0034):
+    """two short tails hanging from the back of a headband (fu_characters.head_tails)"""
+    Hd = C.head; L = C.headL
+    cg = Cage(); wn = C.w(["head", ("neck", 0.010)])
+    for sx in (-1, 1):
+        u = 0.5 + sx * 0.015
+        p0 = Hd.at(u, y_band); n0 = (p0 - V(0, 0.270, L["zc"])).normalized()
+        p0 = p0 + n0 * n_off
+        pts = [p0]
+        for i in range(1, 5):
+            t = i / 4
+            pts.append(p0 + V(sx * spread * t, -length * t, -0.0030 * t - 0.0015 * math.sin(math.pi * t)))
+        nn = [V(0, 0, -1)] * len(pts)
+        strip(cg, pts, nn, [half_w, half_w * 1.05, half_w, half_w * 0.95, half_w * 0.85], 0.0008, wn, reg, 1)
+    C.add(name, cg)
+
+
+def sa_mantle(C, TT, reg, end_to=0.088):
+    """a broad band from the left shoulder across the front to the right hip and back round + a long end down the left
+    front (pl_characters.build_publius's mantle): Barnabas's cream mantle"""
+    cg = Cage(); wst = C.w(["chest", "spine", "hips"])
+    fr = [(0.0215, 0.2275), (0.0130, 0.2180), (0.0020, 0.2050), (-0.0100, 0.1900), (-0.0210, 0.1740), (-0.0285, 0.1600)]
+    path = []
+    for x, y in fr:
+        a = math.asin(max(-1, min(1, x / (table(TT, y)[0] + 0.003))))
+        path.append(shell_point(TT, y, a, 0.0036))
+    a_f = math.asin(max(-1, min(1, fr[-1][0] / (table(TT, fr[-1][1])[0] + 0.003))))
+    for k_ in (1, 2, 3):                          # round the right side at the hip (it cut straight through before)
+        a = lerp(a_f, -math.pi - a_f, k_ / 4)
+        path.append(shell_point(TT, fr[-1][1] - 0.002, a, 0.0040))
+    for x, y in reversed(fr):
+        a = math.pi - math.asin(max(-1, min(1, x / (table(TT, y)[0] + 0.003))))
+        path.append(shell_point(TT, y, a, 0.0036))
+    path.append(V(0.0235, 0.2318, -0.0012))
+    nrms = []
+    for p in path:
+        n = p - V(0, min(p.y, 0.212), 0); n.y *= 1.0 if p.y > 0.222 else 0.2; nrms.append(n.normalized())
+    # broad across the chest and back, narrow where it goes over the shoulder (a broad band folded over itself there
+    # and printed as a jagged, torn-looking edge, 2026-12-04)
+    hw = [0.0120, 0.0175, 0.0215, 0.0215, 0.0200, 0.0180] + [0.0175] * 3 + [0.0180, 0.0200, 0.0215, 0.0215, 0.0175, 0.0120] + [0.0100]
+    pth = path + [path[0]]; nr_ = nrms + [nrms[0]]; hw_ = hw + [hw[0]]
+    strip(cg, pth, nr_, hw_, 0.0012, wst, reg, 0, cap=False)
+    C.add("mantle", cg, subdiv=1)
+    cg = Cage()
+    sk = skirt_fn(C, end_to - 0.003, 0.55, 0.0)
+    pp, nn, hw = [], [], []
+    for i in range(9):
+        t = i / 8
+        y = lerp(0.2230, end_to, t); x = lerp(0.0255, 0.0320, t)
+        a = math.asin(max(-1, min(1, x / (table(TT, max(y, TT[-1][0]))[0] + 0.004))))
+        p = shell_point(TT, max(y, TT[-1][0]), a, 0.0040 + 0.0020 * t); p = V(p.x, y, p.z)
+        pp.append(p); nn.append((p - V(0, y, 0)).normalized())
+        hw.append(lerp(0.0150, 0.0190, t))
+    strip(cg, pp, nn, hw, 0.0011, lambda p: sk(wst(p), p), reg, 0)
+    C.add("mantleEnd", cg, subdiv=1, piece_as="mantle")
+
+
+def sa_vest(C, reg, rows, low=0.150, name="vest", off=0.0024):
+    """a sleeveless over-vest on the torso (nt's shepherd vest, no wool): open arm holes, a rolled lower edge"""
+    V_ = [(y, hw + off, zf + off, zb - off) for y, hw, zf, zb in rows if y >= low]
+    ys = [0.2287, 0.2275, 0.2262] + [0.2262 - (0.2262 - 0.2040) * i / 4 for i in range(1, 5)] + \
+         [0.2040 - (0.2040 - low) * i / 8 for i in range(1, 9)]
+    VV = resample_rows(V_, ys)
+    wv = C.w(["hips", "spine", "chest", ("shoulderL", 0.012), ("shoulderR", 0.012)])
+    cg = torso_shell(C, VV, 40, (0.2040, 0.2262), math.radians(34), {}, wv, reg, e=2.5,
+                     lip_bot=(0.96, 0.0002, 0.0030), direct=True)
+    C.add(name, cg, subdiv=0, solidify=0.0008)
+
+
+def sa_cap(C, name, reg, rim_front, rim_back, thick, NU=40, NV=9, post=None):
+    """a cap over the crown: rim from rim_front (brow) to rim_back, thickness thick(u, y)"""
+    def rim(u):
+        uu = u % 1.0; uu = uu if uu <= 0.5 else 1 - uu
+        return lerp(rim_front, rim_back, smoothstep(0.10, 0.42, uu))
+    cap_shell(C, name, reg, rim, thick, NU=NU, NV=NV, post=post, top_extra=0.0)
+    return rim
+
+
+def sa_cone_cap(C, name, reg, y_b=0.2900, y_top=0.3380, rim_front=0.2795, rim_back=0.2690, droop=0.010, off=0.0042):
+    """the tall guard's tall pointed cloth cap: fitted over the head from the rim to y_b, then a soft cone to a point
+    that flops a little backwards"""
+    Hd = C.head; L = C.headL
+    cg = Cage(); wfn = C.w(["head"])
+    Hc = V(0, 0.270, L["zc"] - 0.001)
+    NU = 32; us = [k_ / NU for k_ in range(NU)]
+    rows = []
+    def rim(u):
+        uu = u % 1.0; uu = uu if uu <= 0.5 else 1 - uu
+        return lerp(rim_front, rim_back, smoothstep(0.10, 0.45, uu))
+    for j in range(5):
+        row = []
+        for u in us:
+            y = lerp(rim(u), y_b, j / 4)
+            p = Hd.at(u, min(y, L["top"] - 0.0006))
+            p = p + (p - Hc).normalized() * (off if j else off * 0.55)
+            row.append(p)
+        rows.append(row)
+    base = [V(q.x, y_b, q.z) for q in rows[-1]]
+    rows[-1] = base
+    ax = V(0, y_b, L["zc"] - 0.001)
+    for j in range(1, 11):
+        t = j / 10
+        y = lerp(y_b, y_top, t)
+        c = ax + V(0, y - y_b, -droop * t * t)
+        rows.append([c + (b - ax) * (1 - t) ** 1.15 for b in base])
+    rr = [cg.ring(r, wfn) for r in rows]
+    for a, b in zip(rr, rr[1:]):
+        cg.bridge(a, b, reg, 0)
+    cg.fan(rr[-1], ax + V(0, y_top - y_b + 0.0010, -droop), wfn, reg, 0)
+    C.add(name, cg, subdiv=1)
+
+
+# ---- props (rigid on their bones; hidden by the timeline until used; never printed)
+def prop_letters(C):
+    """a rolled scroll tied with a cord, across the right palm (0.06 final long)"""
+    cg = Cage(); hx, hy, hz = HAND_R
+    c = V(hx - 0.0020, hy - 0.0040, hz + 0.0050); d = V(0.25, 0.10, 1.0).normalized()
+    path = [c + d * (-0.024 + 0.048 * i / 6) for i in range(7)]
+    tube_path(cg, path, [0.0048] * 7, 12, None, "letters", 0)
+    a = perp(V(0, 1, 0), d); b = d.cross(a)
+    ring = [c + a * 0.0052 * math.cos(2 * math.pi * j / 12) + b * 0.0052 * math.sin(2 * math.pi * j / 12) for j in range(13)]
+    tube_path(cg, ring, [0.0010] * 13, 6, None, "letters", 0, cap=False)
+    C.add("letters", cg, rigid="letters", subdiv=0)
+
+
+def prop_bread(C):
+    """a round flat loaf (0.05 final across) on the right palm"""
+    cg = Cage(); hx, hy, hz = HAND_R
+    sa_blob(cg, V(hx - 0.0020, hy - 0.0010, hz + 0.0040), 0.0190, 0.0060, 0.0190, None, "bread", 0, NU=20, NV=8)
+    C.add("bread", cg, rigid="bread", subdiv=0)
+
+
+def prop_jug(C):
+    """a terracotta water jug with one handle, hanging from the right hand by the handle (0.06 final high)"""
+    cg = Cage(); hx, hy, hz = HAND_R
+    top = V(hx, hy - 0.0080, hz + 0.0020)
+    prof = [(-0.0480, 0.0060), (-0.0470, 0.0120), (-0.0400, 0.0170), (-0.0280, 0.0180), (-0.0160, 0.0140),
+            (-0.0080, 0.0075), (-0.0030, 0.0070), (0.0000, 0.0085)]
+    lathe_y(cg, top, prof, 18, None, "jug", 0, top_pole=True, bot_pole=True)
+    ring = [top + V(0.0, -0.0020 - 0.0100 * (1 - math.cos(math.pi * t)) / 2, 0.0) + V(0, 0, 0.0090 * math.sin(math.pi * t) + 0.0080)
+            for t in [i / 10 for i in range(11)]]
+    tube_path(cg, ring, [0.0016] * 11, 6, None, "jug", 0)
+    C.add("jug", cg, rigid="jug", subdiv=0)
+
+
+def prop_lantern(C):
+    """a small clay lantern hanging 0.03 below the fist on a cord"""
+    cg = Cage(); hx, hy, hz = HAND_R
+    tube_path(cg, [V(hx, hy - 0.002 - 0.006 * i, hz) for i in range(5)], [0.0008] * 5, 6, None, "lantern", 0)
+    c = V(hx, hy - 0.040, hz)
+    prof = [(-0.0110, 0.0040), (-0.0100, 0.0095), (-0.0040, 0.0110), (0.0040, 0.0100), (0.0090, 0.0060),
+            (0.0120, 0.0030)]
+    lathe_y(cg, c, prof, 16, None, "lantern", 0, top_pole=True, bot_pole=True)
+    C.add("lantern", cg, rigid="lantern", subdiv=0)
+
+
+def prop_basket(C):
+    """Saul's big woven basket (bone `basket`, under the hips: he kneels inside it) + four rope segments (two ropes
+    each) on bones rope1..4 (children of `basket`): the clip lays them along the line rim -> window"""
+    floor = 0.0                                   # rest: round his feet (hidden); the clips place the bone
+    cg = Cage()
+    c = V(0, floor, 0)
+    prof = [(0.0000, 0.0300), (0.0000, BASKET_R * 0.86), (0.0060, BASKET_R * 0.96)] + \
+           [(0.0060 + (BASKET_H - 0.0100) * i / 11, BASKET_R * (0.98 + 0.07 * i / 11)) for i in range(1, 12)] + \
+           [(BASKET_H, BASKET_R * 1.08),
+            (BASKET_H + 0.0016, BASKET_R * 1.08 - 0.0040), (BASKET_H - 0.0030, BASKET_R * 1.05 - 0.0035),
+            (0.0060, BASKET_R * 0.86 - 0.0030), (0.0040, 0.0200)]
+    lathe_y(cg, c, prof, 48, None, "basket", 0, top_pole=True, bot_pole=True, e=2.0)
+
+    def weave(pts, nrm):                          # basket weave: a checker of shallow bumps on the outside
+        out = []
+        for p, n in zip(pts, nrm):
+            r = math.hypot(p.x, p.z)
+            if r > BASKET_R * 0.9 and floor + 0.002 < p.y < floor + BASKET_H - 0.002:
+                a = math.atan2(p.x, p.z)
+                g = math.cos(14 * a + (math.pi if int((p.y - floor) / 0.010) % 2 else 0.0)) * \
+                    math.sin(math.pi * ((p.y - floor) % 0.010) / 0.010)
+                out.append(p + n * 0.0011 * g)
+            else:
+                out.append(p)
+        return out
+    C.add("basket", cg, rigid="basket", subdiv=0, post=weave)
+    rim = floor + BASKET_H
+    for i in range(ROPE_SEG):                    # each segment: two parallel rope pieces, 0.045 final long, up +y
+        cg = Cage()
+        b = C.B[f"rope{i + 1}"][0]
+        for z in (-0.0055, 0.0055):
+            path = [V(b.x, b.y + 0.0350 * t / 6, z) for t in range(7)]
+            tube_path(cg, path, [0.0016] * 7, 6, None, "rope", 0)
+        C.add(f"rope{i + 1}", cg, rigid=f"rope{i + 1}", subdiv=0)
+
+
+def build_saul(C):
+    """Saul (DESIGN.md §1; three-view turnaround/saul.png): short dark hair and a short neat beard, thick dark brows
+    (decal); a deep-red robe to the shins with long sleeves, a wide brown leather belt with a pouch on the right hip, a
+    dark-blue open travel cloak over both shoulders and down the back to the calves, with tassels at its two front
+    corners (Num 15:38, NOTES.md); sandals. Props: letters, bread, basket + ropes."""
+    body(C, sleeve_hide=0.074, leg_hide=0.058)
+    build_hair(C)
+    R = garment_rows(0.045, flare=1.07, chest=1.02)
+    TT = build_garment(C, "robe", "robe", R, sleeve_to=0.082, sleeve_r=(0.0098, 0.0088), cuff=1.08, folds=0.0030,
+                       belt_lo=0.163, skirt_amount=0.55, shin=0.40, seed=41)
+    belt_band(C, TT, 0.163, 0.184, "belt")
+    cg = Cage(); wb = C.w(["hips", "spine"])       # the pouch on the right hip
+    sa_blob(cg, shell_point(TT, 0.155, math.radians(-62), 0.0062), 0.0070, 0.0085, 0.0040, wb, "belt", 0, NU=12, NV=6)
+    C.add("pouch", cg, subdiv=1)
+    beard_shell(C, "beard", "hair", length=0.0040, thick_c=0.0032, thick_s=0.0022)
+    CT = sa_open_coat(C, "cloak", "cloak", R, 0.062, math.radians(30), off=0.0036, skirt_amount=0.55, fold_amp=0.0016)
+    cg = Cage(); wsk = C.w(["hips", "spine"])     # tassels: a short cord + a knot at each front corner of the cloak
+    sk = skirt_fn(C, 0.062, 0.55, 0.0)
+    for sx in (1, -1):
+        a = sx * math.radians(32)
+        p = shell_point(CT, 0.066, a, 0.0012)
+        path = [V(p.x, 0.066 - 0.0048 * i, p.z + 0.0010) for i in range(6)]     # long (Mt 23:5), blue (Num 15:38)
+        tube_path(cg, path, [0.0016, 0.0016, 0.0016, 0.0018, 0.0032, 0.0036], 6, lambda q: sk(wsk(q), q), "cloak", 0)
+    C.add("tassels", cg, subdiv=0)
+    sa_sandals(C, "belt")
+    prop_letters(C); prop_bread(C); prop_basket(C)
+
+
+def build_ananias(C):
+    """Ananias (DESIGN.md §1; turnaround/ananias_barnabas.png): small, round, older; rosy cheeks (decal); a grey curly
+    beard and a band of grey curls round the back of a bald head under a small brown round cap; a moss-green robe to
+    the ankles over a round belly, a brown cord belt; a mustard shawl over both shoulders; sandals. Prop: jug."""
+    body(C, sleeve_hide=0.074, leg_hide=0.030)
+    HR = [(0.13, 0.2735), (0.17, 0.2680), (0.205, 0.2610), (0.225, 0.2680), (0.25, 0.2712), (0.275, 0.2690),
+          (0.30, 0.2600), (0.36, 0.2565), (0.50, 0.2550)]
+    TP = [(0.13, 0.2775), (0.17, 0.2780), (0.25, 0.2830), (0.36, 0.2860), (0.50, 0.2870)]
+    mir = lambda u: (u % 1.0) if (u % 1.0) <= 0.5 else 1 - (u % 1.0)
+    sa_hair_band(C, "hair", "beard", 0.14, 0.86, lambda u: table(HR, mir(u))[0], lambda u: table(TP, mir(u))[0],
+                 lambda u, y: 0.0042, curls=0.0010)
+    sa_curly_beard(C, "beard", length=0.0120, thick_c=0.0048, thick_s=0.0032, amp=0.0006)
+    R = garment_rows(0.018, flare=1.08, chest=1.04, belly=1.2)
+    TT = build_garment(C, "robe", "robe", R, sleeve_to=0.082, sleeve_r=(0.0100, 0.0098), cuff=1.14, folds=0.0034,
+                       belt_lo=0.168, skirt_amount=0.45, shin=0.55, seed=43)
+    belt_band(C, TT, 0.168, 0.176, "cap", name="belt", knot=0.012)
+    sa_open_coat(C, "shawl", "shawl", R, 0.150, math.radians(22), off=0.0038, skirt_amount=0.30, fold_amp=0.0010,
+                 n_folds=7)
+    sa_cap(C, "cap", "cap", 0.2895, 0.2860, lambda u, y: 0.0034 + 0.0010 * smoothstep(0.290, 0.298, y))
+    sa_sandals(C, "cap")
+    prop_jug(C)
+
+
+def build_barnabas(C):
+    """Barnabas (DESIGN.md §1; turnaround/ananias_barnabas.png): big, broad, warm; black curly hair and a full curly
+    black beard; a terracotta-orange robe to the lower shin; a cream mantle over the left shoulder, across the chest to
+    the right hip, a long end down the left front; a dark-green sash knotted at the side; sandals."""
+    body(C, sleeve_hide=0.074, leg_hide=0.044)
+    build_hair(C)
+    sa_curly_beard(C, "hair", length=0.0105, thick_c=0.0050, thick_s=0.0034, amp=0.0008)
+    R = garment_rows(0.032, flare=1.08, chest=1.07, belly=0.6)
+    TT = build_garment(C, "robe", "robe", R, sleeve_to=0.084, sleeve_r=(0.0100, 0.0090), cuff=1.10, folds=0.0032,
+                       belt_lo=0.166, skirt_amount=0.50, shin=0.45, seed=47)
+    belt_band(C, TT, 0.166, 0.181, "sash", name="sash", knot=-0.020)
+    sa_mantle(C, TT, "mantle", end_to=0.090)
+    sa_sandals(C, "hair")
+
+
+def build_judas(C):
+    """Judas of Straight Street (fixed paint; turnaround/extras.png): a short brown beard; a blue head cloth to the
+    shoulders held by a white band; a sand tunic to the lower shin; a brown apron-sash. Prop: bread."""
+    body(C, sleeve_hide=0.074, leg_hide=0.044)
+    drop_ears(C)
+    beard_shell(C, "beard", "hair", length=0.0080, thick_c=0.0036, thick_s=0.0024)
+    R = garment_rows(0.032, flare=1.06)
+    TT = build_garment(C, "tunic", "tunic", R, sleeve_to=0.070, sleeve_r=(0.0098, 0.0092), cuff=1.10, folds=0.0028,
+                       belt_lo=0.168, skirt_amount=0.50, shin=0.45, seed=51)
+    belt_band(C, TT, 0.164, 0.182, "apron", name="apron")
+    sa_sash_end(C, TT, 0.166, -0.004, 0.072, half_w=0.0110, name="apronEnd", reg="apron")
+    headcloth(C, "headcloth", "band", TT)
+    sa_sandals(C, "apron")
+    prop_bread(C)
+
+
+def build_priest(C):
+    """The high priest (fixed paint; turnaround/extras.png): old, calm, a long white beard; a cream-white robe to the
+    ankles with a gold hem band, a gold sash; a blue sleeveless over-robe to mid-shin; a white wrapped turban."""
+    body(C, sleeve_hide=0.074, leg_hide=0.030)
+    sa_curly_beard(C, "hair", length=0.0280, thick_c=0.0050, thick_s=0.0030, amp=0.0006, period=0.0060)
+    R = garment_rows(0.016, flare=1.10, chest=1.02)
+    TT = build_garment(C, "robe", "robe", R, sleeve_to=0.084, sleeve_r=(0.0100, 0.0118), cuff=1.22, folds=0.0030,
+                       belt_lo=0.170, skirt_amount=0.40, shin=0.55, seed=53)
+    cg = Cage(); wsk = C.w(["hips", "spine"])
+    hem = TT[-1][0]
+    ring = [shell_point(TT, hem + 0.0040, 2 * math.pi * j / 96, 0.0010) for j in range(96)]
+    ring = [p + C.fold(p) for p in ring]; ring.append(ring[0])
+    sk_trim = skirt_fn(C, hem, 0.40, 0.55)
+    tube_path(cg, ring, [0.0034] * len(ring), 8, lambda p: sk_trim(wsk(p), p), "gold", 0, cap=False)
+    C.add("hemTrim", cg, subdiv=0)
+    sa_open_coat(C, "overrobe", "overrobe", R, 0.058, math.radians(26), off=0.0036, skirt_amount=0.45, fold_amp=0.0014)
+    belt_band(C, TT, 0.168, 0.180, "gold", name="sash", off=0.0046)
+    L = C.headL
+
+    def rim(u):
+        uu = u % 1.0; uu = uu if uu <= 0.5 else 1 - uu
+        return lerp(0.2810, 0.2600, smoothstep(0.10, 0.40, uu))
+
+    def thick(u, y):
+        return 0.0068 + 0.0046 * smoothstep(0.280, 0.296, y) - 0.0026 * smoothstep(0.298, 0.304, y)
+
+    def folds(pts, nrm):
+        out = []
+        for p, n in zip(pts, nrm):
+            a = math.atan2(p.x, p.z)
+            out.append(p + n * 0.0007 * math.sin(2 * math.pi * ((p.y - 0.27) / 0.0060) + 1.6 * a))
+        return out
+    cap_shell(C, "turban", "turban", rim, thick, NU=36, NV=9, post=folds, top_extra=0.0)
+    cg = Cage(); wfn = C.w(["head"]); Hd = C.head; Hc = V(0, 0.270, L["zc"] - 0.001)   # the gold front band, on
+    NB = 40; pts, nr = [], []                                                             # the turban's surface
+    for j in range(NB):
+        u = j / NB; uu = u if u <= 0.5 else 1 - u
+        y = lerp(0.2852, 0.2790, smoothstep(0.0, 0.5, uu))
+        q = Hd.at(u, y); n = (q - Hc).normalized()
+        pts.append(q + n * (thick(u, y) + 0.0009)); nr.append(n)
+    tang = [(pts[(i + 1) % NB] - pts[i - 1]).normalized() for i in range(NB)]
+    band_loop(cg, pts, nr, [t.cross(n).normalized() for t, n in zip(tang, nr)], 0.0026, 0.0010, wfn, "gold", 0)
+    C.add("turbanBand", cg, subdiv=1)
+    sa_sandals(C, "gold")
+
+
+def build_tallguard(C):
+    """The tall guard (fixed paint; turnaround/extras.png): long and thin, a thin moustache (decal), a tall pointed
+    mustard cloth cap that flops back a little; a grey-blue tunic to the knee with short sleeves, a rust sash with a
+    hanging end; sandals; no weapons. Prop: lantern."""
+    body(C, sleeve_hide=None, leg_hide=0.090)
+    HR = [(0.10, 0.2700), (0.20, 0.2610), (0.30, 0.2570), (0.50, 0.2560)]
+    TP = [(0.10, 0.2760), (0.20, 0.2745), (0.30, 0.2730), (0.50, 0.2710)]
+    mir = lambda u: (u % 1.0) if (u % 1.0) <= 0.5 else 1 - (u % 1.0)
+    sa_hair_band(C, "hair", "hair", 0.30, 0.70, lambda u: table(HR, mir(u))[0], lambda u: table(TP, mir(u))[0],
+                 lambda u, y: 0.0036)        # dark hair round the back under the cap
+    R = garment_rows(0.088, slim=0.90, chest=0.94)
+    TT = build_garment(C, "tunic", "tunic", R, sleeve_to=0.036, sleeve_r=(0.0098, 0.0094), cuff=1.08, folds=0.0024,
+                       belt_lo=0.170, skirt_amount=0.65, seed=55)
+    belt_band(C, TT, 0.168, 0.180, "sash", name="sash", knot=0.012)
+    sa_cone_cap(C, "cap", "cap")
+    sa_sandals(C, "sash")
+    prop_lantern(C)
+
+
+def build_shortguard(C):
+    """The short guard (fixed paint; turnaround/extras.png): short and round, a big belly, a bushy black beard, a flat
+    round brown cap; the same grey-blue knee tunic and rust sash; sandals; no weapons."""
+    body(C, sleeve_hide=None, leg_hide=0.090)
+    build_hair(C)
+    sa_curly_beard(C, "hair", length=0.0130, thick_c=0.0056, thick_s=0.0036, amp=0.0010)
+    R = garment_rows(0.088, chest=1.05, belly=2.4)
+    TT = build_garment(C, "tunic", "tunic", R, sleeve_to=0.036, sleeve_r=(0.0102, 0.0098), cuff=1.08, folds=0.0024,
+                       belt_lo=0.172, skirt_amount=0.65, seed=57)
+    belt_band(C, TT, 0.172, 0.184, "sash", name="sash", off=0.0010, knot=0.016)
+
+    def thick(u, y):                              # a flat round cap (pillbox): straight sides, a flat top
+        return 0.0094 + 0.0040 * smoothstep(0.284, 0.292, y) - 0.0040 * smoothstep(0.298, 0.302, y)
+    sa_cap(C, "cap", "cap", 0.2850, 0.2800, thick)
+    sa_sandals(C, "sash")
+
+
+def build_peter(C):
+    """Peter (fixed paint; Real Miracles design, docs/miracles/DESIGN.md §1, on David's body): thick curly black hair
+    and beard; a rust-red knee tunic with sleeves rolled to the elbow; a sand sleeveless over-vest; a dark-brown waist
+    cloth; a blue-grey head cloth band tied at the back with two tails; sandals."""
+    body(C, sleeve_hide=0.052, leg_hide=0.090)
+    build_hair(C)
+    sa_curly_beard(C, "hair", length=0.0130, thick_c=0.0052, thick_s=0.0034, amp=0.0010)
+    R = garment_rows(0.088, chest=1.05)
+    TT = build_garment(C, "tunic", "tunic", R, sleeve_to=0.058, sleeve_r=(0.0100, 0.0094), cuff=1.16, folds=0.0024,
+                       belt_lo=0.168, skirt_amount=0.65, seed=59)
+    sa_vest(C, "vest", TT, low=0.148)
+    belt_band(C, TT, 0.160, 0.178, "waist", name="waist", off=0.0032, knot=0.010)
+    head_band(C, "band", "headcloth", 0.2866, 0.2745, off=0.0068, half_w=0.0068, th=0.0018)
+    sa_head_tails(C, "headcloth", "bandTails", 0.2745, 0.0078)
+    sa_sandals(C, "waist")
+
+
+def SA_BUILDERS():
+    return {"saul": build_saul, "ananias": build_ananias, "barnabas": build_barnabas, "judas": build_judas,
+            "priest": build_priest, "tallguard": build_tallguard, "shortguard": build_shortguard, "peter": build_peter}
+
+
+UPPER = ("chest", "neck", "shoulderL", "shoulderR", "upperArmL", "upperArmR")
+ARM = ("forearmL", "forearmR", "handL", "handR", "fingersL", "fingersR", "fingerTipsL", "fingerTipsR", "thumbL", "thumbR")
+
+
+def skirt_off_chest(rig, bodyo):
+    """LESSONS L64 / L66: nt's garment weights leave chest, neck and shoulder weights (up to 0.75) on robe and cloak
+    vertices below the waist, so a bow or a crouch swings the hem up behind like a sail. Every non-arm vertex below the
+    spine head gets those weights moved to the spine (near the waist) and the hips (lower), then re-normalised."""
+    M = rig.matrix_world
+    zs = (M @ rig.data.bones["spine"].head_local).z
+    zh = (M @ rig.data.bones["hips"].head_local).z
+    me = bodyo.data; Mo = bodyo.matrix_world
+    names = {g.index: g.name for g in bodyo.vertex_groups}
+    gi = {g.name: g for g in bodyo.vertex_groups}
+    for n_ in ("hips", "spine"):
+        if n_ not in gi:
+            gi[n_] = bodyo.vertex_groups.new(name=n_)
+    moved = 0; worst = 0.0
+    for v in me.vertices:
+        z = (Mo @ v.co).z
+        if z >= zs:
+            continue
+        ws = {names[g.group]: g.weight for g in v.groups}
+        if any(ws.get(a, 0.0) > 1e-4 for a in ARM):
+            continue
+        up = sum(ws.get(u, 0.0) for u in UPPER)
+        if up <= 1e-4:
+            continue
+        worst = max(worst, up)
+        t = min(1.0, max(0.0, (zs - z) / max(1e-6, zs - zh)))          # 0 at the waist .. 1 at the hips joint
+        for u in UPPER:
+            if ws.get(u, 0.0) > 0:
+                gi[u].remove([v.index])
+        gi["spine"].add([v.index], ws.get("spine", 0.0) + up * (1 - t), 'REPLACE')
+        gi["hips"].add([v.index], ws.get("hips", 0.0) + up * t, 'REPLACE')
+        moved += 1
+    bpy.ops.object.select_all(action='DESELECT'); bodyo.select_set(True); bpy.context.view_layer.objects.active = bodyo
+    bpy.ops.object.vertex_group_limit_total(group_select_mode='ALL', limit=4)
+    bpy.ops.object.vertex_group_normalize_all(group_select_mode='ALL', lock_active=False)
+    print(f"[{rig.name[:-4]}] skirt off the chest: {moved} vertices below the waist, upper weights up to {worst:.2f} "
+          f"moved to spine / hips")
+
+
+COLLAR_Y = 0.2272                               # David space: garment faces above this are the neck opening's lip
+NECK_Y = 0.2398                                 # David space: "face" faces wholly below this are the neck (chin 0.241)
+GARMENTS = {"robe": "robe", "tunic": "tunic", "cloak": "cloak", "shawl": "shawl", "overrobe": "overrobe"}
+
+
+def flat_collar(ch, bodyo):
+    """The garment's neck opening (the lip round the collar) projected onto the printed beard / neck lines and showed
+    as a black ring with white specks under Saul's short beard (A53 + cover render 2026-12-04, LESSONS L66): every
+    garment face above COLLAR_Y takes the garment's own clean texel (the flat-part pass's anchor)"""
+    if not NT_ANCHORS:
+        return
+    me = bodyo.data
+    pid = [0] * len(me.polygons); me.attributes["dg_piece"].data.foreach_get("value", pid)
+    uv = me.uv_layers["UVMap"].data; n = 0; nk = 0
+    for p in me.polygons:
+        c_, part, _k = PIECE_TABLE[pid[p.index] - 1]
+        if part == "face" and max(me.vertices[v].co.z for v in p.vertices) / K[ch] < NECK_Y:
+            a = NT_ANCHORS.get((ch, "skin"))           # the neck under the chin: printed between the beard and the
+            if a is not None:                          # collar lines, where they merge into a kept dark block
+                for li in p.loop_indices:
+                    uv[li].uv = a[0]
+                nk += 1
+            continue
+        reg = GARMENTS.get(part)
+        if not reg:
+            continue
+        if min(me.vertices[v].co.z for v in p.vertices) / K[ch] < COLLAR_Y:
+            continue
+        a = NT_ANCHORS.get((ch, reg))
+        if a is None:
+            continue
+        for li in p.loop_indices:
+            uv[li].uv = a[0]
+        n += 1
+    print(f"[{ch}] collar: {n} garment faces above the neck line, {nk} neck faces under the chin -> one clean texel")
+
+
+def SA_BEFORE_DISPATCH():
+    """(1) the hidden hand props are never on the colouring sheet: hide them for the printed cast's ID render (the
+    extras' paint keeps them: their colour comes from that render); (2) printed props take one texel of the set's
+    printed region (design.json set.propAnchors), rope segments the basket's."""
+    global render, build_character
+    _render = render
+
+    def render(path):
+        if os.path.basename(path) == "id_2x.png" and not SA_EXTRAS_RUN:
+            hid = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.split("_", 1)[-1] in PROP_PARTS]
+            for o in hid:
+                o.hide_render = True
+            _render(path)
+            for o in hid:
                 o.hide_render = False
-        turntable(cam, Vector((rig.location.x, 0, rig.location.z + 0.16)), 30, 0.95, 0.20, 60)   # noqa: F821
-        render(os.path.join(WORK, f"fit_{ch}_{nm}.png"))                    # noqa: F821
-    # ---- the basket rig: Saul moved off the page, a stand-in wall face + window (rig-local x WALL_FACE_X)
-    if "saul" in present:
-        rig = bpy.data.objects["saul_rig"]; keep = rig.location.copy()       # noqa: F821
-        X0 = 3.0
-        rig.location = to_bl(V(X0, 0, 0))                                   # noqa: F821
-        wall = _stand_box("sa_wall", (X0 + WALL_FACE_X - 0.03, 0.15, 0.0), (0.06, 0.30, 0.30))
-        win = _stand_box("sa_window", (X0 + WALL_FACE_X - 0.001, 0.235, 0.0), (0.004, 0.07, 0.07), (0.15, 0.12, 0.10))
-        body = bpy.data.objects["saul_body"]; bk = bpy.data.objects["saul_basket"]; rp = bpy.data.objects["saul_ropes"]   # noqa: F821
-        show(["saul"])                                                      # noqa: F821
-        bk.hide_render = False; rp.hide_render = False
-        hips0 = to_design(rig.matrix_world @ rig.data.bones["hips"].head_local)   # noqa: F821
-        info = {}
-        for nm, floor in (("basket_wait", 0.17), ("basket_down", 0.0)):
-            dy = floor - (hips0.y - BASKET_DROP)
-            _crouch(rig, dy)
-            P = _pts([rp]); Bk = _pts([bk]); Bd = _pts([body])
-            topy = max(p.y for p in P)
-            info[nm] = {"hipsDy": round(dy, 4), "basketBottom": round(min(p.y for p in Bk), 4),
-                        "basketMinXLocal": round(min(p.x for p in Bk) - X0, 4),
-                        "ropeTopY": round(topy, 4), "ropeMaxLen": round(max(p.y for p in P) - min(p.y for p in P), 4),
-                        "ropeTopXLocal": round(min(p.x for p in P) - X0, 4),
-                        "bodyMinY": round(min(p.y for p in Bd), 4),
-                        "bodyBelowBasketFloor": round(min(p.y for p in Bd) - (min(p.y for p in Bk) + 0.004), 4)}
-            for vw, yaw in (("", 0), ("_side", 90)):
-                turntable(cam, Vector((X0 - 0.02, 0, 0.16)), yaw, 0.95, 0.12, 60)   # noqa: F821
-                render(os.path.join(WORK, f"fit_{nm}{vw}.png"))             # noqa: F821
-        out["basket"] = info
-        # seated on the ground (fall_down end, test pose): hips down, thighs forward, lean back on one hand
-        pose_reset(rig)                                                     # noqa: F821
-        rig.pose.bones["hips"].location = (0, -(hips0.y - 0.040), 0)
-        for side in "LR":
-            bend(rig, "thigh" + side, V(1, 0, 0), -88); bend(rig, "shin" + side, V(1, 0, 0), 30)   # noqa: F821
-        bend(rig, "spine", V(1, 0, 0), -12)                                 # noqa: F821
-        bpy.context.view_layer.update()                                     # noqa: F821
-        bk.hide_render = True; rp.hide_render = True
-        out["seated"] = {"minY": round(min(p.y for p in _pts([body])), 4), "hipsHeadY": 0.040}
-        turntable(cam, Vector((X0, 0, 0.12)), 60, 0.95, 0.15, 60); render(os.path.join(WORK, "fit_saul_seated.png"))   # noqa: F821
-        pose_reset(rig); rig.location = keep                                # noqa: F821
-        for o in (wall, win):
-            bpy.data.objects.remove(o, do_unlink=True)                      # noqa: F821
-    # ---- the guards side by side, Saul / Peter at 0.10 facing each other
-    if "tallguard" in present and "shortguard" in present:
-        show(["tallguard", "shortguard"])                                   # noqa: F821
-        tg, sg_ = bpy.data.objects["tallguard_rig"], bpy.data.objects["shortguard_rig"]   # noqa: F821
-        cx = (tg.location.x + sg_.location.x) / 2
-        turntable(cam, Vector((cx, 0, 0.20)), 15, 1.1, 0.15, 60); render(os.path.join(WORK, "fit_guards_pair.png"))   # noqa: F821
-    if "saul" in present and "peter" in present:
-        sr, pr = bpy.data.objects["saul_rig"], bpy.data.objects["peter_rig"]   # noqa: F821
-        ks, kp = sr.location.copy(), pr.location.copy()
-        sr.location = to_bl(V(3.0, 0, 0.05)); sr.rotation_euler = (0, 0, math.radians(180))   # noqa: F821
-        pr.location = to_bl(V(3.0, 0, -0.05))                               # noqa: F821
-        show(["saul", "peter"])                                             # noqa: F821
-        turntable(cam, Vector((3.0, 0, 0.20)), 90, 1.0, 0.15, 60); render(os.path.join(WORK, "fit_pair_hug.png"))   # noqa: F821
-        sr.location = ks; pr.location = kp; sr.rotation_euler = (0, 0, 0)
-    json.dump(out, open(os.path.join(WORK, "posetest.json"), "w"), indent=1)
-    print("POSETEST done", json.dumps(out))
+        else:
+            _render(path)
+    _bc = build_character
+
+    def build_character(ch):
+        rig, bodyo, props, cq = _bc(ch)
+        skirt_off_chest(rig, bodyo)
+        flat_collar(ch, bodyo)
+        if SA_EXTRAS_RUN:
+            return rig, bodyo, props, cq
+        try:
+            anchors = json.load(open(NT_DESIGN_JSON)).get("set", {}).get("propAnchors", {})
+        except Exception:
+            anchors = {}
+        for o in props:
+            part = o.name.split("_", 1)[-1]
+            key = f"{ch}/{'basket' if part.startswith('rope') else part}"
+            a = anchors.get(key, {}).get("uv")
+            if not a:
+                print(f"[{ch}] prop {part}: no set anchor {key} (keeps its flat texel)")
+                continue
+            uv = o.data.uv_layers["UVMap"].data
+            for li in range(len(uv)):
+                uv[li].uv = (a[0], a[1])
+            print(f"[{ch}] prop {part}: set anchor {key} -> {a}")
+        return rig, bodyo, props, cq
 
 
-def mode_verify():
-    """The King Who Serves verify (bones, parents, budget, heights), then Saul's ropes: skinned to basket + ropeTop and
-    sitting under the basket joint in the GLB."""
-    _LS["mode_verify"]()                                                    # noqa: F821
-    vp = os.path.join(WORK, "verify.json"); v = json.load(open(vp))
-    p = os.path.join(MODEL, "saul.glb")
-    if os.path.exists(p) and "saul" in v:
-        d = open(p, "rb").read(); n0 = struct.unpack("<I", d[12:16])[0]; j = json.loads(d[20:20 + n0])
-        nm = [nd.get("name") for nd in j["nodes"]]
-        ri = nm.index("saul_ropes") if "saul_ropes" in nm else None
-        par = [nm[i] for i, nd in enumerate(j["nodes"]) if ri is not None and ri in nd.get("children", [])]
-        skin = j["nodes"][ri].get("skin") if ri is not None else None
-        joints = [nm[k] for k in j["skins"][skin]["joints"]] if skin is not None else []
-        v["saul"]["ropes"] = {"node": ri is not None, "parent": par[0] if par else None, "skinned": skin is not None,
-                              "skinHasBasketAndRopeTop": {"basket", "ropeTop"} <= set(joints)}
-        json.dump(v, open(vp, "w"), indent=1)
-    print("VERIFY", json.dumps({c: {k_: x for k_, x in i.items() if k_ not in ("meshes", "parents")} for c, i in v.items()}))
+# ----------------------------------------------------------------------------------------------- run it
+exec(compile(patched_nt_source(), NT_PATH, "exec"), globals())
 
 
-if __name__ == "__main__":
-    {"build": mode_build, "extras": mode_extras, "preview": mode_preview, "posetest": mode_posetest,
-     "verify": mode_verify, "uvcheck": mode_uvcheck,
-     "all": lambda: __import__("subprocess").run([os.environ.get("PYTHON3", "python3"), SA_FILE, "all"],
-                                                 check=True)}[argv[0] if argv else "build"]()   # noqa: F821
+def run(m):
+    os.makedirs(NT_WORK, exist_ok=True)
+    if m in ("design", "all"):
+        mode_design()
+    if m in ("faces", "all"):
+        mode_faces()
+    if m in ("build", "all"):
+        run_blender("build"); mode_compose()
+    if m == "all":                                 # second pass: the flat parts read the first pass's ID render
+        run_blender("build"); mode_compose()
+    if m == "compose":
+        mode_compose()
+    if m in ("extras", "all"):
+        os.environ["SA_EXTRAS"] = "1"
+        try:
+            run_blender("build"); mode_extras_compose()
+            run_blender("build"); mode_extras_compose()
+        finally:
+            os.environ.pop("SA_EXTRAS", None)
+    if m in ("previews", "all"):
+        mode_previews()
+    if m in ("verify",):
+        run_blender("verify")
+
+
+if not IN_BLENDER and __name__ == "__main__":
+    for m_ in (sys.argv[1:] or ["all"]):
+        run(m_)

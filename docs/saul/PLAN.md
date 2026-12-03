@@ -10,6 +10,39 @@ narrator's "Ananias was a bit scared, but he went": the tiptoe and the music car
 completely changed!"), `sa_27` (Saul's "Three days with nothing!", then S09 ends on the bread and a laugh). Each saves
 3-5 s.
 
+## David-way rebuild (2026-12-04)
+
+Owner's rule since 2026-11-30: every story "the David way". Saul (Superbook S01E12) was the last required episode
+still on the old lathe-tube bodies. Rebuilt in one pass; script, lines, voices, staging (story.py) and timing kept.
+
+| Part | Before | After |
+|---|---|---|
+| Bodies | Miracles "friend" lathe tubes, one finger bone per hand | David & Goliath's David body for all eight (`pipeline/sa_characters.py` runs `nt_characters.py` / `dg_build.py` with patches in memory): elbows, knees, calves, palm + fingers + thumb, cloth folds, rolled hems, cuff bands |
+| Look | DESIGN.md | DESIGN.md + research and three-views first (`design/turnaround/NOTES.md`, `saul.png`, `ananias_barnabas.png`, `extras.png`, `compare.jpg`) |
+| Heights | 0.33-0.41 (contract) | David 0.30 x k: Ananias 1.08, Saul 1.22, Barnabas 1.25, Judas 1.15, priest 1.17, tall guard 1.22 (+ a tall cap to 0.41), short guard 0.99, Peter 1.24 |
+| Backs | one texel per face (could mosaic) | one colour per region (nt's one-sided UVs + the flat-part pass, two builds) |
+| Faces | 512 px decals, thin strokes | phone-size decals (every stroke >= 14 px, shape >= 24 px, LESSONS L59), 48 drawings |
+| Triangles | 17.6k-24.2k | <= 40k each (Saul 39.5k with props, priest 39.9k, Judas 39.6k) |
+| Page | white paper, title and markers showed round the floor | `pageGround` in `pipeline/sa_damascus.py`: the whole A4 page is sand (one texel of the printed ground) |
+| Clips | 76 on the friend rigs | 76 rebuilt on David's rig (`pipeline/sa_animate.py`, nt / dg machinery); same names, one-shot lengths and markers; locomotion speeds kept (walk 0.09, march 0.11, blind / lead 0.05, tiptoe 0.06, trot 0.085) |
+| Basket | skinned ropes moved under the joint by JSON surgery | basket bone on the root, four rigid rope segments laid rim -> window and scaled in bake_clip |
+
+Run (one Blender at a time; `SA_WORK` = a work folder):
+`python3 pipeline/sa_characters.py design faces build build` → `extras` → set `blender -b --factory-startup
+--python-exit-code 1 --python pipeline/sa_damascus.py -- all` → `python3 tools/story/sheet_saul.py` →
+`sa_characters.py build` → `sheet_saul.py` → `python3 pipeline/sa_animate.py build` → `tools/story/pack.py saul`
+→ `tools/story/check.py saul`. Three-view check: `tools/story/turnaround_compare.py` (Blender part, then compose).
+
+What was not followed from the three-views, and why:
+- Hair stays David's sculpted cap, not loose curls (the same hair every David-way pack uses; curls would need a new
+  hair builder and add triangles).
+- No clavi stripes on the tunics (research: real 1st-century detail) — two more narrow regions per figure on the sheet.
+- The letter has no clay seal blob: printed props take ONE texel of a set region (the synagogue column's).
+- The tall guard is uniformly scaled (k 1.22), not stretched thin: k must be uniform before UVs; his cap carries
+  the height (top 0.41). The short guard is short by k 0.99 and a big belly.
+- Saul in the basket sits with his knees up facing the viewer (the three-view has no basket view); the basket is
+  0.11 across, 0.073 high so it fits between the wall face and the house.
+
 ## State
 
 | Stage | State |

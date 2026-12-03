@@ -1,5 +1,7 @@
 # Saul Sees the Light! — animation (Animation role)
 
+> **Superseded 2026-12-04 by the David-way rebuild** — see docs/saul/PLAN.md "David-way rebuild" and pipeline/sa_animate.py (David body, 76 actions on nt_animate / dg_animate). The text below describes the old lathe-tube ("friend") bodies and is kept as history.
+
 Built by `pipeline/sa_animate.py` (same shape as `pipeline/rs_animate.py`, on the kit):
 
     python3 pipeline/sa_animate.py all      # build + verify + contact sheet + freshness check (~10 min)
