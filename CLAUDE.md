@@ -15,6 +15,7 @@ Colour-in AR angel prototype. Static web app (three.js 0.170 vendored in `web/ve
 | D&G assets (models, desert, sheet, checks) | `pipeline/dg_make_all.sh` (Blender headless; `$DG_WORK` defaults to `/tmp/dg_work`) |
 | Design tokens (both apps) | edit `tools/design/tokens.json` → `python3 tools/gen_tokens.py` (→ `web/tokens.css`, `DesignTokens.cs`) |
 | UI icons for Unity | edit `tools/design/icons/*.svg` → `python3 tools/make_ui_icons.py` (headless Chrome → `Resources/UI/*.png`) |
+| App icon + launch image | the logo kit lives in Hours `附件/doodlive-logo/` → `python3 src/make_app_assets.py <repo>/unity/Assets/DoodLive/Branding` → `Unity -batchmode -quit -projectPath unity -buildTarget Android -executeMethod DoodLive.EditorTools.DoodLiveSetup.Branding` (Setup runs it too) |
 | Syntax-check the Android Java (no Unity) | `$J/OpenJDK/bin/javac -source 8 -target 8 -bootclasspath $J/SDK/platforms/android-34/android.jar -d /tmp/j unity/Assets/Plugins/Android/*.java` with `J=<Unity 6000.3.27f1>/PlaybackEngines/AndroidPlayer` |
 | Unity APK, install, QA | `scripts/build-apk.sh` → `scripts/install-apk.sh <serial>` → `scripts/qa-shots.sh <serial> [--quick]` |
 

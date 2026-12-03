@@ -580,6 +580,77 @@ namespace DoodLive.EditorTools
                 var p = so.FindProperty("activeInputHandler");
                 if (p != null && p.intValue != 2) { p.intValue = 2; so.ApplyModifiedPropertiesWithoutUndo(); }
             }
+            SetupBranding();
+        }
+
+        // ---------------- app icon + launch image ----------------
+        // OneStoryAlive logo v2 (owner 2026-12-02). Sources and the script that makes these files: Hours
+        // 附件/doodlive-logo/ (src/make_app_assets.py). Branding/: icon-1024 (default icon: iOS, Android legacy),
+        // icon-round-1024, adaptive-bg-432 + adaptive-fg-432 (Android 8+ launcher layers), splash-2048 (static launch image).
+        const string Brand = "Assets/DoodLive/Branding/";
+
+        /// <summary>Icons and launch image only (no scene or prefab rebuild): Unity -batchmode -quit -projectPath unity
+        /// -buildTarget Android -executeMethod DoodLive.EditorTools.DoodLiveSetup.Branding</summary>
+        public static void Branding()
+        {
+            SetupBranding();
+            AssetDatabase.SaveAssets();
+        }
+
+        static Texture2D BrandTexture(string file, bool alpha)
+        {
+            var path = Brand + file;
+            AssetDatabase.ImportAsset(path);
+            if (AssetImporter.GetAtPath(path) is TextureImporter ti)
+            {
+                bool dirty = ti.textureType != TextureImporterType.Default || ti.mipmapEnabled || ti.npotScale != TextureImporterNPOTScale.None
+                             || ti.textureCompression != TextureImporterCompression.Uncompressed || ti.maxTextureSize < 2048
+                             || ti.alphaIsTransparency != alpha || !ti.isReadable;
+                if (dirty)
+                {
+                    ti.textureType = TextureImporterType.Default; ti.mipmapEnabled = false; ti.npotScale = TextureImporterNPOTScale.None;
+                    ti.textureCompression = TextureImporterCompression.Uncompressed; ti.maxTextureSize = 2048;
+                    ti.alphaIsTransparency = alpha; ti.isReadable = true;
+                    ti.SaveAndReimport();
+                }
+            }
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (!tex) Debug.LogWarning("DoodLive branding: missing " + path);
+            return tex;
+        }
+
+        static void SetupBranding()
+        {
+            var icon = BrandTexture("icon-1024.png", false);
+            var round = BrandTexture("icon-round-1024.png", true);
+            var bg = BrandTexture("adaptive-bg-432.png", false);
+            var fg = BrandTexture("adaptive-fg-432.png", true);
+            var splash = BrandTexture("splash-2048.png", false);
+            if (!icon || !round || !bg || !fg || !splash) return;
+
+            PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);   // default: iOS and every size
+            var android = UnityEditor.Build.NamedBuildTarget.Android;
+            void Fill(PlatformIconKind kind, params Texture2D[] layers)
+            {
+                var icons = PlayerSettings.GetPlatformIcons(android, kind);
+                foreach (var i in icons) i.SetTextures(layers);
+                PlayerSettings.SetPlatformIcons(android, kind, icons);
+            }
+            Fill(UnityEditor.Android.AndroidPlatformIconKind.Adaptive, bg, fg);   // Unity's order: background, then foreground
+            Fill(UnityEditor.Android.AndroidPlatformIconKind.Round, round);
+            Fill(UnityEditor.Android.AndroidPlatformIconKind.Legacy, icon);
+
+            // launch: Unity's static splash image (scaled to fill; the lockup sits in the middle 45 % so a 9:19.5 crop
+            // keeps it), on the navy the image is painted on
+            PlayerSettings.SplashScreen.backgroundColor = new Color32(0x0E, 0x1A, 0x3A, 0xFF);
+            PlayerSettings.Android.splashScreenScale = AndroidSplashScreenScale.ScaleToFill;
+            var ps = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset").FirstOrDefault();
+            if (ps)
+            {
+                var so = new SerializedObject(ps);
+                var p = so.FindProperty("androidSplashScreen");
+                if (p != null && p.objectReferenceValue != splash) { p.objectReferenceValue = splash; so.ApplyModifiedPropertiesWithoutUndo(); }
+            }
         }
 
         // ---------------- scene ----------------
