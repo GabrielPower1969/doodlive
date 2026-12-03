@@ -33,6 +33,12 @@ Run (one Blender at a time; `SA_WORK` = a work folder):
 `sa_characters.py build` → `sheet_saul.py` → `python3 pipeline/sa_animate.py build` → `tools/story/pack.py saul`
 → `tools/story/check.py saul`. Three-view check: `tools/story/turnaround_compare.py` (Blender part, then compose).
 
+First A53 test (APK 23d03aa9-dirty.20261203-2058, film mode, zh, the whole 230 s played): fixed after it — Saul's
+`sit_look_up` is cross-legged (one knee up / one leg out tore the robe and cloak into strips; two knees up showed bare
+shins), Ananias's `hands_on` stands 0.026 back from Saul's crossed knees, the neck under Saul's short beard and the
+garments' neck lips take one clean texel (a black notch on the phone and the cover), hem weights moved off the chest,
+Barnabas's mantle tapered over the shoulder and routed round the hip (LESSONS L66).
+
 What was not followed from the three-views, and why:
 - Hair stays David's sculpted cap, not loose curls (the same hair every David-way pack uses; curls would need a new
   hair builder and add triangles).
@@ -54,7 +60,7 @@ What was not followed from the three-views, and why:
 | 5 Music | done: `MUSIC.md`; `music_saul.py` re-run after staging (cues and SFX re-fitted to the staged timeline) |
 | Staging | done 2026-11-18: `story.py` re-staged to the built rigs, set, clips and voices (below); blocking renders (real GLBs posed by a Python copy of the director's acting / move / face / camera logic, phone camera 1080 × 2340, vfov 60) looked at, not in Unity. Line text, order, ids and every line / shot time unchanged (252.52 s); `build_timeline.py saul` prints no warning |
 | 6 Integration | done 2026-11-18 up to `check.py saul`: 12 checks, 0 FAIL, 0 WARN (`--all`: 144 checks, 0 FAIL, 0 WARN). `registry` order 12 (after risen), `library` (after risen), `fx.class` SaulFx, `faces.json` from `sa_characters.py` CLIP_EXPRESSION (Saul's idle changed, below); `merge_packs.py`, `make_fonts.py`, `pack.py saul`, `make_sheet_signatures.py` run |
-| 7 Device | not started (lead: `scripts/build-apk.sh`, after asking the owner and the other sessions); then the cover step (I3a) |
+| 7 Device | done 2026-12-04 (David-way rebuild): A53 R5CW10DHHCN runs `5906f8f7-dirty.20261203-2154` (install-apk.sh verified); the film-mode demo in Chinese plays all 13 shots (`Story saul: 230 s`), recording `unity/Builds/demo-saul-zh-5906f8f7-dirty.20261203-2154.mp4`; cover rendered in Blender (S11 basket, `manifest.json` library.cover.render). Progress page: Hours `30-项目/doodlive-跨平台架构/14-扫罗-按大卫方式-2026-12-04.html` |
 
 ## Staging (2026-11-18)
 
