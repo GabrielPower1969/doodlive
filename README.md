@@ -1,371 +1,162 @@
-# DoodLive — colour it in, scan it, watch it come alive
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg"><img alt="OneStoryAlive: a child colours a printed page, a phone scans it, and the same picture stands up and plays the story in 3D." src="docs/readme/banner-light.svg" width="100%"></picture>
 
-**Language · 语言：** English · [中文](README.zh.md)
+<p align="center">
+  <img alt="22 story books" src="https://img.shields.io/badge/books-22-1F4E9A">
+  <img alt="9 languages" src="https://img.shields.io/badge/languages-9-1F4E9A">
+  <img alt="Unity 6.3 + ARCore" src="https://img.shields.io/badge/Unity%206.3-ARCore-B3361E">
+  <img alt="Works offline" src="https://img.shields.io/badge/works-offline-B3361E">
+</p>
 
-A child colours a printed angel. A phone looks at the page. A 3D angel wearing *exactly those colours* rises out of
-the paper, flaps her wings, blows a trumpet and talks — in Chinese or English. The same angel also teaches the word
-**天使 / tiān shǐ / Angel** with a 3D title the child can read aloud.
+**Language · 语言：** English · [中文速览](#中文速览) · [longer Chinese guide (first angel build)](README.zh.md)
 
-Two apps share one design: a **web prototype** (three.js, runs in Chrome, nothing to install) and a **native Android app**
-(Unity + AR Foundation + ARCore, an APK). Everything else in the repo makes the things they need: colouring sheets,
-the 3D model, music, voice and the bilingual strings.
+## 1 · What it is
 
-![Paper & Crayon build on a Pixel 8: home · grown-ups · scan · reveal · live · tap hint · trumpet · read · new sheet](docs/images/qa-grid-paper.png)
+**A colouring book for children that comes alive: colour a printed Bible story page, point a phone at it, and the people on the page stand up in 3D, in your colours, and act out the story with voices and music.**
 
-> **Status (2026-10-24):** the **Paper & Crayon redesign** ([design direction](docs/DESIGN-DIRECTION.md), Figma mocks) is
-> built in both apps on top of M1 (state machine, stop/go rules, bilingual UI, a real recorded voice in zh and en).
-> The angel is now the button: tap her for the trumpet, tap the 3D title to read it. A dotted ring and hand appear after
-> 5 s without a touch, and settings sit behind a 2-second hold on the lock. Verified by per-state screenshots on a Pixel 8
-> (grid above) and in a desktop browser. **Not yet checked:** a real printed sheet scanned with this build, the Akita
-> (TSC710, landscape) and a test with children. Later milestones: M2 scene/face polish, M3 stroke order, M4 David vs
-> Goliath inside the state machine, M5 store release.
+Before: a colouring page is finished when the crayons go down. After: the same page becomes a short animated play on top of the paper. There are 22 books on the shelf (Creation to Paul, about 85 minutes in all), each with its own sheet to print, in nine languages. Nothing is uploaded; the app needs no account. The code still calls the app **DoodLive**, its first name.
 
----
+<img alt="Left: the coloured David and Goliath sheet. Right: the same scene on the phone, David and Goliath standing in 3D on the desert page." src="docs/readme/shot-main.png" width="100%">
 
-## Contents
+<sub>Left: the coloured sample sheet <code>print/david-goliath-A4-colored.png</code>. Right: the book cover, a frame from a real on-device recording of that story (<code>assets/david-goliath/cover.png</code>).</sub>
 
-1. [For non-programmers: what happens, in pictures](#1-for-non-programmers-what-happens-in-pictures)
-2. [Try it in five minutes](#2-try-it-in-five-minutes)
-3. [Architecture](#3-architecture)
-4. [The scan, lane by lane](#4-the-scan-lane-by-lane)
-5. [The state machine (stop/go rules)](#5-the-state-machine-stopgo-rules)
-6. [Where the data comes from and goes](#6-where-the-data-comes-from-and-goes)
-7. [Repository map](#7-repository-map)
-8. [Build fingerprints and QA](#8-build-fingerprints-and-qa)
-9. [Glossary](#9-glossary)
-10. [Known limits and lessons](#10-known-limits-and-lessons)
+## 2 · Architecture
 
----
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/architecture-dark.svg"><img alt="Architecture: an asset factory on a Mac (story script, Blender recipes, voices and music, sheet maker) writes a story pack (assets/id, the PDF sheet, library.json, check.py), which is copied into the Unity app and the web prototype, which run on the child's phone over the printed sheet." src="docs/readme/architecture-light.svg" width="100%"></picture>
 
-## 1. For non-programmers: what happens, in pictures
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/flow-dark.svg"><img alt="One scan: print, colour, scan, straighten, play, keep reading." src="docs/readme/flow-light.svg" width="100%"></picture>
 
-```mermaid
-flowchart LR
-    A[🖨️ Print a sheet<br/>print/*.pdf] --> B[🖍️ Child colours<br/>the angel]
-    B --> C[📱 Open DoodLive<br/>press Scan]
-    C --> D{Phone sees the<br/>4 black squares?}
-    D -- no, 30 s --> H[Help card:<br/>lift the phone,<br/>face the light]
-    H --> C
-    D -- yes, steady 1.5 s --> E[📸 Snap + straighten<br/>the drawing]
-    E --> F[🎨 Paint the colours<br/>onto the 3D angel]
-    F --> G[✨ Angel rises,<br/>says hello]
-    G --> I[👆 Trumpet · Read it ·<br/>Another sheet]
-    I --> G
-```
+## 3 · Screenshots
 
-Why does it work? The colouring sheet is really a **map**. Every spot on the paper corresponds to one spot on the
-3D angel's skin (we call that the *UV rule*: *UV = page position*). So when the phone photographs the page and
-straightens it, the photo *is already* the angel's texture — no AI, no guessing, no internet. The four black squares
-in the corners are there only so the phone can find the page and straighten the photo.
+<img alt="Twelve book covers on the shelf: Gabriel, Esther, Daniel, Exodus, Jonah, Joseph, the Last Supper, Elijah, Babel, Zacchaeus, the Prodigal Son, Ruth" src="docs/readme/shot-shelf.jpg" width="100%">
 
-Three things make it feel alive rather than a static model:
+<sub>12 of the 22 book covers (<code>assets/&lt;id&gt;/cover.png</code>). Most are frames from on-device demo recordings; a few are Blender renders of the same scene (<code>assets/library.json</code> says which).</sub>
 
-| Feeling | What actually happens |
+| Web prototype: home | Web prototype: the angel alive | Native app on a Pixel 8 (October build) |
+|---|---|---|
+| <img alt="Web prototype home screen with the angel sheet and the scan button" src="docs/readme/shot-web-home.png" width="260"> | <img alt="Web prototype demo: the 3D angel with the title 天使 tiān shǐ" src="docs/readme/shot-web-live.png" width="260"> | <img alt="Nine screens of the Android app: home, grown-ups, scan, reveal, live, tap hint, trumpet, read, new sheet" src="docs/images/qa-grid-paper.png"> |
+
+<sub>The two web shots were taken on 2026-12-05 by running <code>python3 scripts/serve.py</code> and pressing “No sheet? Watch the demo” in headless Chrome. The Pixel 8 grid comes from <code>scripts/qa-shots.sh</code> on the first angel build (Paper &amp; Crayon look, before the library home screen).</sub>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/stats-dark.svg"><img alt="22 story books, 85 minutes of story, 9 interface languages (8 with voices), 66 lessons logged. Lines of code: Blender recipes 124,523, tools 37,379, Unity app 21,259, web prototype 4,116, scripts 364." src="docs/readme/stats-light.svg" width="100%"></picture>
+
+<details><summary><b>More pictures from the production docs</b></summary>
+
+| Storyboard (David and Goliath) | Character turnarounds (Saul) |
 |---|---|
-| "She stands on my paper" | ARCore keeps tracking the sheet; the angel is pinned to it and re-fitted every frame. If the paper leaves the camera for 1.5 s she dims and asks for it back. |
-| "She talks to *me*" | A real person recorded every line (zh and en). Lines never overlap; music ducks to 40 % while she speaks; after 20 s of silence she says something once or twice, then waits. |
-| "I learned a word" | The title is real 3D extruded text: 汉字 on top, pinyin or English below (a designed toggle). **Read it** pops each part in turn with a chime. |
+| <img alt="Eleven storyboard frames" src="docs/david-goliath/storyboard/board.png"> | <img alt="Front, side and back views of the Saul cast" src="docs/saul/design/turnaround/compare.jpg"> |
 
----
+</details>
 
-## 2. Try it in five minutes
+## 4 · Install
 
-### Web prototype (desktop demo, no phone)
+**Just look (2 minutes, no phone).** The web prototype has no build step and no packages.
 
 ```bash
-python3 scripts/serve.py
+git clone https://github.com/GabrielPower1969/onestoryalive.git    # about 9 GB: models, voices and music live in git
+cd onestoryalive
+python3 scripts/serve.py                                          # then open http://localhost:8080
 ```
 
-Open <http://localhost:8080> and press **No sheet? Watch the demo** (**没有纸？看演示** in Chinese; the 中/EN button
-switches). The whole flow runs with a pre-coloured sheet.
+Press **没有纸？看演示 / No sheet? Watch the demo** (the 中/EN button switches language). The whole flow runs with a pre-coloured sheet.
 
-### Web prototype on an Android phone (camera + WebXR)
+<img alt="Terminal: clone, serve the web prototype, then tools/story/check.py saul prints 13 checks, 0 FAIL, 0 WARN" src="docs/readme/terminal.svg" width="100%">
+
+**On an Android phone, web version.** `scripts/run-on-phone.sh` serves `web/`, runs `adb reverse` and opens Chrome on the phone at `http://localhost:8080` (localhost counts as secure, so the camera works without HTTPS). Set `ADB_SERIAL=<serial>` when more than one phone is plugged in.
+
+**The real app (Android).** Needs ARCore (“Google Play Services for AR”) on the phone and Unity on the Mac that builds it:
 
 ```bash
-scripts/run-on-phone.sh            # ADB_SERIAL=<serial> if more than one phone
+scripts/build-apk.sh                 # → unity/Builds/DoodLive.apk + .fingerprint
+scripts/install-apk.sh <serial>      # installs AND checks the build fingerprint on the phone
+scripts/qa-shots.sh <serial>         # optional: a screenshot of every screen into docs/qa/<fingerprint>/
 ```
 
-Serves `web/`, runs `adb reverse`, opens Chrome on the phone at `http://localhost:8080` (localhost counts as secure,
-so the camera works without HTTPS).
+**Print a sheet.** `print/<id>-A4.pdf` for each book (and `<id>-A4-colored.pdf` as a sample). Keep the four black squares clean.
 
-### Native Android app
+| You need | Version | Why |
+|---|---|---|
+| Python | 3 (tested with 3.12) | `scripts/serve.py` and the checkers. No packages for the web prototype |
+| Google Chrome | any recent | Runs the web prototype (WebGL, camera, WebXR on Android) |
+| Unity | 6000.3.27f1 (6.3 LTS) + Android module | Builds the native app. AR Foundation and ARCore 6.3.5, glTFast 6.18 |
+| An Android phone with ARCore | Android 7.1+ (API 25) | Runs the APK. Tested on a Pixel 8 and a Samsung A53 |
+| adb | Android platform-tools | Installs the APK and checks its fingerprint |
+| Blender | 5.2 | Only to rebuild models and animation (`pipeline/`) |
+| `menv` voice tools | optional | Only to regenerate voices (`tools/story/voice_i18n.py`) |
 
-Needs ARCore ("Google Play Services for AR") on the phone. Build once on a Mac with Unity 2022.3 LTS + Android module:
+<details><summary><b>Offline tests, adding a story, other commands</b></summary>
 
 ```bash
-scripts/build-apk.sh                    # → unity/Builds/DoodLive.apk + .fingerprint
-scripts/install-apk.sh <serial>         # installs AND checks the fingerprint on the device
+scripts/test.sh                       # every check that needs no phone: strings, fonts, tokens, marker detection on
+                                      # 200 synthetic frames, page reader, line eraser, walk cycles, iOS export
+python3 tools/story/check.py <id>     # validate one story pack (13 checks) before a build
+python3 tools/gen_i18n.py             # tools/i18n/strings.json → web/i18n.js + unity/…/L10n.cs
+python3 tools/gen_tokens.py           # tools/design/tokens.json → web/tokens.css + DesignTokens.cs
+scripts/record-demo.sh <id> [serial]  # record a story's demo on the phone (scrcpy), the source of most covers
+scripts/build-ios.sh                  # iPhone / iPad build via an Xcode export
 ```
 
-### Colouring sheets
+Adding a story: the checklist with its two review gates is [`docs/NEW-STORY.md`](docs/NEW-STORY.md); the shared Blender and music kit is [`docs/STORY-KIT.md`](docs/STORY-KIT.md); how a pack plays in the app is [`docs/STORY-ENGINE.md`](docs/STORY-ENGINE.md). Languages: [`docs/I18N.md`](docs/I18N.md). The library home screen: [`docs/LIBRARY.md`](docs/LIBRARY.md).
 
-`print/doodlive-angel-A4.pdf` (the original) and three themed sheets `angel-fiery.pdf`, `angel-wrath.pdf`,
-`angel-holy.pdf` (same angel, same markers, one shared palette, a coloured example on page 2). Keep the four black
-squares clean.
+</details>
 
----
+## 5 · The architecture in plain words
 
-## 3. Architecture
+Think of it as **a puppet theatre that builds its puppets from your drawing.** Backstage, a workshop makes each play once: the script, the puppets, the scenery, the voices and the music. In front, the child hands over a coloured page; the theatre dresses the puppets in exactly those colours and puts on the show on top of the paper.
 
-```mermaid
-flowchart TB
-    subgraph MAKE["🏭 Asset factory (Mac, Python + Blender, run offline)"]
-        S[source/ line art] --> T[tools/make_template.py<br/>tools/make_theme_sheets.py]
-        T --> P[print/*.pdf<br/>田字格 title + pinyin + 4 markers]
-        T --> TJ[web/assets/template.json<br/>marker positions]
-        BL[pipeline/angel_build.py<br/>pipeline/angel_head.py<br/>Blender 5.2 headless] --> GLB[assets/angel/angel.glb<br/>rig + front-projection UV]
-        TT[pipeline/make_title.py] --> TG[assets/titles/*.glb<br/>3D 汉字 / pinyin / English]
-        MU[tools/make_music.py<br/>MIDI → FluidSynth] --> MP3[theme · fanfare · chime · swell]
-        VR[voice-record desk +<br/>tools/process_voice.py] --> VO[voice/recorded-zh/*.mp3<br/>voice/recorded-en/*.mp3]
-        ST[tools/i18n/strings.json] --> GEN[tools/gen_i18n.py]
-        GEN --> I18N[web/i18n.js]
-        GEN --> L10N[unity/…/L10n.cs]
-    end
+| Part | In plain words | Where in the code |
+|---|---|---|
+| The script | Every scene and line of one story, written as a small Python file | `docs/<id>/storyboard/story.py`, e.g. [`docs/saul/`](docs/saul/) |
+| The puppet workshop | Blender recipes that build each character, the set and every movement, with no hand modelling | [`pipeline/`](pipeline/), shared parts in [`pipeline/story_kit/`](pipeline/story_kit/) |
+| The sound room | Voices in eight languages, music written as notes in code, sound effects | [`tools/story/`](tools/story/) |
+| The colouring page | Draws the A4 sheet from the same numbers as the models, so every spot on the paper is one spot on a puppet | [`tools/story/make_sheet.py`](tools/story/make_sheet.py), [`print/`](print/) |
+| The play's box | Everything one story needs, in one folder, checked before a build | [`assets/<id>/`](assets/saul/), [`tools/story/check.py`](tools/story/check.py) |
+| The stage manager | Finds the sheet in the camera, flattens the photo, picks the story | [`SheetFinder.cs`](unity/Assets/DoodLive/Scripts/SheetFinder.cs), [`PageWarp.cs`](unity/Assets/DoodLive/Scripts/PageWarp.cs) |
+| The director | Plays the timeline: who moves, who speaks, when the music starts | [`unity/Assets/DoodLive/Story/`](unity/Assets/DoodLive/Story/), [`IStoryPlayer.cs`](unity/Assets/DoodLive/Scripts/IStoryPlayer.cs) |
+| The front of house | The library shelf, the book pages, the grown-up lock, the screens | [`ARColoringController*.cs`](unity/Assets/DoodLive/Scripts/ARColoringController.cs) |
+| The rehearsal room | The web prototype: same idea in three.js, edit a file and reload | [`web/`](web/) |
 
-    subgraph WEB["🌐 Web prototype (web/, no build step)"]
-        APP[app.js<br/>state machine + UI] --> VIS[vision.js<br/>markers · homography · warp]
-        APP --> ANG[angel.js / angel_glb.js<br/>rig, blink, wings]
-        APP --> FX[fx.js<br/>pillar · circle · feathers]
-        APP --> AUD[audio.js<br/>cues · Web Speech fallback]
-        APP --> XR[WebXR hit-test<br/>world-locked placement]
-    end
+**Follow one scan:** a child prints `print/saul-A4.pdf` and colours it. In the app they press scan. The **stage manager** finds the four black squares and reads the title band, so it knows this is Saul. It flattens the photo into a square picture; because the **colouring page** and the **puppet workshop** used the same numbers, that picture is already the costume of every character. The **director** opens Saul's **play's box** and plays `timeline.json`: characters walk and talk in the chosen language, music and effects come in on cue. When the child stops, the **front of house** remembers the chapter for next time.
 
-    subgraph UNITY["🤖 Native app (unity/, Unity 2022.3 + AR Foundation 5.1)"]
-        CTL[ARColoringController.cs<br/>state machine + IMGUI] --> ARF[ARTrackedImageManager<br/>ARCore image tracking]
-        CTL --> WARP[ScreenWarp shader<br/>photo → 1024² texture]
-        CTL --> PRE[Angel prefab<br/>glTFast import, Billboard titles]
-        CTL --> AS[AudioSources<br/>voice · music · cues]
-        SET[Editor/DoodLiveSetup.cs<br/>batch Setup + Build] -.builds.-> CTL
-    end
+**Why it is built this way:** everything is generated by a script from one source (models, sheets, strings, colours), so 22 stories can be rebuilt the same way and the page always matches the puppet. The checks (`check.py`, `scripts/test.sh`, the build fingerprint on every install) exist because each one caught a real mistake; [`docs/LESSONS.md`](docs/LESSONS.md) logs 66 of them. And nothing leaves the phone, because the user is a child.
 
-    GLB --> WEB & UNITY
-    TG --> WEB & UNITY
-    MP3 --> WEB & UNITY
-    VO --> WEB & UNITY
-    I18N --> WEB
-    L10N --> UNITY
-    TJ --> WEB
-    P -. printed, coloured .-> CAM[(📷 phone camera)]
-    CAM --> WEB & UNITY
+<details><summary><b>Reference: the UV rule, privacy, build fingerprints, repository map</b></summary>
 
-    subgraph DEV["📱 Devices"]
-        PX[Pixel 8 · Android 17]
-        AK[Akita TSC710 · landscape]
-    end
-    UNITY --> DEV
-    WEB --> DEV
-```
+**The UV rule.** The colouring sheet is really a map. Each spot on the paper corresponds to one spot on a model's skin (*UV = page position*). When the phone photographs the page and straightens it, the photo *is* the texture: no AI, no guessing, no internet. The four black squares are there only so the phone can find the page and straighten the photo. The models and the sheet are generated from the same projection and never adjusted by hand.
 
-**One design, two runtimes.** The web app is the fast lane: edit a file, reload. The Unity app is the real product:
-ARCore image tracking is far steadier than our hand-written marker detection, and it runs without a computer. Both
-read the *same* model, titles, music, voice and strings, so they look and sound identical. Everything that is
-generated (sheets, model, i18n) is generated by a script, never drawn or typed twice.
+**Privacy.** There is no account, no server, no analytics and no upload. The photo becomes a texture in memory and is gone when the app closes. Only preferences (language, pinyin or ABC) and reading progress are saved, on the device.
 
----
+**Build fingerprints.** Every build carries `<git sha>[-dirty].<UTC time>` in its version name, in `Resources/build_fingerprint.txt`, on the first log line and in a corner of the screen (web: `web/build.json`). `scripts/install-apk.sh` only reports success when the phone runs that same fingerprint. This exists because a fix was once “made twice” while the phone still ran the old code ([`docs/LESSONS.md`](docs/LESSONS.md), L28).
 
-## 4. The scan, lane by lane
+**The first story's state machine** (the angel): Home → Permission → ScanSearch → ScanLocked (markers steady 1.5 s) → Reveal → LiveIdle, with ScanHelp after 30 s without a sheet, LiveLost when the paper leaves the camera for 1.5 s, and Trumpet / Read it / a greeting after 20 s idle (at most twice). Voices never overlap and the music ducks under speech. Full plan: [`docs/UX-PLAN.md`](docs/UX-PLAN.md).
 
-Who does what, from "Scan" to "Hello". Every lane is a file you can open.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Child
-    participant UI as UI / state machine<br/>(app.js · ARColoringController.cs)
-    participant Track as Tracking<br/>(vision.js · ARTrackedImageManager)
-    participant Warp as Warp<br/>(warpArt · ScreenWarp shader)
-    participant Angel as Angel + titles<br/>(angel.js · Angel prefab)
-    participant Audio as Audio director<br/>(audio.js · AudioSources)
-
-    Child->>UI: press Scan
-    UI->>UI: Home → Permission → ScanSearch
-    loop every frame
-        Track-->>UI: 4 markers found? pose?
-    end
-    Note over UI: no markers for 30 s → ScanHelp card
-    Track-->>UI: steady for 1.5 s
-    UI->>Audio: cue "lock" (ding)
-    UI->>UI: ScanLocked → Reveal
-    UI->>Warp: camera frame + 4 corners
-    Warp-->>UI: 1024² straightened texture
-    UI->>Angel: texture (UV = page position), place on sheet, up = gravity
-    UI->>Angel: show 3D title (汉字 / pinyin or ABC)
-    UI->>Audio: swell + flash
-    Audio->>Audio: music bed 22 %, duck to 40 % under voice
-    UI->>Audio: play "hello" (zh or en, the recorded voice)
-    Audio-->>Child: 哇！我活过来啦！ / Wow! I'm alive!
-    UI->>UI: Reveal → LiveIdle (3 buttons appear)
-    opt Child taps Trumpet
-        UI->>Audio: fanfare, then one line (never overlapping)
-        UI->>Angel: wing burst, blow pose
-    end
-    opt Child taps Read it
-        UI->>Angel: pop 汉字 → pinyin → English, chime each
-    end
-    opt Paper leaves the camera 1.5 s
-        UI->>Audio: cue "lost"
-        UI->>UI: LiveIdle → LiveLost (dim) → back when found
-    end
-```
-
----
-
-## 5. The state machine (stop/go rules)
-
-Both apps run this exact machine (names and timings are shared; the Unity log prints `DoodLive state A -> B`
-for every arrow, which is how the QA script verifies a build).
-
-```mermaid
-stateDiagram-v2
-    [*] --> Home
-    Home --> Permission: Scan
-    Home --> Reveal: Watch the demo
-    Permission --> ScanSearch: camera + AR ok
-    Permission --> Home: denied (message)
-    ScanSearch --> ScanLocked: 4 markers steady 1.5 s
-    ScanSearch --> ScanHelp: nothing for 30 s
-    ScanHelp --> ScanSearch: dismiss
-    ScanHelp --> Reveal: Watch the demo instead
-    ScanLocked --> Reveal: capture + warp
-    Reveal --> LiveIdle: 1.4 s rise + hello
-    LiveIdle --> LiveBlow: Trumpet (3.3 s)
-    LiveBlow --> LiveIdle
-    LiveIdle --> LiveRead: Read it (3 × 1.3 s)
-    LiveRead --> LiveIdle
-    LiveIdle --> LiveGreet: idle 20 s (max 2, 25 s apart)
-    LiveGreet --> LiveIdle
-    LiveIdle --> LiveLost: sheet gone 1.5 s
-    LiveLost --> LiveIdle: sheet back
-    LiveIdle --> ScanSearch: Another sheet
-```
-
-The rules in words:
-
-- **Stop** while busy: Trumpet and Read it are disabled (dimmed) during Blow, Read and Greet, so taps cannot stack sounds.
-- **Go** only on the child's action or on a timer the plan allows (Help at 30 s, Greet at 20 s, at most twice).
-- **Voices never overlap**; a new line fades the old one out in 150 ms. Music sits at 22 % and ducks to 40 % of that under speech.
-- **Backgrounding** pauses the voice and silences the music; coming back resumes and resets the idle timer.
-- Transitions are short (0.2–0.4 s fades, a flash on Reveal) and the same in both apps.
-
-Timings live in one place per app: `LockSeconds, HelpAfter, LostAfter, GreetAfter, GreetEvery, GreetMax,
-RevealSeconds, BlowSeconds, ReadStep` in `ARColoringController.cs`, and the matching constants in `web/app.js`.
-
----
-
-## 6. Where the data comes from and goes
-
-```mermaid
-flowchart LR
-    subgraph IN["Inputs you edit"]
-        LA[source/ line art PNG]
-        SJ[tools/i18n/strings.json<br/>58 keys · zh + en]
-        ZIP[Your recording zip<br/>from the voice-record desk]
-        BPY[pipeline/*.py<br/>Blender recipes]
-        MID[tools/make_music.py<br/>notes as code]
-    end
-
-    LA --> PDF[print/*.pdf + previews]
-    LA --> TPL[web/assets/template.json<br/>marker corners in mm]
-    SJ --> JS[web/i18n.js]
-    SJ --> CS[unity/…/L10n.cs]
-    ZIP --> PV[process_voice.py<br/>pick take · trim · HPF 90 Hz<br/>denoise · EQ · −14 LUFS]
-    PV --> MP3[web/assets/voice/recorded-*/·mp3]
-    PV --> WAV[unity/…/Audio/*.wav]
-    BPY --> GLB[angel.glb · titles/*.glb]
-    MID --> FS[FluidSynth + GS soundfont] --> MUS[music/*.mp3 · *.wav]
-
-    subgraph RUN["At run time, on the phone"]
-        CAM[(camera frame)] --> H[4 corners → homography]
-        H --> TEX[1024² RGBA texture]
-        TEX --> MAT[angel material<br/>UV = page position]
-        PP[(PlayerPrefs / localStorage)] --> LANG[lang · titleMode]
-    end
-    PDF -. printed & coloured .-> CAM
-    TPL --> H
-```
-
-Nothing leaves the phone. There is no account, no server, no analytics, no upload: the photo becomes a texture in
-memory and is gone when the app closes. The only things persisted are two preferences (language, pinyin/ABC).
-
-**The UV rule is the contract between the sheet and the model.** `pipeline/angel_build.py` projects the model from the
-front in its rest pose and writes those page coordinates as UVs (`front_uv`). `tools/make_template.py` draws the sheet
-from the same projection. If either side moves, colours land in the wrong place — so both are generated from the same
-numbers, never adjusted by hand.
-
----
-
-## 7. Repository map
+**Repository map.**
 
 ```
-web/                      the web prototype — open index.html through scripts/serve.py
-  app.js                  flow, state machine, UI, placement (paper / WebXR)
-  vision.js               marker detection, homography, warp, white balance, line erase
-  angel.js angel_glb.js   rigged angel (procedural fallback / glTF), blink, wings
-  fx.js audio.js          effects; cues, music, Web Speech fallback
-  i18n.js                 GENERATED from tools/i18n/strings.json
-  battle/ battle.html     David vs Goliath theatre (M4 will fold it into the state machine)
-  assets/                 model, titles, music, voice (zh: recorded-zh, en: recorded-en), template.json
-unity/                    the native app
-  Assets/DoodLive/Scripts/ARColoringController.cs   state machine, tracking, warp, audio, IMGUI
-  Assets/DoodLive/Scripts/L10n.cs                    GENERATED strings
-  Assets/DoodLive/Editor/DoodLiveSetup.cs            batch Setup (scene, prefab, library) and Build
-  Builds/DoodLive.apk (+ .fingerprint)               output of scripts/build-apk.sh
-pipeline/                 Blender recipes: angel body + head, 3D titles (fonts/ is git-ignored)
-tools/                    sheet + 田字格 generators, music, voice processing, i18n generator, palette
-scripts/                  serve.py, run-on-phone.sh, build-apk.sh, install-apk.sh, qa-shots.sh, stamp-web.sh
-print/                    the four A4 sheets and previews
-docs/                     UX-PLAN.md (the plan), LESSONS.md (30 pitfalls), UPGRADE.md, qa/<fingerprint>/ shots
-CLAUDE.md                 the short map + invariants for anyone (human or agent) editing the repo
+assets/<id>/        one story pack: timeline, models (.glb), audio, sheet, cover; library.json = the shelf
+print/              the A4 sheets (blank and coloured sample), PDF and PNG
+pipeline/           Blender recipes per story (+ story_kit/ shared by all)
+tools/              sheet, music, voice, i18n, design-token and font generators; tools/story/ for packs
+unity/              the native app (Unity 6.3, AR Foundation + ARCore); Scripts/Platform/ = the only OS-specific code
+web/                the web prototype (three.js vendored, no bundler)
+scripts/            serve, run on phone, build and install the APK, QA screenshots, demo recording, tests
+docs/               design, story engine, one folder per story, LESSONS.md
+CLAUDE.md           the short map and invariants for anyone editing the repo
 ```
 
----
+**Known limits.** The web prototype assumes a camera field of view, so its placement is approximate; the Unity app uses ARCore and is steady. Very dark crayon (navy, black) can be taken for line art by the line eraser. Fonts for the 3D titles are system fonts kept out of git; the UI fonts are OFL subsets in `web/fonts/` with their licences.
 
-## 8. Build fingerprints and QA
-
-Every build carries `<git sha>[-dirty].<UTC time>` in its `versionName`, in `Resources/build_fingerprint.txt`, on the
-first log line and in the corner of the screen (web: `web/build.json`). `scripts/install-apk.sh` refuses to call an
-install done until the phone reports the same fingerprint. This exists because we were once "fixed twice" while the
-phone still ran the old code ([L28](docs/LESSONS.md)).
-
-`scripts/qa-shots.sh <serial> [--quick]` drives the installed app over adb through every reachable state and saves
-`docs/qa/<fingerprint>/<state>.png` plus `states.log` (the `DoodLive state A -> B` lines). The grid at the top of this
-page is one of those runs.
+</details>
 
 ---
 
-## 9. Glossary
+<details id="中文速览"><summary><b>中文速览</b></summary>
 
-| Term | Plain meaning |
-|---|---|
-| **AR** (augmented reality) | Drawing 3D things on top of the live camera picture so they look like they are in the room. |
-| **ARCore** | Google's AR engine on Android. It can recognise a printed picture (our sheet) and tell us where it is in space. |
-| **AR Foundation** | Unity's wrapper around ARCore (and ARKit on iPhone), so the same code could run on both. |
-| **Marker** | One of the four solid black squares. The web version finds them itself; the Unity version lets ARCore find the whole sheet. |
-| **Homography** | The maths that turns a tilted photo of a rectangle back into a flat rectangle. |
-| **Texture / UV** | The picture wrapped around a 3D model, and the coordinates that say which pixel goes where. Here UV = position on the page. |
-| **Rig / bones** | Invisible joints inside the model (hips, spine, wings…) so it can be animated. |
-| **glTF / .glb** | The file format of the 3D model. glTFast is the Unity importer (it mirrors X — see L26). |
-| **IL2CPP, ARM64** | How the Unity app is compiled: to native code for 64-bit Android. |
-| **LUFS** | A loudness unit; all voice lines are normalised to −14 LUFS so none is quieter than another. |
-| **Ducking** | Turning the music down while someone speaks. |
-| **Fingerprint** | The build's identity string, so a phone and a repo can be compared. |
-| **i18n / L10n** | Internationalisation: one strings file, two generated outputs, so zh and en never drift apart. |
-| **田字格** | The four-square grid Chinese children write characters in; the sheet title uses it. |
+**一句话：** 会动的涂色书：孩子给打印出来的圣经故事涂色，用手机一扫，纸上的人物就穿着孩子涂的颜色站起来，用声音和音乐把故事演一遍。书架上有 22 本书，约 85 分钟，九种界面语言。不上传、不用注册。代码里的旧名字叫 DoodLive。
 
----
+**怎么装：** 只想看看：`git clone`（约 9 GB），`python3 scripts/serve.py`，打开 http://localhost:8080，点「没有纸？看演示」。正式 App：Mac 上装 Unity 6000.3.27f1 和 Android 模块，`scripts/build-apk.sh` 打包，`scripts/install-apk.sh <序列号>` 安装并核对指纹；手机要有 ARCore。
 
-## 10. Known limits and lessons
+**架构一句话：** 像一座会照着孩子的画做木偶的木偶剧场：后台的「车间」（`pipeline/` 的 Blender 脚本、`tools/story/` 的配音和音乐）把每个故事做成一个包（`assets/<id>/`）；前台的 App 找到纸、把照片摆正当成戏服（页面上的位置 = 模型上的位置），再由导演 `StoryDirector` 按 `timeline.json` 演出。
 
-- The web paper mode assumes a focal length (≈65° FOV), so alignment is approximate; the Unity app uses ARCore's
-  estimated sheet size and is steady.
-- Very dark crayon (navy, black) is treated as ink by the line eraser.
-- Fonts used for the 3D titles are extracted system fonts kept out of git; swap for Noto before any public release.
-  (The UI fonts are OFL subsets in `web/fonts/` and `unity/.../Resources/Fonts/`, with their licences.)
-- Coloured/themed sheets are in the Unity reference-image library since L23; a fresh on-device scan with the newest build is still to be done.
+</details>
 
-Thirty concrete pitfalls, each with the symptom, the cause and the fix, are in [docs/LESSONS.md](docs/LESSONS.md).
-Start there if a phone shows `unauthorized`, Chrome keeps running old code, or the angel looks at the ceiling.
-
----
-
-*Made with Claude. The angel's voice is a real person's recording.*
+<sub>No licence file yet: all rights reserved by the author until one is added · © 2026 Gabriel Chen · Christchurch, New Zealand</sub>

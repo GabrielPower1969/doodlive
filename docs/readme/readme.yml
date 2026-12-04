@@ -1,0 +1,89 @@
+# readme-kit spec · colours from tools/design/tokens.json ("old-book" tokens): sky #1F4E9A, red #B3361E, paper #FBF3DE, ink #0E1A33
+name: OneStoryAlive
+kicker: Colouring book · AR · 22 Bible stories
+glyph: "OS"
+tagline: A child colours a printed page, a phone scans it, and the same picture stands up and plays the story in 3D.
+tags: [22 story books, 9 languages, Unity + ARCore app, web prototype, offline, no account]
+colors:
+  primary: "#1F4E9A"
+  accent: "#B3361E"
+  background: "#FBF3DE"
+  ink: "#0E1A33"
+
+architecture:
+  title: A factory makes each story once; two apps play it
+  columns:
+    - title: Asset factory (Mac)
+      arrow: writes
+      items:
+        - {name: Story script, note: "story.py: scenes and every line"}
+        - {name: Blender recipes, note: "pipeline/*.py + story_kit: cast, set, animation", highlight: true}
+        - {name: Voices and music, note: "tools/story: voices in 8 languages, music written as code"}
+        - {name: Sheet maker, note: "The A4 page with 4 corner squares"}
+    - title: Story pack
+      arrow: copied in
+      items:
+        - {name: assets/<id>/, note: "timeline.json, models (.glb), audio", highlight: true}
+        - {name: print/<id>-A4.pdf, note: "The blank sheet and a coloured sample"}
+        - {name: library.json, note: "Shelf order, blurbs, minutes, covers"}
+        - {name: check.py, note: "13 checks before any build"}
+    - title: The apps
+      arrow: runs
+      items:
+        - {name: Unity app (Android), note: "ARCore, library home screen", highlight: true}
+        - {name: SheetFinder + PageWarp, note: "Find the sheet, flatten the photo"}
+        - {name: StoryDirector, note: "Plays timeline.json on the cast"}
+        - {name: Web prototype, note: "web/, three.js, runs in Chrome"}
+    - title: The child
+      items:
+        - {name: Printed sheet, note: "Coloured with any crayons"}
+        - {name: Phone camera, note: "Pointed at the page"}
+        - {name: The story, note: "Their colours, in 3D, on the page", highlight: true}
+        - {name: Keep reading, note: "The library remembers the chapter"}
+  caption: Nothing leaves the phone. The photo becomes a texture in memory; only reading progress is saved.
+
+flow:
+  title: One scan, start to finish
+  steps:
+    - {title: Print, text: "Pick a book in the app and print its A4 sheet."}
+    - {title: Colour, text: "Any crayons. Keep the four black squares clean."}
+    - {title: Scan, text: "SheetFinder sees the squares and the title, and picks the story."}
+    - {title: Straighten, text: "PageWarp flattens the photo. Each spot on the page is a spot on the model."}
+    - {title: Play, text: "StoryDirector runs timeline.json: acting, voice, music, effects."}
+    - {title: Keep reading, text: "The library remembers the chapter for next time."}
+
+stats:
+  title: What is in the repository
+  tiles:
+    - {value: "22", label: "story books on the shelf"}
+    - {value: "85", label: "minutes of story in total"}
+    - {value: "9", label: "interface languages (8 with voices)"}
+    - {value: "66", label: "lessons logged in docs/LESSONS.md"}
+  bars_title: "Lines of code by part (Python, C#, JS, shell)"
+  bars:
+    - {label: "Blender recipes (pipeline/)", value: 124523, highlight: true}
+    - {label: "Tools: voices, music, sheets (tools/)", value: 37379}
+    - {label: "Unity app (unity/Assets/DoodLive)", value: 21259}
+    - {label: "Web prototype (web/)", value: 4116}
+    - {label: "Build and QA scripts (scripts/)", value: 364}
+  source: "assets/library.json (books, minutes); tools/i18n/strings.json; LESSONS.md L1–L66; wc -l on git ls-files, web/vendor excluded (2026-12-05)."
+
+terminal:
+  title: Clone, open the web prototype, check a story pack
+  lines:
+    - "$ git clone https://github.com/GabrielPower1969/onestoryalive.git   # about 9 GB"
+    - "$ cd onestoryalive && python3 scripts/serve.py"
+    - "# open http://localhost:8080 and press 没有纸？看演示 (No sheet? Watch the demo)"
+    - "$ python3 tools/story/check.py saul"
+    - "  PASS registry"
+    - "  PASS manifest merged"
+    - "  PASS timeline cast"
+    - "  PASS clips: 74 used, all built"
+    - "  …"
+    - "  PASS lines: 42 lines"
+    - "  PASS voice zh"
+    - "  PASS voice en"
+    - "  …"
+    - "  PASS models: 7 GLBs"
+    - "  PASS sheet"
+    - "13 checks, 0 FAIL, 0 WARN"
