@@ -4,7 +4,7 @@
 usage: make_recording_scripts.py <out-dir> [story ...]      (default: every story that has recording notes)
 
 Writes <out-dir>/<story>/{zh,en}/lines.json + session.json in the format of the recording coach
-(https://github.com/GabrielPower1969/recording-assistant): id = the story's line id, so a take's file name says
+(https://github.com/OneMoreGab/recording-assistant): id = the story's line id, so a take's file name says
 which line it is. Words come from assets/<id>/timeline.json; the delivery note and the picture to imagine come from
 tools/voice/recording_notes/<id>.json. Existing folders keep their takes: only lines.json and session.json are rewritten.
 """
