@@ -52,8 +52,8 @@ Before: a colouring page is finished when the crayons go down. After: the same p
 **Just look (2 minutes, no phone).** The web prototype has no build step and no packages.
 
 ```bash
-git clone https://github.com/GabrielPower1969/onestoryalive.git    # about 9 GB: models, voices and music live in git
-cd onestoryalive
+git clone https://github.com/GabrielPower1969/onemore-story.git    # about 9 GB: models, voices and music live in git
+cd onemore-story
 python3 scripts/serve.py                                          # then open http://localhost:8080
 ```
 
